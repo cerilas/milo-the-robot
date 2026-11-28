@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account &amp; Data Deletion — Milo: Desktop AI Companion Robot</title>
+  <meta name="description" content="How to permanently delete your Milo account and all associated personal data.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=9">
+  <style>
+    .policy-main { padding: 64px 0 96px; }
+    .policy-container { width: min(860px, 100% - 48px); margin-inline: auto; }
+    .policy-header { padding-bottom: 32px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 40px; }
+    .policy-header h1 { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 700; letter-spacing: -0.03em; margin-bottom: 10px; }
+    .policy-meta { color: var(--subtext); font-size: 0.9rem; }
+    .policy-section { margin-bottom: 36px; padding-bottom: 28px; border-bottom: 1px solid var(--border-subtle); }
+    .policy-section:last-child { border-bottom: none; }
+    .policy-section h2 { font-size: 1.3rem; font-weight: 600; margin-bottom: 12px; color: var(--text); }
+    .policy-section p, .policy-section li { color: var(--subtext); font-size: 0.95rem; line-height: 1.72; }
+    .policy-section ul, .policy-section ol { margin-top: 10px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+    .policy-section strong { color: var(--text); }
+    .policy-callout { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px 24px; margin: 16px 0; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-link" aria-label="Milo Home">
+        <img src="assets/milo-logo.png" alt="Milo" class="brand-logo" width="26" height="26">
+        <span class="brand-name">Milo</span>
+      </a>
+      <div class="nav-actions">
+        <a href="privacy.html" class="nav-text-btn">Privacy</a>
+        <a href="terms.html" class="nav-text-btn">Terms</a>
+        <a href="support.html" class="nav-text-btn">Support</a>
+        <a href="index.html" class="btn btn-nav">Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="policy-main">
+    <div class="policy-container">
+      <div class="policy-header">
+        <p class="eyebrow">App Store Guideline 5.1.1(v)</p>
+        <h1>Account &amp; Data Deletion</h1>
+        <p class="policy-meta">
+          App: <strong>Milo: Desktop AI Companion Robot</strong> &middot; Effective Date: November 28, 2026 &middot; Contact: support@cerilas.com
+        </p>
+      </div>
+
+      <section class="policy-section">
+        <h2>1. How to Delete Your Account In-App (Instant)</h2>
+        <div class="policy-callout">
+          <p>
+            You can permanently delete your Milo account and all associated server records directly inside the iOS app in under 10 seconds.
+          </p>
+        </div>
+        <ol>
+          <li>Open the <strong>Milo</strong> app on your iPhone.</li>
+          <li>Tap the <strong>Profile / Account</strong> button on the top-right of the home screen.</li>
+          <li>Scroll down and tap <strong>Delete Account (Hesabı Sil)</strong>.</li>
+          <li>Confirm the permanent deletion prompt. Your account, authentication tokens, and paired robot records are immediately erased.</li>
+        </ol>
+      </section>
+
+      <section class="policy-section">
+        <h2>2. Request Deletion via Email</h2>
+        <p>
+          If you no longer have access to the app, you may request full account deletion by emailing <strong>support@cerilas.com</strong> with the subject line <strong>“Milo Account Deletion Request”</strong> from the email address or phone number associated with your account. Requests are verified and completed within 7 business days.
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <h2>3. What Data Is Deleted</h2>
+        <ul>
+          <li>User account record (UUID, name, email address, phone number, Apple/Google auth link).</li>
+          <li>Paired robot list and cloud relay configuration.</li>
+          <li>Active session tokens and local app preferences upon sign-out/uninstall.</li>
+          <li><strong>Note on TrueDepth / Face Data:</strong> TrueDepth / ARKit face-tracking data is never stored on any server or disk at any time, so there is zero stored face data to retain.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <img src="assets/milo-logo.png" alt="" width="24" height="24" loading="lazy" style="border-radius: 6px;">
+        <span style="font-size: 0.9rem; font-weight: 600;">Milo</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+        <a href="privacy.html" class="footer-copy" style="text-decoration: none;">Privacy Policy</a>
+        <a href="terms.html" class="footer-copy" style="text-decoration: none;">Terms of Use</a>
+        <a href="data-deletion.html" class="footer-copy" style="text-decoration: none;">Data Deletion</a>
+        <a href="support.html" class="footer-copy" style="text-decoration: none;">Support</a>
+        <p class="footer-copy">© 2026 Milo. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -214,6 +214,9 @@ window.MILO_I18N = {
     },
     footer: {
       privacy: "Gizlilik Politikası",
+      terms: "Kullanım Koşulları",
+      deletion: "Veri Silme",
+      support: "Destek",
       copy: "© 2026 Milo. Tüm hakları saklıdır."
     },
     workflows: {
@@ -466,6 +469,9 @@ window.MILO_I18N = {
     },
     footer: {
       privacy: "Privacy Policy",
+      terms: "Terms of Use",
+      deletion: "Data Deletion",
+      support: "Support",
       copy: "© 2026 Milo. All rights reserved."
     },
     workflows: {

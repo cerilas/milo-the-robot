@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy — Milo: Desktop AI Companion Robot</title>
-  <meta name="description" content="Privacy Policy for Milo: Desktop AI Companion Robot, including TrueDepth / ARKit Face Tracking, Camera, Voice, and Account Data practices.">
+  <meta name="description" content="Comprehensive Privacy Policy for Milo: Desktop AI Companion Robot, detailing TrueDepth / ARKit Face Tracking, Camera, Voice, AI, Hardware, and Account Data practices.">
   <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,66 +12,29 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=9">
   <style>
-    .policy-main {
-      padding: 64px 0 96px;
-    }
-    .policy-container {
-      width: min(820px, 100% - 48px);
-      margin-inline: auto;
-    }
-    .policy-header {
-      padding-bottom: 32px;
-      border-bottom: 1px solid var(--border-subtle);
-      margin-bottom: 40px;
-    }
-    .policy-header h1 {
-      font-size: clamp(2rem, 4vw, 2.8rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      margin-bottom: 10px;
-    }
-    .policy-meta {
-      color: var(--subtext);
-      font-size: 0.9rem;
-    }
-    .policy-section {
-      margin-bottom: 36px;
-      padding-bottom: 28px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    .policy-section:last-child {
-      border-bottom: none;
-    }
-    .policy-section h2 {
-      font-size: 1.3rem;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      margin-bottom: 12px;
-      color: var(--text);
-    }
-    .policy-section p,
-    .policy-section li {
-      color: var(--subtext);
-      font-size: 0.96rem;
-      line-height: 1.7;
-    }
-    .policy-section ul {
-      margin-top: 10px;
-      padding-left: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .policy-section strong {
-      color: var(--text);
-    }
-    .policy-callout {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px 24px;
-      margin: 16px 0;
-    }
+    .policy-main { padding: 64px 0 96px; }
+    .policy-container { width: min(860px, 100% - 48px); margin-inline: auto; }
+    .policy-header { padding-bottom: 32px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 40px; }
+    .policy-header h1 { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 700; letter-spacing: -0.03em; margin-bottom: 10px; }
+    .policy-meta { color: var(--subtext); font-size: 0.9rem; }
+    .policy-toc { background: var(--surface); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 20px 24px; margin-bottom: 40px; }
+    .policy-toc h2 { font-size: 0.95rem; font-weight: 600; margin-bottom: 10px; color: var(--text); }
+    .policy-toc ol { padding-left: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 6px 20px; }
+    .policy-toc a { color: var(--accent-blue); text-decoration: none; font-size: 0.86rem; }
+    .policy-toc a:hover { text-decoration: underline; }
+    .policy-section { margin-bottom: 38px; padding-bottom: 30px; border-bottom: 1px solid var(--border-subtle); }
+    .policy-section:last-child { border-bottom: none; }
+    .policy-section h2 { font-size: 1.32rem; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 14px; color: var(--text); }
+    .policy-section h3 { font-size: 1.04rem; font-weight: 600; margin: 18px 0 8px; color: var(--text); }
+    .policy-section p, .policy-section li { color: var(--subtext); font-size: 0.95rem; line-height: 1.72; }
+    .policy-section p + p { margin-top: 12px; }
+    .policy-section ul { margin-top: 10px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+    .policy-section strong { color: var(--text); }
+    .policy-callout { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px 24px; margin: 16px 0; }
+    .policy-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.88rem; }
+    .policy-table th, .policy-table td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border-subtle); vertical-align: top; }
+    .policy-table th { color: var(--text); font-weight: 600; background: var(--surface); }
+    .policy-table td { color: var(--subtext); }
   </style>
 </head>
 <body>
@@ -82,7 +45,10 @@
         <span class="brand-name">Milo</span>
       </a>
       <div class="nav-actions">
-        <a href="index.html" class="btn btn-nav">Back to Home</a>
+        <a href="terms.html" class="nav-text-btn">Terms</a>
+        <a href="data-deletion.html" class="nav-text-btn">Data Deletion</a>
+        <a href="support.html" class="nav-text-btn">Support</a>
+        <a href="index.html" class="btn btn-nav">Home</a>
       </div>
     </div>
   </header>
@@ -93,14 +59,35 @@
         <p class="eyebrow">Legal &amp; Privacy</p>
         <h1>Privacy Policy</h1>
         <p class="policy-meta">
-          App: <strong>Milo: Desktop AI Companion Robot</strong> &middot; Effective Date: November 28, 2026 &middot; Contact: support@cerilas.com
+          App: <strong>Milo: Desktop AI Companion Robot</strong> &middot; Developer: Cerilas &middot; Effective Date: November 28, 2026 &middot; Contact: support@cerilas.com
         </p>
       </div>
 
+      <nav class="policy-toc" aria-label="Table of Contents">
+        <h2>Table of Contents</h2>
+        <ol>
+          <li><a href="#overview">1. Scope &amp; Overview</a></li>
+          <li><a href="#truedepth">2. TrueDepth Camera &amp; ARKit Face Tracking</a></li>
+          <li><a href="#camera-voice">3. Camera, Visual Analysis &amp; Voice</a></li>
+          <li><a href="#account">4. Account &amp; Authentication Data</a></li>
+          <li><a href="#hardware">5. Robot Hardware, Wi-Fi &amp; Local Network</a></li>
+          <li><a href="#integrations">6. Optional iOS &amp; Cloud Integrations</a></li>
+          <li><a href="#ai-processing">7. Third-Party AI Processing &amp; Consent</a></li>
+          <li><a href="#retention">8. Data Retention &amp; Account Deletion</a></li>
+          <li><a href="#security">9. Security &amp; Encryption</a></li>
+          <li><a href="#rights">10. Your Privacy Rights (GDPR / KVKK / CCPA)</a></li>
+          <li><a href="#children">11. Children’s Privacy</a></li>
+          <li><a href="#changes">12. Policy Updates &amp; Contact</a></li>
+        </ol>
+      </nav>
+
       <section class="policy-section" id="overview">
-        <h2>1. Overview</h2>
+        <h2>1. Scope &amp; Overview</h2>
         <p>
-          Cerilas (“we,” “our,” or “us”) respects your privacy. This Privacy Policy explains how the <strong>Milo: Desktop AI Companion Robot</strong> iOS application (“Milo”) handles information when you use face tracking, camera, voice, account authentication, and optional third-party integrations.
+          Cerilas (“we,” “our,” or “us”) is committed to protecting your privacy and handling your personal information with transparency. This Privacy Policy describes how we collect, use, process, store, and safeguard information when you use the <strong>Milo: Desktop AI Companion Robot</strong> iOS application (“Milo” or the “App”), the companion Milo physical robot hardware, and our website at <strong>https://milo.cerilas.com</strong>.
+        </p>
+        <p>
+          Milo is designed around a privacy-first architecture: sensitive real-time sensor streams—especially Apple TrueDepth / ARKit face-tracking coordinates—are processed strictly on your device in volatile memory and are never stored or transmitted to external servers. Optional cloud, AI, and phone integrations are disabled or gated until you grant explicit permission.
         </p>
       </section>
 
@@ -108,55 +95,176 @@
         <h2>2. TrueDepth Camera &amp; ARKit Face Tracking Data</h2>
         <div class="policy-callout">
           <p>
-            <strong>Summary:</strong> Milo uses Apple’s TrueDepth APIs (ARKit Face Tracking) strictly on-device in real time to keep the physical robot base oriented toward your face. <strong>No face data or TrueDepth data is stored, logged, or shared with any server or third party.</strong>
+            <strong>Core Commitment:</strong> Milo uses Apple’s TrueDepth APIs (ARKit Face Tracking) strictly on-device in real time to keep the physical robot base oriented toward your face. <strong>Zero TrueDepth or face-tracking data is stored on the device, logged, transmitted to our servers, or shared with any third party.</strong>
           </p>
         </div>
+
+        <h3>2.1 What Face Data Is Collected</h3>
+        <p>
+          When you explicitly turn on the Eye / Face Tracking toggle inside Milo’s Face Mode, the App activates Apple’s ARKit face-tracking session using the front-facing TrueDepth camera solely to read a single ephemeral value per frame: your face’s horizontal offset (X-axis position relative to the center of the camera frame).
+        </p>
         <ul>
-          <li>
-            <strong>What Face Data Is Collected:</strong> When you explicitly enable the Eye / Face Tracking toggle in Milo’s Face Mode, Milo uses the front-facing TrueDepth camera via Apple’s ARKit framework solely to read your face’s real-time horizontal position (X-axis offset relative to the camera frame). Milo does <strong>not</strong> collect, extract, or construct facial recognition identifiers, biometric templates, or 3D face meshes for identification.
-          </li>
-          <li>
-            <strong>How Face Data Is Used:</strong> The horizontal face position value is used exclusively in real time on your iPhone to compute left/right motor turn pulses sent over your local network or robot control channel to your paired Milo robot base, allowing Milo to turn and maintain eye contact with you.
-          </li>
-          <li>
-            <strong>Data Storage &amp; Retention:</strong> <strong>Zero TrueDepth or face-tracking data is stored.</strong> Each frame’s horizontal offset is processed ephemerally in volatile memory (RAM) and immediately discarded after the tracking calculation for that frame completes. Face data is never written to disk, database, or logs.
-          </li>
-          <li>
-            <strong>Third-Party Sharing:</strong> <strong>We never share, sell, or transmit TrueDepth or face-tracking data to any third party</strong>, including AI model providers, analytics services, or advertisers.
-          </li>
+          <li>Milo does <strong>not</strong> capture, extract, store, or generate facial recognition identifiers, biometric templates, depth maps, or 3D face meshes for user identification or authentication.</li>
+          <li>Milo does <strong>not</strong> record video or save images during TrueDepth face tracking.</li>
         </ul>
+
+        <h3>2.2 How Face Data Is Used</h3>
+        <p>
+          The real-time horizontal face position is used exclusively by the on-device tracking controller to determine whether the paired Milo robot base should turn slightly left, slightly right, or remain centered in order to maintain natural eye contact while you interact with Milo. Only generic motor movement commands (e.g., left/right turn pulse durations) are sent to the robot base—no facial coordinates, images, or biometric data ever leave the iPhone.
+        </p>
+
+        <h3>2.3 Storage, Retention &amp; Deletion of Face Data</h3>
+        <ul>
+          <li><strong>No Persistent Storage:</strong> TrueDepth and ARKit face-tracking data is processed purely in volatile memory (RAM) for a fraction of a second to calculate the current frame’s orientation.</li>
+          <li><strong>Immediate Discard:</strong> Once the tracking calculation for a frame finishes, the coordinate value is immediately overwritten and discarded. It is never written to local storage, caches, databases, crash logs, or remote servers.</li>
+          <li><strong>Instant User Control:</strong> You can disable Face Tracking at any moment with a single tap on the Face Mode screen or by revoking Camera access in iOS Settings.</li>
+        </ul>
+
+        <h3>2.4 Third-Party Sharing of Face Data</h3>
+        <p>
+          <strong>We never share, sell, rent, or disclose TrueDepth or facial geometry data to any third party</strong>—including AI model providers (such as Google Gemini), analytics services, cloud storage providers, or advertisers.
+        </p>
       </section>
 
       <section class="policy-section" id="camera-voice">
         <h2>3. Camera, Visual Analysis &amp; Voice Data</h2>
+        <h3>3.1 User-Initiated Visual Analysis &amp; Selfies</h3>
         <ul>
-          <li>
-            <strong>User-Initiated Camera &amp; Selfies:</strong> When you explicitly ask Milo to analyze what it sees (e.g., “What am I holding?”) or take a selfie, a single image frame is captured. Visual analysis frames are sent to your configured AI provider (Google Gemini API, using your own API key after your explicit in-app consent) solely to answer your request and are not saved to your photo library unless you ask Milo to take and save a photo.
-          </li>
-          <li>
-            <strong>Microphone &amp; Speech Recognition:</strong> Voice input is used only while Face Mode is active to transcribe your spoken commands via Apple’s Speech Recognition framework and generate spoken responses.
-          </li>
+          <li><strong>Visual Questions (“What am I holding?”):</strong> When you explicitly ask Milo a visual question, the App captures a single still image frame without saving it to your Photo Library. That frame is transmitted directly to your configured AI provider solely to answer your question and is discarded from app memory afterward.</li>
+          <li><strong>Selfies &amp; Photo Capture:</strong> When you explicitly ask Milo to take a photo or selfie, the captured image is saved to your iPhone’s Photo Library (with your Photo Library Add permission) and, only if you also connect Google Drive and request an upload, uploaded to your own Google Drive account.</li>
+          <li><strong>QR Code Pairing:</strong> The rear or front camera may be used to scan pairing QR codes inside the app. QR payloads are processed locally on-device.</li>
+        </ul>
+
+        <h3>3.2 Microphone &amp; Speech Recognition</h3>
+        <ul>
+          <li>Voice input is active only while you are inside Face Mode and have granted Microphone and Speech Recognition permissions.</li>
+          <li>Spoken audio is transcribed into text using Apple’s Speech Recognition framework so Milo can understand your commands. We do not store raw voice recordings on our servers.</li>
         </ul>
       </section>
 
       <section class="policy-section" id="account">
-        <h2>4. Account Information &amp; Sign in with Apple</h2>
+        <h2>4. Account &amp; Authentication Data</h2>
         <p>
-          When you create an account using Sign in with Apple, Google Sign-In, or email/phone authentication, we collect only your account identifier, display name (if provided), and email address or phone number to authenticate your session and sync your paired Milo robot list. You may permanently delete your account and associated server records at any time from the app’s account settings.
+          To pair and manage your Milo robots across sessions, you may sign in using <strong>Sign in with Apple</strong>, <strong>Google Sign-In</strong>, or <strong>Email / Phone Number with SMS OTP</strong>.
         </p>
+        <table class="policy-table">
+          <thead>
+            <tr>
+              <th>Data Category</th>
+              <th>Purpose</th>
+              <th>Storage &amp; Retention</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Account Identifier (Apple ID token, Google sub, or user UUID)</td>
+              <td>Authenticate your session and associate your paired Milo robots.</td>
+              <td>Stored securely on our backend until you delete your account.</td>
+            </tr>
+            <tr>
+              <td>Email Address &amp; Display Name</td>
+              <td>Account recovery, support communication, and profile display (if shared via Apple/Google).</td>
+              <td>Stored until account deletion. Apple private relay emails are fully supported.</td>
+            </tr>
+            <tr>
+              <td>Phone Number (if using SMS OTP)</td>
+              <td>Deliver one-time verification codes for login/registration.</td>
+              <td>Stored until account deletion; never sold or used for marketing spam.</td>
+            </tr>
+            <tr>
+              <td>Paired Robot Metadata (Robot ID, custom name, local IP)</td>
+              <td>Allow your app to reconnect to your Milo robot body.</td>
+              <td>Stored until you unpair the robot or delete your account.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="policy-section" id="hardware">
+        <h2>5. Robot Hardware, Wi-Fi &amp; Local Network Data</h2>
+        <ul>
+          <li><strong>Local Network Discovery:</strong> Milo uses iOS Local Network permissions and Bonjour (`_http._tcp`) to discover and communicate with your physical Milo robot body on the same Wi-Fi network, or while connected to the robot’s temporary setup hotspot (`GISMO_AP`).</li>
+          <li><strong>Wi-Fi Credentials:</strong> During initial robot setup, the Wi-Fi network name (SSID) and password you enter are transmitted directly over the local connection to your robot’s onboard memory so the robot can join your network. Cerilas servers never receive or store your home Wi-Fi password.</li>
+          <li><strong>Battery &amp; Status Telemetry:</strong> Your robot sends basic operational telemetry (online/offline status and battery voltage/percentage) so the App can display battery warnings and protect hardware longevity.</li>
+        </ul>
       </section>
 
       <section class="policy-section" id="integrations">
-        <h2>5. Optional Device &amp; Cloud Integrations</h2>
+        <h2>6. Optional iOS &amp; Cloud Integrations</h2>
         <p>
-          Milo offers optional integrations with iOS Contacts, Calendar, Reminders, Alarms, Location/Weather, Motion/Activity, Google Workspace (Gmail/Drive), and NetGSM. Each integration requires your explicit permission and can be disabled individually at any time inside the app or in iOS Settings. Data from these integrations is accessed only to fulfill your direct voice commands.
+          Milo provides optional integrations that allow the assistant to perform tasks on your behalf only when you ask. Each capability can be toggled on or off individually inside <strong>Integrations &gt; Phone</strong> or revoked in iOS Settings:
+        </p>
+        <ul>
+          <li><strong>Contacts:</strong> Used to look up phone numbers, email addresses, or upcoming birthdays when you ask Milo to call, message, or check a contact.</li>
+          <li><strong>Calendar &amp; Reminders:</strong> Used to read upcoming events/tasks or create new events and reminders upon your voice request.</li>
+          <li><strong>Alarms &amp; Timers:</strong> Used to schedule and manage alarms or timers created through Milo (via AlarmKit on iOS 26+ or local notifications).</li>
+          <li><strong>Location &amp; Weather:</strong> Used only when you ask for your current location, local weather forecast, or Maps directions.</li>
+          <li><strong>Motion &amp; Activity:</strong> Used only when you ask about your step count, distance, or activity status.</li>
+          <li><strong>Phone Calls &amp; Messages (SMS / WhatsApp):</strong> Milo never places calls or sends system SMS/WhatsApp messages without your explicit confirmation. On iOS, calls and system messages open Apple’s confirmation prompt.</li>
+          <li><strong>Google Workspace (Gmail &amp; Google Drive):</strong> Optional OAuth 2.0 integration. Only requested scopes (reading/replying to emails you ask about, or uploading photos/documents you instruct Milo to save) are accessed.</li>
+          <li><strong>NetGSM (Optional Enterprise SMS):</strong> If you configure your own NetGSM credentials, SMS messages you explicitly command are dispatched via NetGSM’s API.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section" id="ai-processing">
+        <h2>7. Third-Party AI Processing &amp; Explicit Consent</h2>
+        <p>
+          Before Face Mode’s AI conversation features can be activated, Milo displays a dedicated in-app <strong>Data Sharing &amp; AI Consent</strong> screen. You must explicitly review and accept this disclosure—and provide your own API key—before any text or user-initiated visual prompt is sent to Google’s Gemini API.
+        </p>
+        <p>
+          We do <strong>not</strong> use your personal data to train our own AI models, and we do <strong>not</strong> sell your data to data brokers or advertising networks.
         </p>
       </section>
 
-      <section class="policy-section" id="contact">
-        <h2>6. Contact Us</h2>
+      <section class="policy-section" id="retention">
+        <h2>8. Data Retention &amp; Account Deletion</h2>
         <p>
-          If you have any questions about this Privacy Policy or our data practices, please contact us at <strong>support@cerilas.com</strong>.
+          We retain your account profile and paired robot records only for as long as your account remains active. You may permanently delete your account and all associated server-side data at any time:
+        </p>
+        <ul>
+          <li><strong>In-App Deletion:</strong> Open the App &rarr; Account Profile &rarr; <strong>Delete Account</strong>. This immediately erases your account, session tokens, and paired robot records from our servers.</li>
+          <li><strong>Web / Email Request:</strong> Visit our <a href="data-deletion.html" style="color: var(--accent-blue);">Account &amp; Data Deletion</a> page or email <strong>support@cerilas.com</strong> from your registered email address.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section" id="security">
+        <h2>9. Security &amp; Encryption</h2>
+        <p>
+          All communications between the Milo app, our backend services, and third-party APIs use industry-standard TLS/HTTPS and WSS encryption in transit. Sensitive local credentials (such as your AI API key and session tokens) are stored using iOS secure storage mechanisms.
+        </p>
+      </section>
+
+      <section class="policy-section" id="rights">
+        <h2>10. Your Privacy Rights (GDPR, KVKK &amp; CCPA)</h2>
+        <p>
+          Depending on your jurisdiction (including the European Economic Area under GDPR, Türkiye under KVKK Law No. 6698, and California under CCPA/CPRA), you have the right to:
+        </p>
+        <ul>
+          <li>Access and request a copy of the personal data we hold about you;</li>
+          <li>Request correction of inaccurate or incomplete personal information;</li>
+          <li>Request deletion (“right to be forgotten”) of your account and personal data;</li>
+          <li>Withdraw consent for any optional permission or integration at any time;</li>
+          <li>Lodge a complaint with your local data protection authority.</li>
+        </ul>
+        <p>
+          To exercise any of these rights, contact us at <strong>support@cerilas.com</strong>. We respond to all verified requests within 30 days.
+        </p>
+      </section>
+
+      <section class="policy-section" id="children">
+        <h2>11. Children’s Privacy</h2>
+        <p>
+          Milo is not directed to children under the age of 13 (or the equivalent minimum age in your jurisdiction) without verifiable parental consent. We do not knowingly collect personal information from children under 13. If you believe a child has provided personal data to us, please contact <strong>support@cerilas.com</strong> so we can promptly delete it.
+        </p>
+      </section>
+
+      <section class="policy-section" id="changes">
+        <h2>12. Policy Updates &amp; Contact</h2>
+        <p>
+          We may update this Privacy Policy from time to time to reflect new features or legal requirements. Any material updates will be posted on this page with an updated Effective Date.
+        </p>
+        <p>
+          <strong>Data Controller / Contact:</strong> Cerilas &middot; Email: <strong>support@cerilas.com</strong> &middot; Website: <strong>https://milo.cerilas.com</strong>
         </p>
       </section>
     </div>
@@ -168,7 +276,13 @@
         <img src="assets/milo-logo.png" alt="" width="24" height="24" loading="lazy" style="border-radius: 6px;">
         <span style="font-size: 0.9rem; font-weight: 600;">Milo</span>
       </div>
-      <p class="footer-copy">© 2026 Milo. All rights reserved.</p>
+      <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+        <a href="privacy.html" class="footer-copy" style="text-decoration: none;">Privacy Policy</a>
+        <a href="terms.html" class="footer-copy" style="text-decoration: none;">Terms of Use</a>
+        <a href="data-deletion.html" class="footer-copy" style="text-decoration: none;">Data Deletion</a>
+        <a href="support.html" class="footer-copy" style="text-decoration: none;">Support</a>
+        <p class="footer-copy">© 2026 Milo. All rights reserved.</p>
+      </div>
     </div>
   </footer>
 </body>
