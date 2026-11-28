@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Account &amp; Data Deletion — Milo: Desktop AI Companion Robot</title>
-  <meta name="description" content="How to permanently delete your Milo account and all associated personal data.">
+  <title>Hesap ve Veri Silme — Milo: Masaüstü Yapay Zeka Robotu</title>
+  <meta name="description" content="Milo hesabınızı ve ilişkili tüm kişisel verilerinizi kalıcı olarak nasıl sileceğinizi öğrenin.">
   <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,59 +29,79 @@
 <body>
   <header class="site-header">
     <div class="container nav-bar">
-      <a href="index.html" class="brand-link" aria-label="Milo Home">
+      <a href="index.html" class="brand-link" aria-label="Milo Ana Sayfa">
         <img src="assets/milo-logo.png" alt="Milo" class="brand-logo" width="26" height="26">
         <span class="brand-name">Milo</span>
       </a>
       <div class="nav-actions">
-        <a href="privacy.html" class="nav-text-btn">Privacy</a>
-        <a href="terms.html" class="nav-text-btn">Terms</a>
-        <a href="support.html" class="nav-text-btn">Support</a>
-        <a href="index.html" class="btn btn-nav">Home</a>
+        <button type="button" id="policy-lang-btn" class="lang-toggle">EN</button>
+        <a href="privacy.html" class="nav-text-btn" data-tr="Gizlilik" data-en="Privacy">Gizlilik</a>
+        <a href="terms.html" class="nav-text-btn" data-tr="Kullanım Koşulları" data-en="Terms">Kullanım Koşulları</a>
+        <a href="support.html" class="nav-text-btn" data-tr="Destek" data-en="Support">Destek</a>
+        <a href="index.html" class="btn btn-nav" data-tr="Ana Sayfa" data-en="Home">Ana Sayfa</a>
       </div>
     </div>
   </header>
 
   <main class="policy-main">
-    <div class="policy-container">
+    <div class="policy-container" data-lang="tr">
       <div class="policy-header">
         <p class="eyebrow">App Store Guideline 5.1.1(v)</p>
-        <h1>Account &amp; Data Deletion</h1>
+        <h1>Hesap ve Veri Silme</h1>
         <p class="policy-meta">
-          App: <strong>Milo: Desktop AI Companion Robot</strong> &middot; Effective Date: November 28, 2026 &middot; Contact: support@cerilas.com
+          Uygulama: <strong>Milo: Desktop AI Companion Robot</strong> &middot; Yürürlük Tarihi: 28 Kasım 2026 &middot; İletişim: support@cerilas.com
         </p>
       </div>
 
       <section class="policy-section">
-        <h2>1. How to Delete Your Account In-App (Instant)</h2>
+        <h2>1. Uygulama İçinden Hesabı Anında Silme</h2>
         <div class="policy-callout">
           <p>
-            You can permanently delete your Milo account and all associated server records directly inside the iOS app in under 10 seconds.
+            Milo hesabınızı ve sunucularımızdaki tüm ilişkili kayıtları doğrudan iOS uygulaması içinden 10 saniyeden kısa sürede kalıcı olarak silebilirsiniz.
           </p>
         </div>
         <ol>
-          <li>Open the <strong>Milo</strong> app on your iPhone.</li>
-          <li>Tap the <strong>Profile / Account</strong> button on the top-right of the home screen.</li>
-          <li>Scroll down and tap <strong>Delete Account (Hesabı Sil)</strong>.</li>
-          <li>Confirm the permanent deletion prompt. Your account, authentication tokens, and paired robot records are immediately erased.</li>
+          <li>iPhone’unuzda <strong>Milo</strong> uygulamasını açın.</li>
+          <li>Ana ekranın sağ üst köşesindeki <strong>Profil / Hesap</strong> butonuna dokunun.</li>
+          <li>Aşağı kaydırın ve <strong>Hesabı Sil</strong> seçeneğine dokunun.</li>
+          <li>Kalıcı silme onayını verin. Hesabınız, oturum belirteçleriniz ve eşleştirilmiş robot kayıtlarınız sunucularımızdan anında silinir.</li>
         </ol>
       </section>
 
       <section class="policy-section">
-        <h2>2. Request Deletion via Email</h2>
+        <h2>2. E-posta ile Veri Silme Talebi</h2>
         <p>
-          If you no longer have access to the app, you may request full account deletion by emailing <strong>support@cerilas.com</strong> with the subject line <strong>“Milo Account Deletion Request”</strong> from the email address or phone number associated with your account. Requests are verified and completed within 7 business days.
+          Uygulamaya erişiminiz yoksa, hesabınıza bağlı e-posta adresi veya telefon numarasından <strong>support@cerilas.com</strong> adresine <strong>“Milo Hesap Silme Talebi”</strong> konu başlığıyla e-posta göndererek hesabınızın silinmesini talep edebilirsiniz. Talepler doğrulandıktan sonra en geç 7 iş günü içinde tamamlanır.
         </p>
       </section>
 
       <section class="policy-section">
-        <h2>3. What Data Is Deleted</h2>
+        <h2>3. Hangi Veriler Silinir?</h2>
         <ul>
-          <li>User account record (UUID, name, email address, phone number, Apple/Google auth link).</li>
-          <li>Paired robot list and cloud relay configuration.</li>
-          <li>Active session tokens and local app preferences upon sign-out/uninstall.</li>
-          <li><strong>Note on TrueDepth / Face Data:</strong> TrueDepth / ARKit face-tracking data is never stored on any server or disk at any time, so there is zero stored face data to retain.</li>
+          <li>Kullanıcı hesap kaydı (UUID, ad, e-posta adresi, telefon numarası, Apple/Google kimlik bağlantısı).</li>
+          <li>Eşleştirilmiş robot listesi ve bulut bağlantı yapılandırmaları.</li>
+          <li>Aktif oturum belirteçleri ve uygulama silindiğinde yerel tercihler.</li>
+          <li><strong>TrueDepth / Yüz Verileri Hakkında:</strong> TrueDepth / ARKit yüz takibi verileri hiçbir zaman sunucuda veya diskte saklanmadığı için geride tutulan hiçbir yüz verisi bulunmaz.</li>
         </ul>
+      </section>
+    </div>
+
+    <div class="policy-container" data-lang="en" hidden>
+      <div class="policy-header">
+        <p class="eyebrow">App Store Guideline 5.1.1(v)</p>
+        <h1>Account &amp; Data Deletion</h1>
+        <p class="policy-meta">App: <strong>Milo: Desktop AI Companion Robot</strong> &middot; Contact: support@cerilas.com</p>
+      </div>
+      <section class="policy-section">
+        <h2>1. Delete In-App (Instant)</h2>
+        <ol>
+          <li>Open the <strong>Milo</strong> app and tap <strong>Profile / Account</strong>.</li>
+          <li>Tap <strong>Delete Account</strong> and confirm to permanently erase your account, tokens, and paired robots.</li>
+        </ol>
+      </section>
+      <section class="policy-section">
+        <h2>2. Email Request</h2>
+        <p>Email <strong>support@cerilas.com</strong> with subject <strong>“Milo Account Deletion Request”</strong>. TrueDepth face data is never stored on any server.</p>
       </section>
     </div>
   </main>
@@ -93,13 +113,30 @@
         <span style="font-size: 0.9rem; font-weight: 600;">Milo</span>
       </div>
       <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
-        <a href="privacy.html" class="footer-copy" style="text-decoration: none;">Privacy Policy</a>
-        <a href="terms.html" class="footer-copy" style="text-decoration: none;">Terms of Use</a>
-        <a href="data-deletion.html" class="footer-copy" style="text-decoration: none;">Data Deletion</a>
-        <a href="support.html" class="footer-copy" style="text-decoration: none;">Support</a>
-        <p class="footer-copy">© 2026 Milo. All rights reserved.</p>
+        <a href="privacy.html" class="footer-copy" style="text-decoration: none;" data-tr="Gizlilik Politikası" data-en="Privacy Policy">Gizlilik Politikası</a>
+        <a href="terms.html" class="footer-copy" style="text-decoration: none;" data-tr="Kullanım Koşulları" data-en="Terms of Use">Kullanım Koşulları</a>
+        <a href="data-deletion.html" class="footer-copy" style="text-decoration: none;" data-tr="Veri Silme" data-en="Data Deletion">Veri Silme</a>
+        <a href="support.html" class="footer-copy" style="text-decoration: none;" data-tr="Destek" data-en="Support">Destek</a>
+        <p class="footer-copy" data-tr="© 2026 Milo. Tüm hakları saklıdır." data-en="© 2026 Milo. All rights reserved.">© 2026 Milo. Tüm hakları saklıdır.</p>
       </div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      let lang = localStorage.getItem("milo-lang") === "en" ? "en" : "tr";
+      const btn = document.getElementById("policy-lang-btn");
+      function apply(l) {
+        lang = l;
+        localStorage.setItem("milo-lang", l);
+        document.documentElement.lang = l;
+        document.querySelectorAll("[data-lang]").forEach((el) => { el.hidden = el.dataset.lang !== l; });
+        document.querySelectorAll("[data-tr][data-en]").forEach((el) => { el.textContent = el.dataset[l]; });
+        if (btn) btn.textContent = l === "tr" ? "EN" : "TR";
+      }
+      if (btn) btn.addEventListener("click", () => apply(lang === "tr" ? "en" : "tr"));
+      apply(lang);
+    })();
+  </script>
 </body>
 </html>

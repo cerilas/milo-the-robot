@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Terms of Use (EULA) — Milo: Desktop AI Companion Robot</title>
-  <meta name="description" content="Terms of Use and End User License Agreement for Milo: Desktop AI Companion Robot.">
+  <title>Kullanım Koşulları (EULA) — Milo: Masaüstü Yapay Zeka Robotu</title>
+  <meta name="description" content="Milo: Masaüstü Yapay Zeka Robotu Kullanım Koşulları ve Son Kullanıcı Lisans Sözleşmesi.">
   <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,21 +29,83 @@
 <body>
   <header class="site-header">
     <div class="container nav-bar">
-      <a href="index.html" class="brand-link" aria-label="Milo Home">
+      <a href="index.html" class="brand-link" aria-label="Milo Ana Sayfa">
         <img src="assets/milo-logo.png" alt="Milo" class="brand-logo" width="26" height="26">
         <span class="brand-name">Milo</span>
       </a>
       <div class="nav-actions">
-        <a href="privacy.html" class="nav-text-btn">Privacy</a>
-        <a href="data-deletion.html" class="nav-text-btn">Data Deletion</a>
-        <a href="support.html" class="nav-text-btn">Support</a>
-        <a href="index.html" class="btn btn-nav">Home</a>
+        <button type="button" id="policy-lang-btn" class="lang-toggle">EN</button>
+        <a href="privacy.html" class="nav-text-btn" data-tr="Gizlilik" data-en="Privacy">Gizlilik</a>
+        <a href="data-deletion.html" class="nav-text-btn" data-tr="Veri Silme" data-en="Data Deletion">Veri Silme</a>
+        <a href="support.html" class="nav-text-btn" data-tr="Destek" data-en="Support">Destek</a>
+        <a href="index.html" class="btn btn-nav" data-tr="Ana Sayfa" data-en="Home">Ana Sayfa</a>
       </div>
     </div>
   </header>
 
   <main class="policy-main">
-    <div class="policy-container">
+    <div class="policy-container" data-lang="tr">
+      <div class="policy-header">
+        <p class="eyebrow">Yasal</p>
+        <h1>Kullanım Koşulları (EULA)</h1>
+        <p class="policy-meta">
+          Uygulama: <strong>Milo: Desktop AI Companion Robot</strong> &middot; Yürürlük Tarihi: 28 Kasım 2026 &middot; İletişim: support@cerilas.com
+        </p>
+      </div>
+
+      <section class="policy-section">
+        <h2>1. Koşulların Kabulü</h2>
+        <p>
+          <strong>Milo: Desktop AI Companion Robot</strong> iOS uygulamasını (“Uygulama”) indirerek, kurarak veya fiziksel Milo robot donanımıyla eşleştirerek işbu Kullanım Koşullarını ve <a href="privacy.html" style="color: var(--accent-blue);">Gizlilik Politikamızı</a> kabul etmiş olursunuz. iOS cihazlarda bu koşullar, uygun olduğu ölçüde Apple’ın Standart Lisanslı Uygulama Son Kullanıcı Lisans Sözleşmesi (Standard EULA) hükümlerini içerir.
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <h2>2. Lisans Kapsamı ve Kısıtlamalar</h2>
+        <p>
+          Cerilas, sahip olduğunuz veya kontrol ettiğiniz Apple markalı cihazlarda yalnızca kişisel veya yetkilendirilmiş kurumsal kullanım amacıyla Uygulamayı kullanmanız için size sınırlı, münhasır olmayan, devredilemez ve geri alınabilir bir lisans verir. Uygulamayı tersine mühendislik işlemine tabi tutamaz, yeniden dağıtamaz veya hukuka aykırı gözetleme/istenmeyen mesaj amaçlarıyla kullanamazsınız.
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <h2>3. Yapay Zeka Yanıtları Hakkında Bilgilendirme</h2>
+        <p>
+          Milo’nun sohbet, görsel analiz ve asistan yanıtları (kendi API anahtarınız üzerinden bağladığınız Google Gemini gibi) üçüncü taraf yapay zeka modelleri tarafından üretilir. Yapay zeka yanıtları zaman zaman hatalı veya eksik olabilir; Milo’yu tıbbi, hukuki, finansal veya acil durum kararları için tek başına dayanak olarak kullanmayınız.
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <h2>4. Donanım ve Batarya Güvenliği</h2>
+        <ul>
+          <li>Milo’nun motorlu robot gövdesini yalnızca düz, dengeli yüzeylerde; masa kenarlarından, sudan ve aşırı ısıdan uzakta kullanın.</li>
+          <li>Milo dönerken veya kalibrasyon yaparken motorlu tekerlekleri/standı zorlamayın ve engellemeyin.</li>
+          <li>Cihazı yalnızca kutudan çıkan veya sertifikalı USB güç adaptörü ile şarj edin. Pil seviyesi %5’in altına düştüğünde devreye giren düşük pil kilidi aktifken cihazı şarja takmadan kullanmaya devam etmeyin.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section">
+        <h2>5. Hesap Sonlandırma ve Silme</h2>
+        <p>
+          Uygulama içindeki <strong>Hesabı Sil</strong> seçeneğini veya <a href="data-deletion.html" style="color: var(--accent-blue);">Veri Silme Politikamızı</a> kullanarak hesabınızı dilediğiniz zaman kalıcı olarak silebilirsiniz. Altyapımızı kötüye kullanan hesapları askıya alma hakkımız saklıdır.
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <h2>6. Sorumluluk Sınırı ve Apple Hükümleri</h2>
+        <p>
+          Uygulanabilir hukukun izin verdiği azami ölçüde Uygulama “olduğu gibi” sunulmaktadır. Apple Inc. ve bağlı ortaklıkları iOS Uygulaması bakımından işbu Sözleşmenin üçüncü taraf lehtarlarıdır ve Apple’ın Uygulama için bakım veya destek hizmeti sunma yükümlülüğü bulunmamaktadır.
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <h2>7. İletişim</h2>
+        <p>
+          Kullanım Koşulları hakkındaki sorularınız için <strong>support@cerilas.com</strong> adresinden bizimle iletişime geçebilirsiniz.
+        </p>
+      </section>
+    </div>
+
+    <div class="policy-container" data-lang="en" hidden>
       <div class="policy-header">
         <p class="eyebrow">Legal</p>
         <h1>Terms of Use (EULA)</h1>
@@ -51,56 +113,17 @@
           App: <strong>Milo: Desktop AI Companion Robot</strong> &middot; Effective Date: November 28, 2026 &middot; Contact: support@cerilas.com
         </p>
       </div>
-
       <section class="policy-section">
-        <h2>1. Acceptance of Terms</h2>
-        <p>
-          By downloading, installing, or using the <strong>Milo: Desktop AI Companion Robot</strong> iOS application (“App”) or pairing it with Milo hardware, you agree to be bound by these Terms of Use and our <a href="privacy.html" style="color: var(--accent-blue);">Privacy Policy</a>. If you are using the App on Apple iOS, these terms incorporate Apple’s Licensed Application End User License Agreement (Standard EULA) where applicable.
-        </p>
+        <h2>1. Acceptance &amp; License</h2>
+        <p>By using Milo, you agree to these Terms, our <a href="privacy.html" style="color: var(--accent-blue);">Privacy Policy</a>, and Apple’s Standard EULA. You receive a limited, non-transferable license for personal or authorized internal use on Apple-branded devices.</p>
       </section>
-
       <section class="policy-section">
-        <h2>2. License Grant &amp; Restrictions</h2>
-        <p>
-          Cerilas grants you a limited, non-exclusive, non-transferable, revocable license to use the App on Apple-branded devices you own or control, solely for personal or authorized internal business use. You may not reverse engineer, decompile, redistribute, or use the App for unlawful surveillance or automated spam.
-        </p>
+        <h2>2. AI Disclaimer &amp; Hardware Safety</h2>
+        <p>AI responses are generated via your configured third-party AI API and may occasionally be inaccurate; do not rely on them for medical, legal, or emergency decisions. Always operate the Milo robot base on flat surfaces and charge with certified USB adapters.</p>
       </section>
-
       <section class="policy-section">
-        <h2>3. AI-Generated Responses Disclaimer</h2>
-        <p>
-          Milo’s conversational, visual, and assistant responses are generated using third-party AI models (such as Google Gemini via your configured API key). AI responses may occasionally be inaccurate, incomplete, or unsuitable for critical decisions. Do not rely on Milo for medical, legal, financial, or emergency advice.
-        </p>
-      </section>
-
-      <section class="policy-section">
-        <h2>4. Hardware &amp; Battery Safety</h2>
-        <ul>
-          <li>Operate the Milo motorized robot base only on flat, stable surfaces away from edges, water, and extreme heat.</li>
-          <li>Do not force or obstruct the motorized wheels/stand while Milo is turning or calibrating.</li>
-          <li>Charge the unit only with the supplied or certified USB power adapter. Do not continue operating the robot if the battery warning lock activates below 5% charge.</li>
-        </ul>
-      </section>
-
-      <section class="policy-section">
-        <h2>5. Account Termination &amp; Deletion</h2>
-        <p>
-          You may stop using the App and permanently delete your account at any time via the in-app <strong>Delete Account</strong> option or by following our <a href="data-deletion.html" style="color: var(--accent-blue);">Data Deletion Policy</a>. We reserve the right to suspend accounts that abuse or attempt to compromise our backend infrastructure.
-        </p>
-      </section>
-
-      <section class="policy-section">
-        <h2>6. Limitation of Liability &amp; Apple Beneficiaries</h2>
-        <p>
-          To the maximum extent permitted by applicable law, Cerilas provides the App “as is” without warranties of any kind. Apple Inc. and its subsidiaries are third-party beneficiaries of this Agreement with respect to the iOS App, and Apple has no obligation to provide maintenance or support services for the App.
-        </p>
-      </section>
-
-      <section class="policy-section">
-        <h2>7. Contact</h2>
-        <p>
-          For questions regarding these Terms of Use, please contact <strong>support@cerilas.com</strong>.
-        </p>
+        <h2>3. Contact</h2>
+        <p>Questions: <strong>support@cerilas.com</strong></p>
       </section>
     </div>
   </main>
@@ -112,13 +135,30 @@
         <span style="font-size: 0.9rem; font-weight: 600;">Milo</span>
       </div>
       <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
-        <a href="privacy.html" class="footer-copy" style="text-decoration: none;">Privacy Policy</a>
-        <a href="terms.html" class="footer-copy" style="text-decoration: none;">Terms of Use</a>
-        <a href="data-deletion.html" class="footer-copy" style="text-decoration: none;">Data Deletion</a>
-        <a href="support.html" class="footer-copy" style="text-decoration: none;">Support</a>
-        <p class="footer-copy">© 2026 Milo. All rights reserved.</p>
+        <a href="privacy.html" class="footer-copy" style="text-decoration: none;" data-tr="Gizlilik Politikası" data-en="Privacy Policy">Gizlilik Politikası</a>
+        <a href="terms.html" class="footer-copy" style="text-decoration: none;" data-tr="Kullanım Koşulları" data-en="Terms of Use">Kullanım Koşulları</a>
+        <a href="data-deletion.html" class="footer-copy" style="text-decoration: none;" data-tr="Veri Silme" data-en="Data Deletion">Veri Silme</a>
+        <a href="support.html" class="footer-copy" style="text-decoration: none;" data-tr="Destek" data-en="Support">Destek</a>
+        <p class="footer-copy" data-tr="© 2026 Milo. Tüm hakları saklıdır." data-en="© 2026 Milo. All rights reserved.">© 2026 Milo. Tüm hakları saklıdır.</p>
       </div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      let lang = localStorage.getItem("milo-lang") === "en" ? "en" : "tr";
+      const btn = document.getElementById("policy-lang-btn");
+      function apply(l) {
+        lang = l;
+        localStorage.setItem("milo-lang", l);
+        document.documentElement.lang = l;
+        document.querySelectorAll("[data-lang]").forEach((el) => { el.hidden = el.dataset.lang !== l; });
+        document.querySelectorAll("[data-tr][data-en]").forEach((el) => { el.textContent = el.dataset[l]; });
+        if (btn) btn.textContent = l === "tr" ? "EN" : "TR";
+      }
+      if (btn) btn.addEventListener("click", () => apply(lang === "tr" ? "en" : "tr"));
+      apply(lang);
+    })();
+  </script>
 </body>
 </html>
