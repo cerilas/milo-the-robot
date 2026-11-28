@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Milo: Desktop AI Companion Robot</title>
+  <meta name="description" content="Privacy Policy for Milo: Desktop AI Companion Robot, including TrueDepth / ARKit Face Tracking, Camera, Voice, and Account Data practices.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=9">
+  <style>
+    .policy-main {
+      padding: 64px 0 96px;
+    }
+    .policy-container {
+      width: min(820px, 100% - 48px);
+      margin-inline: auto;
+    }
+    .policy-header {
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 40px;
+    }
+    .policy-header h1 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+    .policy-meta {
+      color: var(--subtext);
+      font-size: 0.9rem;
+    }
+    .policy-section {
+      margin-bottom: 36px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .policy-section:last-child {
+      border-bottom: none;
+    }
+    .policy-section h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    .policy-section p,
+    .policy-section li {
+      color: var(--subtext);
+      font-size: 0.96rem;
+      line-height: 1.7;
+    }
+    .policy-section ul {
+      margin-top: 10px;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .policy-section strong {
+      color: var(--text);
+    }
+    .policy-callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 24px;
+      margin: 16px 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-link" aria-label="Milo Home">
+        <img src="assets/milo-logo.png" alt="Milo" class="brand-logo" width="26" height="26">
+        <span class="brand-name">Milo</span>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-nav">Back to Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="policy-main">
+    <div class="policy-container">
+      <div class="policy-header">
+        <p class="eyebrow">Legal &amp; Privacy</p>
+        <h1>Privacy Policy</h1>
+        <p class="policy-meta">
+          App: <strong>Milo: Desktop AI Companion Robot</strong> &middot; Effective Date: November 28, 2026 &middot; Contact: support@cerilas.com
+        </p>
+      </div>
+
+      <section class="policy-section" id="overview">
+        <h2>1. Overview</h2>
+        <p>
+          Cerilas (“we,” “our,” or “us”) respects your privacy. This Privacy Policy explains how the <strong>Milo: Desktop AI Companion Robot</strong> iOS application (“Milo”) handles information when you use face tracking, camera, voice, account authentication, and optional third-party integrations.
+        </p>
+      </section>
+
+      <section class="policy-section" id="truedepth">
+        <h2>2. TrueDepth Camera &amp; ARKit Face Tracking Data</h2>
+        <div class="policy-callout">
+          <p>
+            <strong>Summary:</strong> Milo uses Apple’s TrueDepth APIs (ARKit Face Tracking) strictly on-device in real time to keep the physical robot base oriented toward your face. <strong>No face data or TrueDepth data is stored, logged, or shared with any server or third party.</strong>
+          </p>
+        </div>
+        <ul>
+          <li>
+            <strong>What Face Data Is Collected:</strong> When you explicitly enable the Eye / Face Tracking toggle in Milo’s Face Mode, Milo uses the front-facing TrueDepth camera via Apple’s ARKit framework solely to read your face’s real-time horizontal position (X-axis offset relative to the camera frame). Milo does <strong>not</strong> collect, extract, or construct facial recognition identifiers, biometric templates, or 3D face meshes for identification.
+          </li>
+          <li>
+            <strong>How Face Data Is Used:</strong> The horizontal face position value is used exclusively in real time on your iPhone to compute left/right motor turn pulses sent over your local network or robot control channel to your paired Milo robot base, allowing Milo to turn and maintain eye contact with you.
+          </li>
+          <li>
+            <strong>Data Storage &amp; Retention:</strong> <strong>Zero TrueDepth or face-tracking data is stored.</strong> Each frame’s horizontal offset is processed ephemerally in volatile memory (RAM) and immediately discarded after the tracking calculation for that frame completes. Face data is never written to disk, database, or logs.
+          </li>
+          <li>
+            <strong>Third-Party Sharing:</strong> <strong>We never share, sell, or transmit TrueDepth or face-tracking data to any third party</strong>, including AI model providers, analytics services, or advertisers.
+          </li>
+        </ul>
+      </section>
+
+      <section class="policy-section" id="camera-voice">
+        <h2>3. Camera, Visual Analysis &amp; Voice Data</h2>
+        <ul>
+          <li>
+            <strong>User-Initiated Camera &amp; Selfies:</strong> When you explicitly ask Milo to analyze what it sees (e.g., “What am I holding?”) or take a selfie, a single image frame is captured. Visual analysis frames are sent to your configured AI provider (Google Gemini API, using your own API key after your explicit in-app consent) solely to answer your request and are not saved to your photo library unless you ask Milo to take and save a photo.
+          </li>
+          <li>
+            <strong>Microphone &amp; Speech Recognition:</strong> Voice input is used only while Face Mode is active to transcribe your spoken commands via Apple’s Speech Recognition framework and generate spoken responses.
+          </li>
+        </ul>
+      </section>
+
+      <section class="policy-section" id="account">
+        <h2>4. Account Information &amp; Sign in with Apple</h2>
+        <p>
+          When you create an account using Sign in with Apple, Google Sign-In, or email/phone authentication, we collect only your account identifier, display name (if provided), and email address or phone number to authenticate your session and sync your paired Milo robot list. You may permanently delete your account and associated server records at any time from the app’s account settings.
+        </p>
+      </section>
+
+      <section class="policy-section" id="integrations">
+        <h2>5. Optional Device &amp; Cloud Integrations</h2>
+        <p>
+          Milo offers optional integrations with iOS Contacts, Calendar, Reminders, Alarms, Location/Weather, Motion/Activity, Google Workspace (Gmail/Drive), and NetGSM. Each integration requires your explicit permission and can be disabled individually at any time inside the app or in iOS Settings. Data from these integrations is accessed only to fulfill your direct voice commands.
+        </p>
+      </section>
+
+      <section class="policy-section" id="contact">
+        <h2>6. Contact Us</h2>
+        <p>
+          If you have any questions about this Privacy Policy or our data practices, please contact us at <strong>support@cerilas.com</strong>.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <img src="assets/milo-logo.png" alt="" width="24" height="24" loading="lazy" style="border-radius: 6px;">
+        <span style="font-size: 0.9rem; font-weight: 600;">Milo</span>
+      </div>
+      <p class="footer-copy">© 2026 Milo. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -213,6 +213,7 @@ window.MILO_I18N = {
       success: (company) => `Teşekkürler! ${company} için kurumsal teklif talebiniz alındı.`
     },
     footer: {
+      privacy: "Gizlilik Politikası",
       copy: "© 2026 Milo. Tüm hakları saklıdır."
     },
     workflows: {
@@ -464,6 +465,7 @@ window.MILO_I18N = {
       success: (company) => `Thank you! Your corporate quote request for ${company} has been received.`
     },
     footer: {
+      privacy: "Privacy Policy",
       copy: "© 2026 Milo. All rights reserved."
     },
     workflows: {
