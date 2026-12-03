@@ -235,15 +235,47 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => renderMoment(idx));
   });
 
-  const WF_ICONS = {
-    camera: '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
-    spark: '<path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>',
-    mail: '<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>',
-    drive: '<polygon points="12 3 4 17 8 21 16 21 20 17 12 3"/>',
-    chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
-    mic: '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/>',
-    calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
-    phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>'
+  const WF_BRAND_LOGOS = {
+    camera: {
+      type: "svg",
+      stroke: true,
+      markup: '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>'
+    },
+    mic: {
+      type: "svg",
+      stroke: true,
+      markup: '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/>'
+    },
+    spark: {
+      type: "svg",
+      stroke: false,
+      markup: '<defs><linearGradient id="wf-gemini-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4E8EFF"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#D96570"/></linearGradient></defs><path fill="url(#wf-gemini-grad)" d="M12 2C12 7.52 7.52 12 2 12c5.52 0 10 4.48 10 10 0-5.52 4.48-10 10-10-5.52 0-10-4.48-10-10z"/>'
+    },
+    mail: {
+      type: "svg",
+      stroke: false,
+      markup: '<path fill="#4285F4" d="M2 7.5V19c0 1.1.9 2 2 2h3v-8.5L2 8.7V7.5z"/><path fill="#34A853" d="M22 7.5V19c0 1.1-.9 2-2 2h-3v-8.5l5-3.8V7.5z"/><path fill="#FBBC05" d="M17 12.5V5.2l3.4-2.5A1.5 1.5 0 0 1 22 4v4.7l-5 3.8z"/><path fill="#EA4335" d="M7 12.5L12 16.3l5-3.8V5.2L12 9 7 5.2v7.3z"/><path fill="#C5221F" d="M2 4c0-1.2 1.4-1.9 2.4-1.2L7 5.2v7.3L2 8.7V4z"/>'
+    },
+    drive: {
+      type: "svg",
+      stroke: false,
+      markup: '<path fill="#0066DA" d="M4.2 19.6L1.7 15.2a1.2 1.2 0 0 1 0-1.2L8.3 2.7a1.2 1.2 0 0 1 1-.6h5.4l-6.6 11.4-3.9 6.1z"/><path fill="#00AC47" d="M22.3 14a1.2 1.2 0 0 1 0 1.2l-2.5 4.4a1.2 1.2 0 0 1-1 .6H5.2a1.2 1.2 0 0 1-1-.6l3.9-6.1h14.2z"/><path fill="#EA4335" d="M19.8 19.6l2.5-4.4a1.2 1.2 0 0 0 0-1.2l-6.6-11.3a1.2 1.2 0 0 0-1-.6H9.3l6.6 11.4 3.9 6.1z" opacity="0"/><path fill="#FFBA00" d="M15.7 2.7a1.2 1.2 0 0 0-1-.6H9.3l6.6 11.4h6.4a1.2 1.2 0 0 0 0-.6L15.7 2.7z"/><path fill="#00832D" d="M8.1 13.5l-3.9 6.1a1.2 1.2 0 0 0 1 .6h5.1l2.2-3.8-4.4-2.9z"/><path fill="#2684FC" d="M8.1 13.5l4.4 2.9 3.4-2.9H8.1z"/>'
+    },
+    chat: {
+      type: "svg",
+      stroke: false,
+      markup: '<circle cx="12" cy="12" r="11" fill="#25D366"/><path fill="#FFFFFF" d="M17.3 14.5c-.3-.15-1.7-.84-1.96-.94-.26-.1-.45-.15-.64.15-.19.29-.74.94-.91 1.13-.17.19-.34.21-.63.07-.3-.15-1.24-.46-2.36-1.46-.87-.78-1.46-1.74-1.63-2.03-.17-.3-.02-.45.13-.6.13-.13.3-.34.44-.51.15-.17.2-.29.3-.49.1-.19.05-.36-.02-.51-.07-.15-.64-1.54-.88-2.11-.23-.56-.47-.48-.64-.49h-.55c-.19 0-.5.07-.76.36-.26.29-1 1-1 2.43s1.02 2.82 1.17 3.01c.15.19 2.02 3.09 4.9 4.33.69.3 1.22.47 1.64.61.69.22 1.31.19 1.81.11.55-.08 1.7-.7 1.94-1.37.24-.67.24-1.24.17-1.37-.07-.12-.26-.19-.55-.34z"/>'
+    },
+    calendar: {
+      type: "svg",
+      stroke: false,
+      markup: '<rect x="2" y="2" width="20" height="20" rx="4" fill="#4285F4"/><path fill="#FFFFFF" d="M6 6h12v12H6z"/><path fill="#34A853" d="M18 6h4v12h-4z"/><path fill="#FBBC05" d="M6 18h12v4H6z"/><path fill="#EA4335" d="M18 18h4l-4 4z"/><text x="12" y="15.2" text-anchor="middle" font-size="8.2" font-weight="700" font-family="sans-serif" fill="#1A73E8">31</text>'
+    },
+    phone: {
+      type: "img",
+      src: "assets/netgsm-logo.jpeg",
+      alt: "NetGSM"
+    }
   };
 
   function renderWorkflow(index) {
@@ -270,16 +302,29 @@ document.addEventListener("DOMContentLoaded", () => {
       num.className = "wf-step-num";
       num.textContent = `0${idx + 1}`;
 
-      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      svg.setAttribute("width", "36");
-      svg.setAttribute("height", "36");
-      svg.setAttribute("viewBox", "0 0 24 24");
-      svg.setAttribute("fill", "none");
-      svg.setAttribute("stroke", "currentColor");
-      svg.setAttribute("stroke-width", "1.6");
-      svg.setAttribute("class", "wf-step-icon");
-      svg.setAttribute("aria-hidden", "true");
-      svg.innerHTML = WF_ICONS[step.icon] || WF_ICONS.spark;
+      const logoSpec = WF_BRAND_LOGOS[step.icon] || WF_BRAND_LOGOS.spark;
+      let iconEl;
+      if (logoSpec.type === "img") {
+        iconEl = document.createElement("img");
+        iconEl.src = logoSpec.src;
+        iconEl.alt = logoSpec.alt || step.app;
+        iconEl.width = 36;
+        iconEl.height = 36;
+        iconEl.className = "wf-step-img";
+      } else {
+        iconEl = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        iconEl.setAttribute("width", "36");
+        iconEl.setAttribute("height", "36");
+        iconEl.setAttribute("viewBox", "0 0 24 24");
+        if (logoSpec.stroke) {
+          iconEl.setAttribute("fill", "none");
+          iconEl.setAttribute("stroke", "currentColor");
+          iconEl.setAttribute("stroke-width", "1.6");
+        }
+        iconEl.setAttribute("class", "wf-step-icon");
+        iconEl.setAttribute("aria-hidden", "true");
+        iconEl.innerHTML = logoSpec.markup;
+      }
 
       const h3 = document.createElement("h3");
       h3.textContent = step.app;
@@ -287,7 +332,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const p = document.createElement("p");
       p.textContent = step.action;
 
-      card.append(num, svg, h3, p);
+      card.append(num, iconEl, h3, p);
       wfPipelineEl.appendChild(card);
 
       if (idx < flow.steps.length - 1) {

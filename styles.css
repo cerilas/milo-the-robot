@@ -1455,7 +1455,14 @@ dialog.milo-modal::backdrop {
   width: 36px;
   height: 36px;
   color: var(--text);
-  opacity: 0.9;
+  opacity: 0.95;
+}
+
+.wf-step-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  object-fit: cover;
 }
 
 .wf-step-card h3 {
