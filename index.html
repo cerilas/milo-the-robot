@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=19">
+  <link rel="stylesheet" href="styles.css?v=21">
 </head>
 <body>
   <div id="milo-cursor" class="milo-cursor" aria-hidden="true">
@@ -61,36 +61,81 @@
   </header>
 
   <main id="main-content">
-    <!-- CENTERED HERO -->
-    <section class="hero">
+    <!-- CINEMATIC INTERACTIVE HERO -->
+    <section class="hero" id="hero-section">
+      <div class="hero-stage-grid" aria-hidden="true"></div>
       <div class="container">
         <div class="hero-intro">
-          <p class="hero-kicker" data-i18n="hero.kicker">Milo</p>
+          <div class="hero-kicker-pill">
+            <span class="hero-kicker-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.kicker">YAPAY ZEKA MASAÜSTÜ ROBOTU · İPHONE İLE HAYAT BULUR</span>
+          </div>
           <h1 data-i18n="hero.title">Masanızın en canlı üyesi.</h1>
           <p class="hero-lead" data-i18n="hero.lead">
-            iPhone’unuzu mıknatıslı gövdesine yerleştirin; Milo anında canlansın. Sizi gözleriyle takip eder, duygularıyla gülümser ve tek bir sözünüzle gününüzü kolaylaştırır.
+            iPhone’unuzu mıknatıslı gövdesine yerleştirin; Milo anında canlansın. Gözlerinizin içine bakar, 360° sessizce size döner ve tek bir sözünüzle tüm uygulamalarınızı yönetir.
           </p>
           <div class="hero-cta-row">
             <button type="button" class="btn btn-primary open-order-modal" data-i18n="hero.ctaPrimary">
               Milo’yu Sipariş Et
             </button>
-            <a href="#diyalog" class="btn btn-secondary" data-i18n="hero.ctaSecondary">
-              Onunla tanışın ›
+            <a href="quickstart.html" class="btn btn-secondary" data-i18n="hero.ctaSecondary">
+              Kurulumu Keşfet ›
             </a>
           </div>
         </div>
 
-        <!-- CENTERPIECE MILO PRODUCT STAGE -->
-        <div class="product-showcase">
-          <div class="milo-hardware-unit" role="region" aria-label="Canlı Milo Yüz Deneyimi">
+        <!-- 3D MOTORIZED MILO THEATER & SPATIAL LIVE CARDS -->
+        <div class="milo-stage-theater">
+          <!-- Left Spatial Card: Live Voice & 360 Motor Tracking -->
+          <aside class="stage-float-card stage-float-card--left" aria-label="Canlı Ses ve Motor Telemetrisi">
+            <div class="float-card-top">
+              <span class="tracking-live-pill">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/>
+                </svg>
+                <span data-i18n="hero.trackingBadge">TAKİP AKTİF</span>
+              </span>
+              <span class="motor-angle-pill" id="motor-angle-pill">0° MERKEZDE KİLİTLİ</span>
+            </div>
+
+            <div class="voice-command-box">
+              <div class="voice-wave-row">
+                <div class="voice-bars" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <span class="voice-card-eyebrow" data-i18n="hero.voiceCardLabel">CANLI SES KOMUTU</span>
+              </div>
+              <p class="voice-card-quote" id="hero-user-prompt" aria-live="polite">
+                “Günaydın Milo, bugün beni neler bekliyor?”
+              </p>
+            </div>
+          </aside>
+
+          <!-- Centerpiece: 3D Perspective Milo Hardware Rig -->
+          <div class="milo-hardware-unit" id="milo-3d-rig" role="region" aria-label="Canlı Milo Yüz Deneyimi">
             <div class="iphone-landscape-frame">
+              <div class="iphone-glass-sheen" aria-hidden="true"></div>
               <div class="iphone-notch" aria-hidden="true"></div>
 
-              <div class="milo-screen" id="milo-screen" data-emotion="neutral">
+              <div class="milo-screen" id="milo-screen" data-emotion="happy">
+                <div class="shutter-ring-pulse" id="shutter-ring-pulse" aria-hidden="true"></div>
+
                 <div class="hud-top">
-                  <div></div>
+                  <div class="hud-mini-pills" aria-hidden="true">
+                    <span class="hud-track-chip">
+                      <span class="hud-track-dot"></span>
+                      <span>TAKİP</span>
+                    </span>
+                    <span class="hud-battery-chip">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><rect x="5" y="10" width="10" height="4" fill="currentColor" stroke="none"/>
+                      </svg>
+                      <span>98%</span>
+                    </span>
+                  </div>
+
                   <div class="hud-status-badge">
-                    <span class="hud-emotion-title" id="hud-emotion-title">Sakin</span>
+                    <span class="hud-emotion-title" id="hud-emotion-title">Sizi Görüyor</span>
                     <span class="hud-emotion-dot" aria-hidden="true"></span>
                   </div>
                 </div>
@@ -98,7 +143,14 @@
                 <div class="face-body-split" id="face-body-split">
                   <div class="milo-face-canvas">
                     <div class="eyes-row">
-                      <div class="milo-eye left" id="eye-left"></div>
+                      <div class="milo-eye left" id="eye-left">
+                        <!-- Optical Camera Lens Morph (activates on Photo Scene) -->
+                        <div class="camera-lens-assembly" aria-hidden="true">
+                          <span class="lens-ring-outer"></span>
+                          <span class="lens-ring-mid"></span>
+                          <span class="lens-iris"></span>
+                        </div>
+                      </div>
                       <div class="milo-eye right" id="eye-right"></div>
                     </div>
                     <div class="milo-mouth" id="milo-mouth"></div>
@@ -107,55 +159,109 @@
 
                 <div class="hud-bottom">
                   <div class="ai-speech-bubble" id="ai-speech-bubble" aria-live="polite">
-                    “Merhaba! Ben Milo. Bugün sana nasıl eşlik edebilirim?”
+                    <span class="speech-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span id="hero-milo-reply">“Günaydın! 14:00’te tasarım toplantın var ve ekibinden 2 önemli mail geldi.”</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="milo-body-neck" aria-hidden="true"></div>
-            <div class="milo-body-base" aria-hidden="true">
-              <div class="base-led-strip"></div>
+            <!-- Sculpted Real Milo Motorized Chassis Silhouette -->
+            <div class="milo-sculpted-chassis" aria-hidden="true">
+              <div class="chassis-hooks">
+                <span class="chassis-hook chassis-hook--left"></span>
+                <span class="chassis-hook chassis-hook--right"></span>
+              </div>
+              <div class="chassis-wedge">
+                <div class="chassis-bevel"></div>
+                <div class="base-led-strip"></div>
+              </div>
+              <div class="chassis-wheels">
+                <span class="chassis-wheel"></span>
+                <span class="chassis-wheel"></span>
+              </div>
+              <div class="chassis-floor-shadow"></div>
             </div>
           </div>
 
-          <div class="emotion-dock">
-            <div class="emotion-dock-header">
-              <span data-i18n="hud.moodPrompt">Ruh halini seçin</span>
-              <button type="button" id="toggle-autocycle-btn" class="hud-pill-btn">
-                Duraklat
-              </button>
+          <!-- Right Spatial Card: Live Connected App Output -->
+          <aside class="stage-float-card stage-float-card--right" id="hero-app-card" aria-live="polite">
+            <div class="float-card-top">
+              <div class="app-brand-lockup">
+                <div class="app-icon-slot" id="hero-app-icon" aria-hidden="true"></div>
+                <span class="app-card-header" id="hero-app-header">Google Calendar &amp; Gmail</span>
+              </div>
+              <span class="app-card-pill" id="hero-app-pill">Canlı Senkron</span>
             </div>
-            <div class="emotion-buttons" role="group" aria-label="Milo'nun ruh halini seçin">
-              <button type="button" class="emo-btn" data-emotion="neutral" aria-pressed="true">
-                <span class="emo-swatch" style="background:#72DDF7" aria-hidden="true"></span><span class="emo-label">Sakin</span>
-              </button>
-              <button type="button" class="emo-btn" data-emotion="veryHappy" aria-pressed="false">
-                <span class="emo-swatch" style="background:#FFE66D" aria-hidden="true"></span><span class="emo-label">Çok Mutlu</span>
-              </button>
-              <button type="button" class="emo-btn" data-emotion="happy" aria-pressed="false">
-                <span class="emo-swatch" style="background:#00D4AA" aria-hidden="true"></span><span class="emo-label">Mutlu</span>
-              </button>
-              <button type="button" class="emo-btn" data-emotion="listening" aria-pressed="false">
-                <span class="emo-swatch" style="background:#7AFBFF" aria-hidden="true"></span><span class="emo-label">Dinliyor</span>
-              </button>
-              <button type="button" class="emo-btn" data-emotion="thoughtful" aria-pressed="false">
-                <span class="emo-swatch" style="background:#B794F4" aria-hidden="true"></span><span class="emo-label">Meraklı</span>
-              </button>
-              <button type="button" class="emo-btn" data-emotion="surprised" aria-pressed="false">
-                <span class="emo-swatch" style="background:#FFB800" aria-hidden="true"></span><span class="emo-label">Şaşkın</span>
-              </button>
-              <button type="button" class="emo-btn" data-emotion="sad" aria-pressed="false">
-                <span class="emo-swatch" style="background:#5B8FF9" aria-hidden="true"></span><span class="emo-label">Duygusal</span>
-              </button>
-              <button type="button" class="emo-btn" data-emotion="angry" aria-pressed="false">
-                <span class="emo-swatch" style="background:#FF4560" aria-hidden="true"></span><span class="emo-label">Huysuz</span>
-              </button>
-              <button type="button" class="emo-btn" data-emotion="sleeping" aria-pressed="false">
-                <span class="emo-swatch" style="background:#3A4A6B" aria-hidden="true"></span><span class="emo-label">Uykuda</span>
-              </button>
-            </div>
+            <strong class="app-card-title" id="hero-app-title">14:00 Ürün Değerlendirmesi</strong>
+            <span class="app-card-meta" id="hero-app-meta">2 öncelikli e-posta özetlendi</span>
+          </aside>
+        </div>
+
+        <!-- INTERACTIVE 4-SCENARIO DIRECTOR DOCK -->
+        <div class="scenario-dock">
+          <div class="scenario-dock-header">
+            <span class="scenario-dock-label" data-i18n="hero.dockLabel">Canlı deneyimi test edin</span>
+            <button type="button" id="toggle-autocycle-btn" class="hud-pill-btn">Duraklat</button>
           </div>
+
+          <div class="scenario-tabs" role="tablist" aria-label="Canlı Milo Senaryoları">
+            <button type="button" class="scenario-btn" role="tab" aria-selected="true" data-scene-idx="0">
+              <span class="scenario-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
+                </svg>
+              </span>
+              <span class="scenario-copy">
+                <strong class="scenario-title">Göz Teması &amp; Gün Özeti</strong>
+                <small class="scenario-sub">Takvim + Gmail</small>
+              </span>
+              <span class="scenario-progress" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="scenario-btn" role="tab" aria-selected="false" data-scene-idx="1">
+              <span class="scenario-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <span class="scenario-copy">
+                <strong class="scenario-title">Kamera Göz &amp; Drive</strong>
+                <small class="scenario-sub">Sol Göz Lens Olur</small>
+              </span>
+              <span class="scenario-progress" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="scenario-btn" role="tab" aria-selected="false" data-scene-idx="2">
+              <span class="scenario-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+              </span>
+              <span class="scenario-copy">
+                <strong class="scenario-title">Sesle WhatsApp</strong>
+                <small class="scenario-sub">Onaylı Gönderim</small>
+              </span>
+              <span class="scenario-progress" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="scenario-btn" role="tab" aria-selected="false" data-scene-idx="3">
+              <span class="scenario-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M10 2h4"/>
+                </svg>
+              </span>
+              <span class="scenario-copy">
+                <strong class="scenario-title">Derin Odak Modu</strong>
+                <small class="scenario-sub">Masaüstü Eşlikçisi</small>
+              </span>
+              <span class="scenario-progress" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <p class="hero-cursor-hint" data-i18n="hero.cursorHint">
+            İmlecinizi hareket ettirin — Milo gözleriyle ve 360° motorlu gövdesiyle sizi takip eder.
+          </p>
         </div>
       </div>
     </section>
@@ -1143,7 +1249,7 @@
     </div>
   </footer>
 
-  <script src="i18n.js?v=19"></script>
-  <script src="app.js?v=19"></script>
+  <script src="i18n.js?v=20"></script>
+  <script src="app.js?v=20"></script>
 </body>
 </html>
