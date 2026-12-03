@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
   <a href="#qs-main" class="skip-link">Rehbere atla</a>
@@ -84,15 +84,29 @@
     <!-- STICKY STEP JUMP NAV -->
     <nav class="qs-jump-nav" aria-label="Kurulum Adımları">
       <div class="container">
-        <div class="qs-jump-track">
-          <a href="#adim-1" class="qs-jump-link is-active"><span class="qs-jump-num">1</span><span data-qs-i18n="jump.s1">Kutu &amp; Güç</span></a>
-          <a href="#adim-2" class="qs-jump-link"><span class="qs-jump-num">2</span><span data-qs-i18n="jump.s2">Giriş &amp; İsim</span></a>
-          <a href="#adim-3" class="qs-jump-link"><span class="qs-jump-num">3</span><span data-qs-i18n="jump.s3">GISMO_AP</span></a>
-          <a href="#adim-4" class="qs-jump-link"><span class="qs-jump-num">4</span><span data-qs-i18n="jump.s4">Ev Wi-Fi</span></a>
-          <a href="#adim-5" class="qs-jump-link"><span class="qs-jump-num">5</span><span data-qs-i18n="jump.s5">Mod Seçimi</span></a>
-          <a href="#adim-6" class="qs-jump-link"><span class="qs-jump-num">6</span><span data-qs-i18n="jump.s6">Karekod Anahtar</span></a>
-          <a href="#adim-7" class="qs-jump-link"><span class="qs-jump-num">7</span><span data-qs-i18n="jump.s7">Standa Koy</span></a>
-          <a href="#adim-8" class="qs-jump-link"><span class="qs-jump-num">8</span><span data-qs-i18n="jump.s8">İlk Konuşma</span></a>
+        <div class="qs-jump-shell" id="qs-jump-shell">
+          <button type="button" class="qs-jump-arrow qs-jump-arrow--prev" id="qs-jump-prev" aria-label="Önceki adımlar" hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+
+          <div class="qs-jump-track" id="qs-jump-track" tabindex="0" aria-label="Kaydırılabilir kurulum adımları">
+            <a href="#adim-1" class="qs-jump-link is-active"><span class="qs-jump-num">1</span><span data-qs-i18n="jump.s1">Kutu &amp; Güç</span></a>
+            <a href="#adim-2" class="qs-jump-link"><span class="qs-jump-num">2</span><span data-qs-i18n="jump.s2">Giriş &amp; İsim</span></a>
+            <a href="#adim-3" class="qs-jump-link"><span class="qs-jump-num">3</span><span data-qs-i18n="jump.s3">GISMO_AP</span></a>
+            <a href="#adim-4" class="qs-jump-link"><span class="qs-jump-num">4</span><span data-qs-i18n="jump.s4">Ev Wi-Fi</span></a>
+            <a href="#adim-5" class="qs-jump-link"><span class="qs-jump-num">5</span><span data-qs-i18n="jump.s5">Mod Seçimi</span></a>
+            <a href="#adim-6" class="qs-jump-link"><span class="qs-jump-num">6</span><span data-qs-i18n="jump.s6">Karekod Anahtar</span></a>
+            <a href="#adim-7" class="qs-jump-link"><span class="qs-jump-num">7</span><span data-qs-i18n="jump.s7">Standa Koy</span></a>
+            <a href="#adim-8" class="qs-jump-link"><span class="qs-jump-num">8</span><span data-qs-i18n="jump.s8">İlk Konuşma</span></a>
+          </div>
+
+          <button type="button" class="qs-jump-arrow qs-jump-arrow--next" id="qs-jump-next" aria-label="Sonraki adımlar" hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
         </div>
       </div>
     </nav>
@@ -945,6 +959,6 @@
     </div>
   </footer>
 
-  <script src="quickstart.js?v=2"></script>
+  <script src="quickstart.js?v=3"></script>
 </body>
 </html>

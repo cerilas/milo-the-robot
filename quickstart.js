@@ -346,11 +346,88 @@
       });
     });
 
-    // Active jump bar tracking via IntersectionObserver
+    // Active jump bar tracking + horizontal scroll controls
+    const jumpShell = document.getElementById("qs-jump-shell");
+    const jumpTrack = document.getElementById("qs-jump-track");
+    const jumpPrevBtn = document.getElementById("qs-jump-prev");
+    const jumpNextBtn = document.getElementById("qs-jump-next");
     const jumpLinks = Array.from(document.querySelectorAll(".qs-jump-link"));
     const stepSections = jumpLinks
       .map((a) => document.querySelector(a.getAttribute("href")))
       .filter(Boolean);
+
+    function syncJumpArrows() {
+      if (!jumpTrack || !jumpShell) return;
+      const maxScroll = Math.max(0, jumpTrack.scrollWidth - jumpTrack.clientWidth);
+      const hasLeft = jumpTrack.scrollLeft > 4;
+      const hasRight = jumpTrack.scrollLeft < maxScroll - 4;
+      jumpShell.classList.toggle("has-left", hasLeft);
+      jumpShell.classList.toggle("has-right", hasRight);
+      if (jumpPrevBtn) jumpPrevBtn.hidden = !hasLeft;
+      if (jumpNextBtn) jumpNextBtn.hidden = !hasRight;
+    }
+
+    if (jumpTrack) {
+      if (jumpPrevBtn) {
+        jumpPrevBtn.addEventListener("click", () => {
+          jumpTrack.scrollBy({ left: -240, behavior: "smooth" });
+        });
+      }
+      if (jumpNextBtn) {
+        jumpNextBtn.addEventListener("click", () => {
+          jumpTrack.scrollBy({ left: 240, behavior: "smooth" });
+        });
+      }
+
+      // Translate vertical mouse-wheel over the horizontal step bar into horizontal scrolling
+      jumpTrack.addEventListener(
+        "wheel",
+        (e) => {
+          if (jumpTrack.scrollWidth <= jumpTrack.clientWidth) return;
+          if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+            e.preventDefault();
+            jumpTrack.scrollLeft += e.deltaY;
+          }
+        },
+        { passive: false }
+      );
+
+      // Drag-to-scroll for desktop mice (preserves click navigation when not dragged)
+      let isDragging = false;
+      let startX = 0;
+      let startScroll = 0;
+      let moved = false;
+
+      jumpTrack.addEventListener("mousedown", (e) => {
+        if (e.button !== 0) return;
+        isDragging = true;
+        moved = false;
+        startX = e.pageX;
+        startScroll = jumpTrack.scrollLeft;
+      });
+      window.addEventListener("mousemove", (e) => {
+        if (!isDragging) return;
+        const dx = e.pageX - startX;
+        if (Math.abs(dx) > 4) moved = true;
+        jumpTrack.scrollLeft = startScroll - dx;
+      });
+      window.addEventListener("mouseup", () => {
+        isDragging = false;
+      });
+      jumpTrack.addEventListener("click", (e) => {
+        if (moved) {
+          e.preventDefault();
+          moved = false;
+        }
+      });
+
+      jumpTrack.addEventListener("scroll", syncJumpArrows, { passive: true });
+      window.addEventListener("resize", syncJumpArrows);
+      if ("ResizeObserver" in window) {
+        new ResizeObserver(syncJumpArrows).observe(jumpTrack);
+      }
+      requestAnimationFrame(syncJumpArrows);
+    }
 
     if ("IntersectionObserver" in window && stepSections.length) {
       const observer = new IntersectionObserver(
@@ -359,7 +436,13 @@
             if (entry.isIntersecting) {
               const id = "#" + entry.target.id;
               jumpLinks.forEach((link) => {
-                link.classList.toggle("is-active", link.getAttribute("href") === id);
+                const active = link.getAttribute("href") === id;
+                link.classList.toggle("is-active", active);
+                if (active && jumpTrack && jumpTrack.scrollWidth > jumpTrack.clientWidth) {
+                  const targetLeft =
+                    link.offsetLeft - jumpTrack.clientWidth / 2 + link.offsetWidth / 2;
+                  jumpTrack.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+                }
               });
             }
           });
@@ -369,6 +452,11 @@
       stepSections.forEach((sec) => observer.observe(sec));
     }
 
+    if (langBtn && jumpTrack) {
+      langBtn.addEventListener("click", () => requestAnimationFrame(syncJumpArrows));
+    }
+
     applyLang(currentLang);
+    syncJumpArrows();
   });
 })();

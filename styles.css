@@ -2184,16 +2184,72 @@ a.footer-pill:hover {
   border-bottom: 1px solid var(--border-subtle);
 }
 
-.qs-jump-track {
+.qs-jump-shell {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 0;
+  position: relative;
+}
+
+.qs-jump-track {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 2px;
   overflow-x: auto;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
+  cursor: grab;
+}
+.qs-jump-track:active {
+  cursor: grabbing;
 }
 .qs-jump-track::-webkit-scrollbar {
   display: none;
+}
+
+.qs-jump-shell.has-left .qs-jump-track {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 100%);
+}
+.qs-jump-shell.has-right .qs-jump-track {
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 22px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 22px), transparent 100%);
+}
+.qs-jump-shell.has-left.has-right .qs-jump-track {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+}
+
+.qs-jump-arrow {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+.qs-jump-arrow[hidden] {
+  display: none;
+}
+.qs-jump-arrow:hover {
+  background: rgba(41, 151, 255, 0.18);
+  border-color: rgba(41, 151, 255, 0.45);
+}
+.qs-jump-arrow:focus-visible,
+.qs-jump-track:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
 }
 
 .qs-jump-link {
