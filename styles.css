@@ -1141,7 +1141,9 @@ dialog.milo-modal::backdrop {
   height: 32px;
   border-radius: 50%;
   cursor: pointer;
-  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Footer */
@@ -2663,6 +2665,17 @@ a.footer-pill:hover {
   border-color: rgba(0, 240, 255, 0.5);
   color: #FFFFFF;
   font-weight: 700;
+}
+
+.ios-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ios-inline svg {
+  display: block;
+  flex-shrink: 0;
 }
 
 .ios-chips {
