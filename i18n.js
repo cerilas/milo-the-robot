@@ -227,6 +227,7 @@ window.MILO_I18N = {
         {
           tab: "Fotoğraf → AI → Gmail",
           prompt: "“Milo, masadaki notu çek, özetle ve ekibe mail at.”",
+          image: "assets/gallery/milo-taking-selfie.jpg",
           steps: [
             { app: "Kamera", action: "Belgeyi veya masadaki notu anında çeker", icon: "camera" },
             { app: "Yapay Zeka", action: "Görüntüyü okur, düzenler ve özet çıkarır", icon: "spark" },
@@ -236,6 +237,7 @@ window.MILO_I18N = {
         {
           tab: "Selfie → Düzenle → Drive & WhatsApp",
           prompt: "“Bizi çek, ışığı iyileştir, Drive’a kaydet ve Ahmet’e at.”",
+          image: "assets/gallery/milo-google-drive.jpg",
           steps: [
             { app: "Kamera", action: "Gülümsediğiniz anı yakalar", icon: "camera" },
             { app: "AI Stüdyo", action: "Işığı ve renkleri otomatik düzenler", icon: "spark" },
@@ -246,6 +248,7 @@ window.MILO_I18N = {
         {
           tab: "Ses → Takvim → NetGSM SMS",
           prompt: "“Yarın 14:00’e toplantı koy ve katılımcılara SMS gönder.”",
+          image: "assets/gallery/milo-tasks-calendar.jpg",
           steps: [
             { app: "Sesli Komut", action: "Tarihi, saati ve kişileri anlar", icon: "mic" },
             { app: "Google Calendar", action: "Toplantıyı takviminize işler", icon: "calendar" },
@@ -294,6 +297,24 @@ window.MILO_I18N = {
           label: "Gövde İşçiliği",
           title: "Manyetik yuva, durum ışığı ve aktif denge tekerlekleri.",
           desc: "Telefonunuzu tek hareketle mıknatıslı yüzeye bırakın; entegre durum LED’i ve hassas tekerlek sistemi anında hazır olur."
+        },
+        {
+          src: "assets/gallery/milo-taking-selfie.jpg",
+          label: "Selfie & Lens Gözü",
+          title: "Fotoğraf çekerken sol gözü gerçek bir kamera lensine dönüşür.",
+          desc: "Gülümsediğiniz anı yakalamak için kadrajı ortalar, tek sesli komutunuzla fotoğrafınızı çeker ve galerinize kaydeder."
+        },
+        {
+          src: "assets/gallery/milo-google-drive.jpg",
+          label: "Google Drive & Bulut",
+          title: "Çektiği fotoğrafları ve notları anında Google Drive’a aktarır.",
+          desc: "Google Workspace ile doğrudan entegre çalışır; belgelerinizi yedekler, klasörlerinize erişir ve e-postalarınızı özetler."
+        },
+        {
+          src: "assets/gallery/milo-tasks-calendar.jpg",
+          label: "Takvim & Görevler",
+          title: "Toplantılarınızı, alarmlarınızı ve hatırlatıcılarınızı yönetir.",
+          desc: "Günlük programınızı takip eder, yeni etkinlikler ekler ve zamanı geldiğinde sizi nazikçe uyarır."
         }
       ]
     }
@@ -525,6 +546,7 @@ window.MILO_I18N = {
         {
           tab: "Photo → AI → Gmail",
           prompt: "“Milo, snap this note on my desk, summarize it, and email the team.”",
+          image: "assets/gallery/milo-taking-selfie.jpg",
           steps: [
             { app: "Camera", action: "Captures the note or document instantly", icon: "camera" },
             { app: "AI Engine", action: "Reads, edits, and drafts a clear summary", icon: "spark" },
@@ -534,6 +556,7 @@ window.MILO_I18N = {
         {
           tab: "Selfie → Edit → Drive & WhatsApp",
           prompt: "“Snap us, enhance the lighting, save to Drive, and send to Alex.”",
+          image: "assets/gallery/milo-google-drive.jpg",
           steps: [
             { app: "Camera", action: "Captures the moment you smile", icon: "camera" },
             { app: "AI Studio", action: "Enhances lighting and color automatically", icon: "spark" },
@@ -544,6 +567,7 @@ window.MILO_I18N = {
         {
           tab: "Voice → Calendar → NetGSM SMS",
           prompt: "“Book a meeting tomorrow at 2 PM and text the attendees.”",
+          image: "assets/gallery/milo-tasks-calendar.jpg",
           steps: [
             { app: "Voice", action: "Understands the date, time, and guests", icon: "mic" },
             { app: "Google Calendar", action: "Schedules the event on your calendar", icon: "calendar" },
@@ -592,6 +616,24 @@ window.MILO_I18N = {
           label: "Craftsmanship",
           title: "Magnetic mount, status LED bar, and balanced drive wheels.",
           desc: "Snap your phone onto the circular magnetic pad in one effortless motion—ready to move and interact in seconds."
+        },
+        {
+          src: "assets/gallery/milo-taking-selfie.jpg",
+          label: "Selfie & Lens Eye",
+          title: "Left eye turns into a real camera lens when snapping photos.",
+          desc: "Centers your frame automatically and captures crisp keepsake photos on voice command."
+        },
+        {
+          src: "assets/gallery/milo-google-drive.jpg",
+          label: "Google Drive & Cloud",
+          title: "Syncs photos and notes straight to your Google Drive.",
+          desc: "Integrates directly with Google Workspace—backing up captures, organizing folders, and summarizing Gmail."
+        },
+        {
+          src: "assets/gallery/milo-tasks-calendar.jpg",
+          label: "Calendar & Tasks",
+          title: "Keeps your meetings, reminders, and alarms on track.",
+          desc: "Checks your daily schedule, books new events by voice, and alerts you right on time."
         }
       ]
     }

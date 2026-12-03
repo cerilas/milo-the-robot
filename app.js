@@ -37,6 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const wfTabs = document.querySelectorAll(".wf-tab");
   const wfPromptEl = document.getElementById("wf-prompt");
   const wfPipelineEl = document.getElementById("wf-pipeline");
+  const wfImageEl = document.getElementById("wf-image");
 
   const galleryThumbs = document.querySelectorAll(".gallery-thumb");
   const galleryMainImg = document.getElementById("gallery-main-img");
@@ -255,6 +256,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     if (wfPromptEl) wfPromptEl.textContent = flow.prompt;
+    if (wfImageEl && flow.image) {
+      wfImageEl.src = flow.image;
+      wfImageEl.alt = flow.tab;
+    }
 
     wfPipelineEl.innerHTML = "";
     flow.steps.forEach((step, idx) => {
