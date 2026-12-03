@@ -2541,6 +2541,7 @@ a.footer-pill:hover {
 }
 
 .ios-logo-box.is-lg {
+  display: flex;
   width: 52px;
   height: 52px;
   border-radius: 16px;
