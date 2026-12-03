@@ -38,10 +38,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const wfPromptEl = document.getElementById("wf-prompt");
   const wfPipelineEl = document.getElementById("wf-pipeline");
 
+  const galleryThumbs = document.querySelectorAll(".gallery-thumb");
+  const galleryMainImg = document.getElementById("gallery-main-img");
+  const galleryTitleEl = document.getElementById("gallery-title");
+  const galleryDescEl = document.getElementById("gallery-desc");
+  const galleryBadgeEl = document.getElementById("gallery-badge");
+
   let currentLang = localStorage.getItem("milo-lang") === "en" ? "en" : "tr";
   let currentEmotionKey = "neutral";
   let currentMomentIdx = 0;
   let currentWfIdx = 0;
+  let currentGalleryIdx = 0;
   let autoCycleTimer = null;
   let isAutoCycling = true;
 
@@ -113,6 +120,14 @@ document.addEventListener("DOMContentLoaded", () => {
       if (f) tab.textContent = f.tab;
     });
     renderWorkflow(currentWfIdx);
+
+    // Update gallery thumbnails & active frame
+    galleryThumbs.forEach((thumb, idx) => {
+      const g = dict.gallery?.items?.[idx];
+      const lbl = thumb.querySelector(".thumb-label");
+      if (g && lbl) lbl.textContent = g.label;
+    });
+    renderGallery(currentGalleryIdx);
 
     updateAutoCycleButton();
     setEmotion(currentEmotionKey);
@@ -282,6 +297,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
   wfTabs.forEach((tab, idx) => {
     tab.addEventListener("click", () => renderWorkflow(idx));
+  });
+
+  function renderGallery(index) {
+    const items = t().gallery?.items;
+    const item = items?.[index];
+    if (!item || !galleryMainImg) return;
+    currentGalleryIdx = index;
+
+    galleryThumbs.forEach((thumb, idx) => {
+      thumb.setAttribute("aria-selected", idx === index ? "true" : "false");
+    });
+
+    galleryMainImg.src = item.src;
+    galleryMainImg.alt = item.title;
+    if (galleryTitleEl) galleryTitleEl.textContent = item.title;
+    if (galleryDescEl) galleryDescEl.textContent = item.desc;
+    if (galleryBadgeEl) galleryBadgeEl.textContent = `0${index + 1} / 0${items.length}`;
+  }
+
+  galleryThumbs.forEach((thumb, idx) => {
+    thumb.addEventListener("click", () => renderGallery(idx));
   });
 
   const openModalBtns = document.querySelectorAll(".open-order-modal");

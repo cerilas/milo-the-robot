@@ -253,6 +253,49 @@ window.MILO_I18N = {
           ]
         }
       ]
+    },
+    gallery: {
+      eyebrow: "Her Anda Sizinle",
+      title: "Masanız için tasarlandı. Hayatınıza uyum sağlar.",
+      lead: "Sabah kahvenizden gece odaklanma seanslarınıza, mutfak tezgahından yönetici masalarına kadar Milo’nun gerçek kullanım anlarını keşfedin.",
+      items: [
+        {
+          src: "assets/gallery/milo-studio-hero.jpg",
+          label: "Stüdyo Tasarım",
+          title: "Mat siyah geometrik gövde, fırçalanmış alüminyum tutucular.",
+          desc: "Özel açılı manyetik standı iPhone’unuzu güvenle taşır; tekerlekli motorlu tabanı ise konuşurken sessizce size doğru döner."
+        },
+        {
+          src: "assets/gallery/milo-morning-desk.jpg",
+          label: "Sabah Rutini",
+          title: "Güne sabah kahveniz ve günlük özetinizle başlayın.",
+          desc: "Günün hava durumunu, yaklaşan toplantılarınızı ve önemli e-postalarınızı siz kahvenizi yudumlarken neşeyle paylaşır."
+        },
+        {
+          src: "assets/gallery/milo-creative-studio.jpg",
+          label: "Gece Çalışması",
+          title: "Odaklanma saatlerinizde sessiz ve dikkatli bir eşlikçi.",
+          desc: "Masadaki notları okur, zamanlayıcı kurar ve karanlıkta göz yormayan OLED yüzüyle çalışma alanınıza karakter katar."
+        },
+        {
+          src: "assets/gallery/milo-lifestyle-kitchen.jpg",
+          label: "Ev & Mutfak",
+          title: "Elleriniz doluyken sesinizle tarif, sayaç ve müzik kontrolü.",
+          desc: "Mutfak tezgahında yemek yaparken sayaç kurun, alışveriş listenize madde ekleyin veya kamerayı gösterip malzeme önerisi alın."
+        },
+        {
+          src: "assets/gallery/milo-corporate-desk.jpg",
+          label: "Kurumsal Hediye",
+          title: "Ekibiniz ve iş ortaklarınız için unutulmaz masaüstü hediyesi.",
+          desc: "Şık sunum kutusu ve şirketinize özel karşılama ekranıyla çalışma kültürünüzü masaların başköşesine taşır."
+        },
+        {
+          src: "assets/gallery/milo-chassis-detail.jpg",
+          label: "Gövde İşçiliği",
+          title: "Manyetik yuva, durum ışığı ve aktif denge tekerlekleri.",
+          desc: "Telefonunuzu tek hareketle mıknatıslı yüzeye bırakın; entegre durum LED’i ve hassas tekerlek sistemi anında hazır olur."
+        }
+      ]
     }
   },
 
@@ -506,6 +549,49 @@ window.MILO_I18N = {
             { app: "Google Calendar", action: "Schedules the event on your calendar", icon: "calendar" },
             { app: "NetGSM", action: "Sends an automatic SMS alert to attendees", icon: "phone" }
           ]
+        }
+      ]
+    },
+    gallery: {
+      eyebrow: "Made for Every Space",
+      title: "Crafted for your desk. Built for your life.",
+      lead: "From morning espresso to late-night focus, from kitchen counters to executive offices—explore Milo in the moments it was designed for.",
+      items: [
+        {
+          src: "assets/gallery/milo-studio-hero.jpg",
+          label: "Studio Design",
+          title: "Faceted matte-black chassis, brushed-silver cradle hooks.",
+          desc: "An angled magnetic dock holds your phone securely while the quiet motorized base turns smoothly to meet your gaze."
+        },
+        {
+          src: "assets/gallery/milo-morning-desk.jpg",
+          label: "Morning Desk",
+          title: "Start your morning with coffee and a calm daily briefing.",
+          desc: "Milo shares today’s weather, upcoming meetings, and priority emails while you enjoy your morning routine."
+        },
+        {
+          src: "assets/gallery/milo-creative-studio.jpg",
+          label: "Late-Night Focus",
+          title: "A quiet, attentive companion for deep work sessions.",
+          desc: "Reads desk notes, manages focus timers, and brings warm OLED personality to your evening workspace."
+        },
+        {
+          src: "assets/gallery/milo-lifestyle-kitchen.jpg",
+          label: "Home & Kitchen",
+          title: "Hands-free timers, recipes, and reminders while you cook.",
+          desc: "Set kitchen timers, add groceries by voice, or hold up ingredients and ask Milo for quick ideas."
+        },
+        {
+          src: "assets/gallery/milo-corporate-desk.jpg",
+          label: "Corporate Gift",
+          title: "An unforgettable desk companion for teams and clients.",
+          desc: "Arrives in a sleek matte presentation box with custom company branding on startup."
+        },
+        {
+          src: "assets/gallery/milo-chassis-detail.jpg",
+          label: "Craftsmanship",
+          title: "Magnetic mount, status LED bar, and balanced drive wheels.",
+          desc: "Snap your phone onto the circular magnetic pad in one effortless motion—ready to move and interact in seconds."
         }
       ]
     }

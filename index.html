@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
   <div id="milo-cursor" class="milo-cursor" aria-hidden="true">
@@ -338,6 +338,65 @@
               <span>Android</span>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT & LIFESTYLE GALLERY -->
+    <section class="section" id="galeri">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="eyebrow" data-i18n="gallery.eyebrow">Her Anda Sizinle</span>
+          <h2 data-i18n="gallery.title">Masanız için tasarlandı. Hayatınıza uyum sağlar.</h2>
+          <p data-i18n="gallery.lead">
+            Sabah kahvenizden gece odaklanma seanslarınıza, mutfak tezgahından yönetici masalarına kadar Milo’nun gerçek kullanım anlarını keşfedin.
+          </p>
+        </div>
+
+        <figure class="gallery-stage reveal-on-scroll">
+          <div class="gallery-frame">
+            <img
+              id="gallery-main-img"
+              src="assets/gallery/milo-studio-hero.jpg"
+              alt="Mat siyah geometrik gövde, fırçalanmış alüminyum tutucular."
+              width="1376"
+              height="768"
+            >
+          </div>
+          <figcaption class="gallery-caption">
+            <div class="gallery-caption-text">
+              <h3 id="gallery-title">Mat siyah geometrik gövde, fırçalanmış alüminyum tutucular.</h3>
+              <p id="gallery-desc">Özel açılı manyetik standı iPhone’unuzu güvenle taşır; tekerlekli motorlu tabanı ise konuşurken sessizce size doğru döner.</p>
+            </div>
+            <span class="gallery-badge" id="gallery-badge">01 / 06</span>
+          </figcaption>
+        </figure>
+
+        <div class="gallery-thumbs" role="tablist" aria-label="Ürün fotoğraf galerisi">
+          <button type="button" class="gallery-thumb" role="tab" aria-selected="true" data-gallery-idx="0">
+            <img src="assets/gallery/milo-studio-hero.jpg" alt="" width="1376" height="768" loading="lazy">
+            <span class="thumb-label">Stüdyo Tasarım</span>
+          </button>
+          <button type="button" class="gallery-thumb" role="tab" aria-selected="false" data-gallery-idx="1">
+            <img src="assets/gallery/milo-morning-desk.jpg" alt="" width="1376" height="768" loading="lazy">
+            <span class="thumb-label">Sabah Rutini</span>
+          </button>
+          <button type="button" class="gallery-thumb" role="tab" aria-selected="false" data-gallery-idx="2">
+            <img src="assets/gallery/milo-creative-studio.jpg" alt="" width="1376" height="768" loading="lazy">
+            <span class="thumb-label">Gece Çalışması</span>
+          </button>
+          <button type="button" class="gallery-thumb" role="tab" aria-selected="false" data-gallery-idx="3">
+            <img src="assets/gallery/milo-lifestyle-kitchen.jpg" alt="" width="1376" height="768" loading="lazy">
+            <span class="thumb-label">Ev &amp; Mutfak</span>
+          </button>
+          <button type="button" class="gallery-thumb" role="tab" aria-selected="false" data-gallery-idx="4">
+            <img src="assets/gallery/milo-corporate-desk.jpg" alt="" width="1376" height="768" loading="lazy">
+            <span class="thumb-label">Kurumsal Hediye</span>
+          </button>
+          <button type="button" class="gallery-thumb" role="tab" aria-selected="false" data-gallery-idx="5">
+            <img src="assets/gallery/milo-chassis-detail.jpg" alt="" width="1376" height="768" loading="lazy">
+            <span class="thumb-label">Gövde İşçiliği</span>
+          </button>
         </div>
       </div>
     </section>
@@ -668,6 +727,27 @@
             </p>
           </div>
         </div>
+
+        <div class="hardware-split reveal-on-scroll">
+          <div class="hardware-split-media">
+            <img
+              src="assets/gallery/milo-chassis-detail.jpg"
+              alt="Milo manyetik robot gövdesi detay görünümü"
+              width="1376"
+              height="768"
+              loading="lazy"
+            >
+          </div>
+          <div class="hardware-split-media">
+            <img
+              src="assets/gallery/milo-morning-desk.jpg"
+              alt="Milo masaüstü sabah kullanım sahnesi"
+              width="1376"
+              height="768"
+              loading="lazy"
+            >
+          </div>
+        </div>
       </div>
     </section>
 
@@ -681,6 +761,15 @@
             <p class="corporate-lead" data-i18n="corporate.lead">
               Unutulan ajandalar, çekmecede bekleyen kupalar yerine ekibinizin masasında her gün yaşayacak bir deneyim armağan edin. Milo, çalışanlarınızın verimliliğini artırırken markanızı masalarının başköşesine taşır.
             </p>
+            <div class="corporate-visual-card">
+              <img
+                src="assets/gallery/milo-corporate-desk.jpg"
+                alt="Kurumsal hediye kutusuyla Milo yönetici masasında"
+                width="1376"
+                height="768"
+                loading="lazy"
+              >
+            </div>
             <div class="corporate-actions">
               <button type="button" class="btn btn-primary open-corporate-modal" data-i18n="corporate.cta">
                 Kurumsal Teklif Al
@@ -857,7 +946,7 @@
     </div>
   </footer>
 
-  <script src="i18n.js?v=9"></script>
-  <script src="app.js?v=9"></script>
+  <script src="i18n.js?v=10"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>
