@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
   <div id="milo-cursor" class="milo-cursor" aria-hidden="true">
@@ -986,25 +986,153 @@
   </dialog>
 
   <footer class="site-footer">
-    <div class="container footer-row">
-      <div style="display: flex; align-items: center; gap: 10px;">
-        <img src="assets/milo-logo.png" alt="" width="24" height="24" loading="lazy" style="border-radius: 6px;">
-        <span style="font-size: 0.9rem; font-weight: 600;">Milo</span>
+    <div class="container">
+      <!-- Top Editorial Brand & Navigation Grid -->
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="#" class="footer-brand-link" aria-label="Milo Ana Sayfa">
+            <img src="assets/milo-logo.png" alt="Milo" width="28" height="28" loading="lazy" class="footer-brand-logo">
+            <span class="footer-brand-name">Milo</span>
+            <span class="footer-brand-by">by Cerilas</span>
+          </a>
+          <p class="footer-tagline" data-i18n="footer.tagline">
+            iPhone’unuzu göz teması kuran, duyguları olan ve sizin için işleri halleden masaüstü yapay zeka dostuna dönüştürün.
+          </p>
+          <div class="footer-meta-pills">
+            <a href="mailto:support@cerilas.com" class="footer-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              <span>support@cerilas.com</span>
+            </a>
+            <span class="footer-pill footer-pill--ssl">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <span data-i18n="footer.sslBadge">256-bit SSL Güvenli Altyapı</span>
+            </span>
+          </div>
+        </div>
+
+        <nav class="footer-nav-col" aria-label="Ürün Bağlantıları">
+          <h3 class="footer-col-title" data-i18n="footer.colProduct">Ürün</h3>
+          <ul class="footer-links">
+            <li><a href="#deneyim" data-i18n="footer.linkExperience">Deneyim</a></li>
+            <li><a href="#diyalog" data-i18n="footer.linkDialogue">Birlikte Yaşamak</a></li>
+            <li><a href="#akislar" data-i18n="footer.linkWorkflows">İş Akışları</a></li>
+            <li><a href="#yetenekler" data-i18n="footer.linkCapabilities">Yetenekler</a></li>
+            <li><a href="#galeri" data-i18n="footer.linkGallery">Galeri</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-nav-col" aria-label="Destek ve Kurumsal">
+          <h3 class="footer-col-title" data-i18n="footer.colSupport">Destek &amp; Kurumsal</h3>
+          <ul class="footer-links">
+            <li><a href="#kurulum" data-i18n="footer.linkSetup">Kurulum Rehberi</a></li>
+            <li><a href="#sss" data-i18n="footer.linkFaq">Sıkça Sorulanlar</a></li>
+            <li><a href="#kurumsal" data-i18n="footer.linkCorporate">Kurumsal Çözümler</a></li>
+            <li><button type="button" class="footer-link-btn open-order-modal" data-i18n="footer.linkInBox">Kutu İçeriği</button></li>
+            <li><a href="support.html" data-i18n="footer.support">Destek Merkezi</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-nav-col" aria-label="Yasal Politikalar">
+          <h3 class="footer-col-title" data-i18n="footer.colLegal">Yasal</h3>
+          <ul class="footer-links">
+            <li><a href="privacy.html" data-i18n="footer.privacy">Gizlilik Politikası</a></li>
+            <li><a href="terms.html" data-i18n="footer.terms">Kullanım Koşulları</a></li>
+            <li><a href="data-deletion.html" data-i18n="footer.deletion">Veri Silme</a></li>
+          </ul>
+        </nav>
       </div>
 
-      <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
-        <a href="privacy.html" class="footer-copy" style="text-decoration: none;" data-i18n="footer.privacy">Gizlilik Politikası</a>
-        <a href="terms.html" class="footer-copy" style="text-decoration: none;" data-i18n="footer.terms">Kullanım Koşulları</a>
-        <a href="data-deletion.html" class="footer-copy" style="text-decoration: none;" data-i18n="footer.deletion">Veri Silme</a>
-        <a href="support.html" class="footer-copy" style="text-decoration: none;" data-i18n="footer.support">Destek</a>
+      <!-- Dedicated Payment Infrastructure & Supported Banks Strip -->
+      <div class="footer-payments">
+        <div class="footer-payments-header">
+          <div class="footer-payments-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <span data-i18n="footer.paymentTitle">Güvenli Ödeme ve Anlaşmalı Bankalar</span>
+          </div>
+          <p class="footer-payments-note" data-i18n="footer.paymentNote">
+            iyzico güvencesiyle tüm banka kartlarına taksit imkanı
+          </p>
+        </div>
+
+        <div class="footer-bank-list" role="list" aria-label="Ödeme Sistemleri ve Bankalar">
+          <!-- Payment Gateway & Card Schemes -->
+          <div class="bank-badge bank-badge--gateway" role="listitem">
+            <img src="assets/banks/iyzico.svg" alt="iyzico" width="54" height="19" loading="lazy">
+          </div>
+          <div class="card-badge" role="listitem">
+            <img src="assets/banks/visa.svg" alt="Visa" width="54" height="34" loading="lazy">
+          </div>
+          <div class="card-badge" role="listitem">
+            <img src="assets/banks/mastercard.svg" alt="Mastercard" width="54" height="34" loading="lazy">
+          </div>
+          <div class="card-badge" role="listitem">
+            <img src="assets/banks/troy.svg" alt="TROY" width="54" height="34" loading="lazy">
+          </div>
+
+          <span class="footer-bank-divider" aria-hidden="true"></span>
+
+          <!-- Turkish Partner Banks -->
+          <div class="bank-badge" role="listitem">
+            <img src="assets/banks/garanti.svg" alt="Garanti BBVA" width="96" height="17" loading="lazy">
+          </div>
+          <div class="bank-badge bank-badge--tall" role="listitem">
+            <img src="assets/banks/isbank.svg" alt="Türkiye İş Bankası" width="64" height="20" loading="lazy">
+          </div>
+          <div class="bank-badge" role="listitem">
+            <img src="assets/banks/yapikredi.svg" alt="Yapı Kredi" width="92" height="16" loading="lazy">
+          </div>
+          <div class="bank-badge" role="listitem">
+            <img src="assets/banks/akbank.svg" alt="Akbank" width="90" height="11" loading="lazy">
+          </div>
+          <div class="bank-badge" role="listitem">
+            <img src="assets/banks/ziraat.svg" alt="Ziraat Bankası" width="94" height="17" loading="lazy">
+          </div>
+          <div class="bank-badge" role="listitem">
+            <img src="assets/banks/qnb.svg" alt="QNB" width="62" height="18" loading="lazy">
+          </div>
+          <div class="bank-badge" role="listitem">
+            <img src="assets/banks/vakifbank.svg" alt="VakıfBank" width="92" height="12" loading="lazy">
+          </div>
+          <div class="bank-badge" role="listitem">
+            <img src="assets/banks/halkbank.svg" alt="Halkbank" width="88" height="17" loading="lazy">
+          </div>
+          <div class="bank-badge" role="listitem">
+            <img src="assets/banks/denizbank.svg" alt="DenizBank" width="88" height="16" loading="lazy">
+          </div>
+          <div class="bank-badge bank-badge--tall" role="listitem">
+            <img src="assets/banks/teb.svg" alt="TEB" width="48" height="22" loading="lazy">
+          </div>
+          <div class="bank-badge bank-badge--tall" role="listitem">
+            <img src="assets/banks/enpara.svg" alt="Enpara" width="62" height="22" loading="lazy">
+          </div>
+          <div class="bank-badge" role="listitem">
+            <img src="assets/banks/kuveytturk.svg" alt="Kuveyt Türk" width="92" height="17" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright & Quick Links Bar -->
+      <div class="footer-bottom">
         <p class="footer-copy" data-i18n="footer.copy">
-          © 2026 Milo. Tüm hakları saklıdır.
+          © 2026 Milo by Cerilas. Tüm hakları saklıdır.
+        </p>
+        <p class="footer-origin" data-i18n="footer.originNote">
+          İstanbul’dan tüm dünyaya.
         </p>
       </div>
     </div>
   </footer>
 
-  <script src="i18n.js?v=12"></script>
-  <script src="app.js?v=12"></script>
+  <script src="i18n.js?v=14"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>

@@ -1147,21 +1147,270 @@ dialog.milo-modal::backdrop {
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--border-subtle);
-  padding: 36px 0;
-  background: var(--bg);
+  padding: 64px 0 36px;
+  background: linear-gradient(180deg, var(--bg-alt) 0%, var(--bg) 100%);
 }
 
-.footer-row {
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.65fr) repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  padding-bottom: 40px;
+}
+
+.footer-brand-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-inline-size: 0;
+}
+
+.footer-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  width: fit-content;
+}
+
+.footer-brand-logo {
+  display: block;
+  border-radius: 7px;
+}
+
+.footer-brand-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.footer-brand-by {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--subtext);
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.footer-tagline {
+  color: var(--subtext);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  max-width: 34ch;
+}
+
+.footer-meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.footer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  color: var(--subtext);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+a.footer-pill:hover {
+  border-color: var(--border);
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.footer-pill--ssl svg {
+  color: var(--success);
+  flex-shrink: 0;
+}
+
+.footer-nav-col {
+  min-inline-size: 0;
+}
+
+.footer-col-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-links a,
+.footer-link-btn {
+  display: inline-flex;
+  align-items: center;
+  color: var(--subtext);
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 400;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover,
+.footer-link-btn:hover {
+  color: var(--text);
+}
+
+.footer-links a:focus-visible,
+.footer-link-btn:focus-visible,
+.footer-pill:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Dedicated Payment & Bank Strip */
+.footer-payments {
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 18px;
+  padding: 20px 24px;
+  margin-bottom: 28px;
+}
+
+.footer-payments-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 10px 20px;
+  margin-bottom: 16px;
 }
 
-.footer-copy {
+.footer-payments-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.footer-payments-title svg {
+  color: var(--success);
+  flex-shrink: 0;
+}
+
+.footer-payments-note {
   color: var(--subtext);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
+}
+
+.footer-bank-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.bank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 8px;
+  background: #F5F5F7;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.bank-badge:hover,
+.card-badge:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.bank-badge:hover {
+  background: #FFFFFF;
+}
+
+.bank-badge img {
+  display: block;
+  height: 15px;
+  width: auto;
+  max-width: 86px;
+  object-fit: contain;
+}
+
+.bank-badge--tall img {
+  height: 20px;
+  max-width: 68px;
+}
+
+.bank-badge--gateway img {
+  height: 18px;
+  max-width: 60px;
+}
+
+.card-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  width: 54px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.card-badge img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.footer-bank-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--border);
+  margin-inline: 4px;
+}
+
+/* Bottom Bar */
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.footer-copy,
+.footer-origin {
+  color: var(--subtext);
+  font-size: 0.78rem;
 }
 
 /* Integrations Marquee Banner */
@@ -1792,6 +2041,13 @@ dialog.milo-modal::backdrop {
     max-height: 240px;
     height: 240px;
   }
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+  }
+  .footer-brand-col {
+    grid-column: 1 / -1;
+  }
 }
 
 /* Responsive */
@@ -1838,5 +2094,22 @@ dialog.milo-modal::backdrop {
 
   .face-body-split.tracking-open {
     grid-template-columns: 1fr;
+  }
+
+  .site-footer {
+    padding: 48px 0 32px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .footer-payments {
+    padding: 16px;
+  }
+
+  .footer-bank-divider {
+    display: none;
   }
 }

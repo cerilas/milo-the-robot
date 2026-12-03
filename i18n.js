@@ -213,11 +213,28 @@ window.MILO_I18N = {
       success: (company) => `Teşekkürler! ${company} için kurumsal teklif talebiniz alındı.`
     },
     footer: {
+      tagline: "iPhone’unuzu göz teması kuran, duyguları olan ve sizin için işleri halleden masaüstü yapay zeka dostuna dönüştürün.",
+      sslBadge: "256-bit SSL Güvenli Altyapı",
+      colProduct: "Ürün",
+      colSupport: "Destek & Kurumsal",
+      colLegal: "Yasal",
+      linkExperience: "Deneyim",
+      linkDialogue: "Birlikte Yaşamak",
+      linkWorkflows: "İş Akışları",
+      linkCapabilities: "Yetenekler",
+      linkGallery: "Galeri",
+      linkSetup: "Kurulum Rehberi",
+      linkFaq: "Sıkça Sorulanlar",
+      linkCorporate: "Kurumsal Çözümler",
+      linkInBox: "Kutu İçeriği",
+      paymentTitle: "Güvenli Ödeme ve Anlaşmalı Bankalar",
+      paymentNote: "iyzico güvencesiyle tüm banka kartlarına taksit imkanı",
       privacy: "Gizlilik Politikası",
       terms: "Kullanım Koşulları",
       deletion: "Veri Silme",
-      support: "Destek",
-      copy: "© 2026 Milo. Tüm hakları saklıdır."
+      support: "Destek Merkezi",
+      copy: "© 2026 Milo by Cerilas. Tüm hakları saklıdır.",
+      originNote: "İstanbul’dan tüm dünyaya."
     },
     workflows: {
       eyebrow: "Uçtan Uca İş Akışları",
@@ -532,11 +549,28 @@ window.MILO_I18N = {
       success: (company) => `Thank you! Your corporate quote request for ${company} has been received.`
     },
     footer: {
+      tagline: "Turn your iPhone into an expressive desktop AI companion that makes eye contact and gets things done.",
+      sslBadge: "256-bit SSL Encrypted Checkout",
+      colProduct: "Product",
+      colSupport: "Support & Business",
+      colLegal: "Legal",
+      linkExperience: "Experience",
+      linkDialogue: "Living Together",
+      linkWorkflows: "Workflows",
+      linkCapabilities: "Capabilities",
+      linkGallery: "Gallery",
+      linkSetup: "Setup Guide",
+      linkFaq: "FAQ",
+      linkCorporate: "Corporate Gifting",
+      linkInBox: "In the Box",
+      paymentTitle: "Secure Payment & Supported Banks",
+      paymentNote: "Protected by iyzico with flexible bank card installments",
       privacy: "Privacy Policy",
       terms: "Terms of Use",
       deletion: "Data Deletion",
-      support: "Support",
-      copy: "© 2026 Milo. All rights reserved."
+      support: "Support Center",
+      copy: "© 2026 Milo by Cerilas. All rights reserved.",
+      originNote: "Crafted by Cerilas."
     },
     workflows: {
       eyebrow: "End-to-End Workflows",
