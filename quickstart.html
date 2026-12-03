@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hızlı Başlangıç Rehberi — Milo Kurulum ve Karekod Aktivasyonu</title>
+  <meta name="description" content="Milo masaüstü yapay zeka robotunu kutudan çıkarıp GISMO_AP ile Wi-Fi'a bağlama, kutudan çıkan Karekod ile Erişim Anahtarını okutma ve ilk konuşmayı başlatma rehberi.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=1">
+  <link rel="alternate icon" type="image/png" href="assets/milo-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=15">
+</head>
+<body>
+  <a href="#qs-main" class="skip-link">Rehbere atla</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-link" aria-label="Milo Ana Sayfa">
+        <img src="assets/milo-logo.png" alt="Milo" class="brand-logo" width="26" height="26" fetchpriority="high">
+        <span class="brand-name">Milo</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Hızlı Başlangıç Gezintisi">
+        <ul>
+          <li><a href="index.html" data-qs-i18n="nav.home">Ana Sayfa</a></li>
+          <li><a href="#qs-faq" data-qs-i18n="nav.faq">Sorun Giderme</a></li>
+          <li><a href="support.html" data-qs-i18n="nav.support">Destek</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="qs-lang-btn" class="lang-toggle" aria-label="Switch language to English">EN</button>
+        <a href="index.html" class="btn btn-nav" data-qs-i18n="footer.backLanding">‹ Ana Sayfaya Dön</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="qs-main">
+    <!-- QUICK START HERO -->
+    <section class="qs-hero">
+      <div class="container qs-hero-inner">
+        <span class="eyebrow" data-qs-i18n="hero.eyebrow">İlk Kurulum ve Başlangıç Rehberi</span>
+        <h1 data-qs-i18n="hero.title">Kutudan ilk sohbete, adım adım Milo.</h1>
+        <p class="qs-hero-lead" data-qs-i18n="hero.lead">
+          Milo’yu kutusundan çıkardığınız andan Wi-Fi eşleştirmesine, kutudan çıkan Karekod ile Erişim Anahtarını okutmaya ve ilk canlı konuşmanıza kadar tüm süreci gerçek donanım ve iOS uygulama ekranlarıyla takip edin.
+        </p>
+
+        <div class="qs-prereq-bar" aria-label="Kurulum için gerekenler">
+          <span class="qs-prereq-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 18h6"/>
+            </svg>
+            <span data-qs-i18n="hero.p1">Milo Robot &amp; USB-C Kablo</span>
+          </span>
+          <span class="qs-prereq-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/>
+            </svg>
+            <span data-qs-i18n="hero.p2">Kutudaki Karekod Kartı</span>
+          </span>
+          <span class="qs-prereq-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" x2="12.01" y1="20" y2="20"/>
+            </svg>
+            <span data-qs-i18n="hero.p3">2.4 GHz Wi-Fi Ağı</span>
+          </span>
+          <span class="qs-prereq-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>
+            </svg>
+            <span data-qs-i18n="hero.p4">iPhone (iOS 16+)</span>
+          </span>
+        </div>
+
+        <div>
+          <a href="#adim-1" class="btn btn-primary" data-qs-i18n="hero.startBtn">Adım 01’e Başla ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STICKY STEP JUMP NAV -->
+    <nav class="qs-jump-nav" aria-label="Kurulum Adımları">
+      <div class="container">
+        <div class="qs-jump-track">
+          <a href="#adim-1" class="qs-jump-link is-active"><span class="qs-jump-num">1</span><span data-qs-i18n="jump.s1">Kutu &amp; Güç</span></a>
+          <a href="#adim-2" class="qs-jump-link"><span class="qs-jump-num">2</span><span data-qs-i18n="jump.s2">Giriş &amp; İsim</span></a>
+          <a href="#adim-3" class="qs-jump-link"><span class="qs-jump-num">3</span><span data-qs-i18n="jump.s3">GISMO_AP</span></a>
+          <a href="#adim-4" class="qs-jump-link"><span class="qs-jump-num">4</span><span data-qs-i18n="jump.s4">Ev Wi-Fi</span></a>
+          <a href="#adim-5" class="qs-jump-link"><span class="qs-jump-num">5</span><span data-qs-i18n="jump.s5">Mod Seçimi</span></a>
+          <a href="#adim-6" class="qs-jump-link"><span class="qs-jump-num">6</span><span data-qs-i18n="jump.s6">Karekod Anahtar</span></a>
+          <a href="#adim-7" class="qs-jump-link"><span class="qs-jump-num">7</span><span data-qs-i18n="jump.s7">Standa Koy</span></a>
+          <a href="#adim-8" class="qs-jump-link"><span class="qs-jump-num">8</span><span data-qs-i18n="jump.s8">İlk Konuşma</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- STEP-BY-STEP WALKTHROUGH -->
+    <div class="container qs-steps-wrap">
+
+      <!-- STEP 01: UNBOX, CHARGE & POWER ON (REAL HARDWARE IMAGES) -->
+      <article class="qs-step-card" id="adim-1">
+        <div>
+          <div class="qs-step-meta">
+            <span class="qs-step-badge" data-qs-i18n="s1.badge">Adım 01 · Donanım Hazırlığı</span>
+          </div>
+          <h2 class="qs-step-title" data-qs-i18n="s1.title">Kutudan çıkarın, şarj edin ve gücü açın.</h2>
+          <p class="qs-step-desc" data-qs-i18n="s1.desc">
+            Milo kutudan montaj gerektirmeden tek parça halinde çıkar. Başlamadan önce alt güç anahtarını açın ve kutu içindeki Erişim Anahtarı Karekod kartını yanınızda tutun.
+          </p>
+          <ul class="qs-checklist">
+            <li><span class="qs-check-dot">1</span><span data-qs-html="s1.c1">Kutudan <strong>Milo Gövde</strong>, <strong>USB-C şarj kablosu</strong> ve <strong>Erişim Anahtarı Karekod Kartını</strong> çıkarın.</span></li>
+            <li><span class="qs-check-dot">2</span><span data-qs-html="s1.c2">İlk kullanım öncesi alt kısımdaki <strong>USB-C</strong> girişinden robotu şarj edin.</span></li>
+            <li><span class="qs-check-dot">3</span><span data-qs-html="s1.c3">Alt taraftaki <strong>güç anahtarını</strong> açın. Ön paneldeki <strong>yeşil durum LED’i</strong> yanacak ve robot kurulum için <strong>GISMO_AP</strong> ağını yayınlayacaktır.</span></li>
+          </ul>
+          <div class="qs-tip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+            </svg>
+            <div data-qs-html="s1.tip">
+              <strong>Önemli:</strong> Kutudan çıkan Karekod kartını atmayın — Adım 06’da sesli yapay zekayı etkinleştirmek için kameraya okutacaksınız.
+            </div>
+          </div>
+        </div>
+
+        <div class="qs-visual">
+          <div class="qs-hw-stage" data-hw-stage>
+            <div class="qs-hw-media">
+              <img
+                src="assets/quickstart/chassis-bottom-usbc-power.jpg"
+                alt="Milo gövde alt görünüm: USB-C şarj portu, güç anahtarı ve tekerlekler"
+                width="1400"
+                height="875"
+                fetchpriority="high"
+              >
+            </div>
+            <div class="qs-hw-caption">
+              <span class="qs-callout-tag">USB-C Şarj Portu</span>
+              <span class="qs-callout-tag">Alt Güç Anahtarı</span>
+              <span class="qs-callout-tag">Motorlu Tekerlekler</span>
+            </div>
+            <div class="qs-hw-tabs" role="tablist" aria-label="Donanım Görünümleri">
+              <button
+                type="button"
+                class="qs-hw-tab is-active"
+                role="tab"
+                aria-selected="true"
+                data-src="assets/quickstart/chassis-bottom-usbc-power.jpg"
+                data-alt="Milo gövde alt görünüm: USB-C şarj portu, güç anahtarı ve tekerlekler"
+                data-tags="USB-C Şarj Portu|Alt Güç Anahtarı|Motorlu Tekerlekler"
+                data-qs-i18n="s1.tabBottom"
+              >Alt Görünüm: USB-C &amp; Güç</button>
+              <button
+                type="button"
+                class="qs-hw-tab"
+                role="tab"
+                aria-selected="false"
+                data-src="assets/quickstart/chassis-front-puck.jpg"
+                data-alt="Milo gövde ön görünüm: Manyetik tutucu, destek ayakları ve yeşil durum LED şeridi"
+                data-tags="Yeşil Durum LED'i|Manyetik Tutucu|Gümüş Destek Ayakları"
+                data-qs-i18n="s1.tabFront"
+              >Ön Görünüm: Mıknatıs &amp; LED</button>
+            </div>
+          </div>
+
+          <div class="qs-box-items">
+            <div class="qs-box-item">
+              <strong data-qs-i18n="s1.box1Title">Milo Gövde</strong>
+              <span data-qs-i18n="s1.box1Sub">Manyetik başlık &amp; tekerlekler</span>
+            </div>
+            <div class="qs-box-item">
+              <strong data-qs-i18n="s1.box2Title">USB-C Kablo</strong>
+              <span data-qs-i18n="s1.box2Sub">Alt girişten hızlı şarj</span>
+            </div>
+            <div class="qs-box-item qs-box-item--qr">
+              <strong data-qs-i18n="s1.box3Title">Karekod Kartı</strong>
+              <span data-qs-i18n="s1.box3Sub">Erişim Anahtarınız (Saklayın)</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 02: SIGN IN & ROBOT NAMING (REAL APP UI) -->
+      <article class="qs-step-card" id="adim-2">
+        <div>
+          <div class="qs-step-meta">
+            <span class="qs-step-badge" data-qs-i18n="s2.badge">Adım 02 · iOS Uygulaması</span>
+          </div>
+          <h2 class="qs-step-title" data-qs-i18n="s2.title">Uygulamayı indirin, giriş yapın ve robotunuza isim verin.</h2>
+          <p class="qs-step-desc" data-qs-i18n="s2.desc">
+            App Store’dan Milo uygulamasını açtığınızda karşınıza güvenli giriş ekranı ve hemen ardından tek seferlik robot isimlendirme ekranı gelir.
+          </p>
+          <ul class="qs-checklist">
+            <li><span class="qs-check-dot">1</span><span data-qs-html="s2.c1"><strong>Apple ile Giriş Yap</strong>, <strong>Google ile Giriş Yap</strong> veya e-posta/SMS koduyla oturum açın.</span></li>
+            <li><span class="qs-check-dot">2</span><span data-qs-html="s2.c2">Açılan <strong>“Robotuna Bir İsim Ver”</strong> ekranında önerilerden (<em>Nova, Atlas, Milo, Badi, Cuma</em>) birini seçin veya özel bir isim yazın.</span></li>
+            <li><span class="qs-check-dot">3</span><span data-qs-html="s2.c3"><strong>Devam Et</strong>’e dokunarak Kontrol Merkezi’ne geçin.</span></li>
+          </ul>
+          <div class="qs-tip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+            </svg>
+            <div data-qs-html="s2.tip">
+              <strong>İpucu:</strong> Burada verdiğiniz isim hem listede görünür hem de robotunuzun konuşurken kendini o isimle tanımasını sağlar.
+            </div>
+          </div>
+        </div>
+
+        <div class="qs-visual">
+          <div class="qs-app-pair">
+            <!-- AuthView Screen -->
+            <div class="ios-device" aria-label="Milo Giriş Ekranı">
+              <div class="ios-screen">
+                <div class="ios-island" aria-hidden="true"></div>
+                <div class="ios-logo-box is-lg" aria-hidden="true">
+                  <span class="ios-eye"></span>
+                  <span class="ios-eye"></span>
+                </div>
+                <div class="ios-title-lg">Milo</div>
+                <div class="ios-card">
+                  <div class="ios-btn-social ios-btn-apple"> Apple ile Giriş Yap</div>
+                  <div class="ios-btn-social ios-btn-google">G Google ile Giriş Yap</div>
+                  <div class="ios-divider">VEYA</div>
+                  <div class="ios-seg">
+                    <span class="is-active">Giriş Yap</span>
+                    <span>Kayıt Ol</span>
+                  </div>
+                  <div class="ios-input"><span>E-posta veya Telefon</span></div>
+                  <div class="ios-input"><span>••••••••</span></div>
+                </div>
+                <div class="ios-primary-btn">Giriş Yap</div>
+              </div>
+            </div>
+
+            <!-- RobotNamingOnboardingView Screen -->
+            <div class="ios-device" aria-label="Robot İsimlendirme Ekranı">
+              <div class="ios-screen">
+                <div class="ios-island" aria-hidden="true"></div>
+                <div style="margin-top: 8px;">
+                  <div class="ios-logo-box is-lg" aria-hidden="true">
+                    <span class="ios-eye"></span>
+                    <span class="ios-eye"></span>
+                  </div>
+                </div>
+                <div class="ios-title-lg" style="font-size: 0.96rem;">Robotuna Bir İsim Ver</div>
+                <p class="ios-sub-sm">Bu isim yalnızca bir kez sorulur. Robotun kendi adını bilecek.</p>
+                <div class="ios-card">
+                  <div class="ios-input is-cyan">
+                    <span>✦ Milo</span>
+                  </div>
+                  <div class="ios-chips">
+                    <span class="ios-chip">Nova</span>
+                    <span class="ios-chip">Atlas</span>
+                    <span class="ios-chip is-selected">Milo</span>
+                    <span class="ios-chip">Badi</span>
+                    <span class="ios-chip">Cuma</span>
+                  </div>
+                </div>
+                <div class="ios-primary-btn">Devam Et</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 03: CONNECT TO GISMO_AP -->
+      <article class="qs-step-card" id="adim-3">
+        <div>
+          <div class="qs-step-meta">
+            <span class="qs-step-badge" data-qs-i18n="s3.badge">Adım 03 · Wi-Fi Eşleştirme (1/3)</span>
+          </div>
+          <h2 class="qs-step-title" data-qs-i18n="s3.title">“+” ile ekleyin ve robotun GISMO_AP ağına bağlanın.</h2>
+          <p class="qs-step-desc" data-qs-i18n="s3.desc">
+            Ev veya ofis Wi-Fi bilgilerini robota aktarabilmek için telefonunuzu geçici olarak Milo’nun kendi kurulum ağına bağlamanız gerekir.
+          </p>
+          <ul class="qs-checklist">
+            <li><span class="qs-check-dot">1</span><span data-qs-html="s3.c1">Robotlarım ekranının sağ üst köşesindeki mor-mavi <strong>+</strong> (Robot Ekle) butonuna dokunun.</span></li>
+            <li><span class="qs-check-dot">2</span><span data-qs-html="s3.c2">Kurulum Sihirbazı Adım 1’de <strong>WiFi Ayarlarını Aç</strong>’a dokunup iPhone Ayarlar → Wi-Fi menüsüne gidin.</span></li>
+            <li><span class="qs-check-dot">3</span><span data-qs-html="s3.c3">Listeden <strong>GISMO_AP</strong> ağını seçip bağlanın, ardından Milo uygulamasına geri dönüp <strong>“Bağlandım, Devam Et”</strong> butonuna dokunun.</span></li>
+          </ul>
+          <div class="qs-tip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+            </svg>
+            <div data-qs-html="s3.tip">
+              <strong>Normal Durum:</strong> iPhone, GISMO_AP ağı için “İnternet bağlantısı yok” uyarısı gösterebilir; bağlantıyı kesmeyip uygulamaya geri dönün.
+            </div>
+          </div>
+        </div>
+
+        <div class="qs-visual">
+          <div class="qs-app-pair">
+            <!-- RobotListView + Add Button -->
+            <div class="ios-device" aria-label="Robotlarım Ekranı + Butonu">
+              <div class="ios-screen">
+                <div class="ios-island" aria-hidden="true"></div>
+                <div class="ios-topbar">
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <div class="ios-logo-box" aria-hidden="true"><span class="ios-eye"></span><span class="ios-eye"></span></div>
+                    <strong style="font-size:0.92rem;">Milo</strong>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <span class="ios-plus-btn" title="Robot Ekle">+</span>
+                  </div>
+                </div>
+                <div class="ios-status-grid">
+                  <div class="ios-status-pill">
+                    <small>ROBOTLAR</small>
+                    <strong>0/0 Aktif</strong>
+                  </div>
+                  <div class="ios-status-pill">
+                    <small>GOOGLE CLOUD</small>
+                    <strong style="color:#FFB800;">Bağlamak İçin Dokun</strong>
+                  </div>
+                </div>
+                <div class="ios-card" style="margin-top:auto;align-items:center;text-align:center;padding:18px 12px;">
+                  <strong style="font-size:0.82rem;">Henüz robot eklenmedi</strong>
+                  <span style="font-size:0.65rem;color:#9499B8;">Başlamak için sağ üstteki + butonuna dokun.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step1ConnectView (GISMO_AP) -->
+            <div class="ios-device" aria-label="Kurulum Adım 1 GISMO_AP">
+              <div class="ios-screen">
+                <div class="ios-island" aria-hidden="true"></div>
+                <div class="ios-stepper">
+                  <div class="ios-dots"><i class="is-on"></i><i></i><i></i></div>
+                  <span class="ios-mono-label">KURULUM SİHİRBAZI</span>
+                </div>
+                <div class="ios-wifi-circle" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" x2="12.01" y1="20" y2="20"/>
+                  </svg>
+                </div>
+                <div class="ios-title-lg" style="font-size:0.95rem;">Robota Bağlan</div>
+                <p class="ios-sub-sm">Robotun ağına (GISMO_AP) bağlanın.</p>
+                <div class="ios-card" style="font-size:0.66rem;gap:6px;">
+                  <div><strong>1.</strong> iPhone Ayarlar → WiFi menüsüne git</div>
+                  <div><strong>2.</strong> <span style="color:#00F0FF;font-weight:700;">“GISMO_AP”</span> ağını seç ve bağlan</div>
+                  <div><strong>3.</strong> Bu uygulamaya geri dön</div>
+                </div>
+                <div class="ios-secondary-btn">⚙ WiFi Ayarlarını Aç</div>
+                <div class="ios-primary-btn">✓ Bağlandım, Devam Et</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 04: SELECT HOME WI-FI & PASSWORD -->
+      <article class="qs-step-card" id="adim-4">
+        <div>
+          <div class="qs-step-meta">
+            <span class="qs-step-badge" data-qs-i18n="s4.badge">Adım 04 · Wi-Fi Eşleştirme (2/3 &amp; 3/3)</span>
+          </div>
+          <h2 class="qs-step-title" data-qs-i18n="s4.title">2.4 GHz Wi-Fi ağınızı seçin ve şifrenizi girin.</h2>
+          <p class="qs-step-desc" data-qs-i18n="s4.desc">
+            Milo çevredeki kablosuz ağları tarar ve seçtiğiniz ağ üzerinden kalıcı olarak internete bağlanır.
+          </p>
+          <ul class="qs-checklist">
+            <li><span class="qs-check-dot">1</span><span data-qs-html="s4.c1"><strong>WiFi Ağı Seç</strong> listesinde bağlamak istediğiniz <strong>2.4 GHz</strong> ev veya ofis ağınıza dokunun.</span></li>
+            <li><span class="qs-check-dot">2</span><span data-qs-html="s4.c2">Robot adını kontrol edip Wi-Fi şifresini girin ve <strong>“Robotu Bağla”</strong> butonuna dokunun.</span></li>
+            <li><span class="qs-check-dot">3</span><span data-qs-html="s4.c3"><strong>“Milo Çevrimiçi!”</strong> onayını gördüğünüzde <strong>“Kontrol Merkezine Geç”</strong> ile devam edin.</span></li>
+          </ul>
+          <div class="qs-tip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+            </svg>
+            <div data-qs-html="s4.tip">
+              <strong>Dikkat:</strong> Robot yalnızca <strong>2.4 GHz</strong> Wi-Fi bantlarını destekler. Modeminizde yalnızca 5 GHz açıksa 2.4 GHz bandını görünür yapın.
+            </div>
+          </div>
+        </div>
+
+        <div class="qs-visual">
+          <div class="qs-app-pair">
+            <!-- Step2WiFiScanView -->
+            <div class="ios-device" aria-label="Kurulum Adım 2 Wi-Fi Ağı Seç">
+              <div class="ios-screen">
+                <div class="ios-island" aria-hidden="true"></div>
+                <div class="ios-stepper">
+                  <div class="ios-dots"><i class="is-on"></i><i class="is-on"></i><i></i></div>
+                  <span class="ios-mono-label">KURULUM SİHİRBAZI</span>
+                </div>
+                <div class="ios-title-lg" style="font-size:0.95rem;">WiFi Ağı Seç</div>
+                <p class="ios-sub-sm">Robotu bağlamak istediğin ağı seç</p>
+                <div style="display:flex;justify-content:space-between;font-size:0.62rem;color:#9499B8;">
+                  <span>4 ağ bulundu</span>
+                  <span style="color:#38BDF8;font-weight:700;">↻ Yenile</span>
+                </div>
+                <div class="ios-wifi-row is-picked">
+                  <div style="display:flex;align-items:center;">
+                    <span class="ios-bars"><i style="height:5px;"></i><i style="height:9px;"></i><i style="height:13px;"></i></span>
+                    <div><strong style="display:block;font-size:0.72rem;">Ev_WiFi_2.4G</strong><small style="font-size:0.58rem;color:#9499B8;">🔒 Şifreli • Güçlü sinyal</small></div>
+                  </div>
+                  <span style="color:#38BDF8;">›</span>
+                </div>
+                <div class="ios-wifi-row">
+                  <div style="display:flex;align-items:center;">
+                    <span class="ios-bars"><i style="height:5px;"></i><i style="height:9px;"></i><i style="height:13px;opacity:0.25;"></i></span>
+                    <div><strong style="display:block;font-size:0.72rem;">Ofis_Ag_2.4G</strong><small style="font-size:0.58rem;color:#9499B8;">🔒 Şifreli • Orta sinyal</small></div>
+                  </div>
+                  <span style="color:#9499B8;">›</span>
+                </div>
+                <div class="ios-wifi-row">
+                  <div style="display:flex;align-items:center;">
+                    <span class="ios-bars"><i style="height:5px;"></i><i style="height:9px;"></i><i style="height:13px;opacity:0.25;"></i></span>
+                    <div><strong style="display:block;font-size:0.72rem;">Misafir_WiFi</strong><small style="font-size:0.58rem;color:#00E5B0;">🔓 Açık • Orta sinyal</small></div>
+                  </div>
+                  <span style="color:#9499B8;">›</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step3PasswordView -->
+            <div class="ios-device" aria-label="Kurulum Adım 3 Wi-Fi Şifresi">
+              <div class="ios-screen">
+                <div class="ios-island" aria-hidden="true"></div>
+                <div class="ios-stepper">
+                  <div class="ios-dots"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i></div>
+                  <span class="ios-mono-label">KURULUM SİHİRBAZI</span>
+                </div>
+                <div class="ios-title-lg" style="font-size:0.95rem;">WiFi Şifresi</div>
+                <div class="ios-card" style="flex-direction:row;align-items:center;justify-content:space-between;">
+                  <strong style="font-size:0.72rem;color:#38BDF8;">ᯤ Ev_WiFi_2.4G</strong>
+                  <span style="font-size:0.65rem;color:#9499B8;">🔒</span>
+                </div>
+                <div style="font-size:0.62rem;color:#9499B8;font-weight:600;">Robot Adı</div>
+                <div class="ios-input is-cyan"><span>Milo</span></div>
+                <div style="font-size:0.62rem;color:#9499B8;font-weight:600;">Şifre</div>
+                <div class="ios-input"><span>••••••••••••</span><span>👁</span></div>
+                <div style="padding:7px 10px;border-radius:10px;background:rgba(0,229,176,0.1);border:1px solid rgba(0,229,176,0.3);font-size:0.63rem;color:#00E5B0;text-align:center;font-weight:700;">
+                  ✓ Milo Çevrimiçi!
+                </div>
+                <div class="ios-primary-btn">⚡ Robotu Bağla</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 05: SELECT AI FACE & VOICE MODE -->
+      <article class="qs-step-card" id="adim-5">
+        <div>
+          <div class="qs-step-meta">
+            <span class="qs-step-badge" data-qs-i18n="s5.badge">Adım 05 · Mod Seçimi</span>
+          </div>
+          <h2 class="qs-step-title" data-qs-i18n="s5.title">Robotunuzu seçin ve “AI Yüz &amp; Sesli Asistan” modunu açın.</h2>
+          <p class="qs-step-desc" data-qs-i18n="s5.desc">
+            Çevrimiçi durumdaki robotunuza dokunduğunuzda karşınıza iki çalışma modu çıkar. Canlı sohbet ve yüz deneyimi için önerilen modu seçin.
+          </p>
+          <ul class="qs-checklist">
+            <li><span class="qs-check-dot">1</span><span data-qs-html="s5.c1">Robotlarım listesinde yeşil <strong>Çevrimiçi</strong> rozetli robot kartınıza dokunun.</span></li>
+            <li><span class="qs-check-dot">2</span><span data-qs-html="s5.c2">Açılan pencerede <strong>“AI Yüz &amp; Sesli Asistan (ÖNERİLEN)”</strong> seçeneğine dokunun.</span></li>
+          </ul>
+          <div class="qs-tip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+            </svg>
+            <div data-qs-html="s5.tip">
+              <strong>Bilgi:</strong> Dilediğiniz zaman geri dönüp ikinci seçenek olan <em>Manuel Sürüş &amp; Telemetri Kokpiti</em> ile robotu joystick’le sürebilirsiniz.
+            </div>
+          </div>
+        </div>
+
+        <div class="qs-visual">
+          <div class="qs-app-single">
+            <div class="ios-device" aria-label="Çalışma Modu Seçim Penceresi">
+              <div class="ios-screen">
+                <div class="ios-island" aria-hidden="true"></div>
+                <div class="ios-card" style="gap:11px;margin-top:8px;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;">
+                    <div>
+                      <strong style="font-size:0.92rem;">Milo</strong>
+                      <div style="font-size:0.64rem;color:#9499B8;">Çalışma modunu seçin</div>
+                    </div>
+                    <span style="padding:3px 8px;border-radius:999px;background:rgba(0,229,176,0.16);color:#00E5B0;font-size:0.6rem;font-weight:700;">● Çevrimiçi</span>
+                  </div>
+
+                  <div class="ios-mode-option is-recommended">
+                    <div class="ios-mode-icon" style="background:rgba(0,229,176,0.18);color:#00E5B0;">✦</div>
+                    <div style="flex:1;">
+                      <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                        <strong style="font-size:0.72rem;">AI Yüz &amp; Sesli Asistan</strong>
+                        <span class="ios-badge-rec">ÖNERİLEN</span>
+                      </div>
+                      <span style="font-size:0.6rem;color:#9499B8;">Canlı konuşma, yüz takibi, kamera ve Google asistanı</span>
+                    </div>
+                    <span style="color:#00E5B0;font-weight:700;">›</span>
+                  </div>
+
+                  <div class="ios-mode-option">
+                    <div class="ios-mode-icon" style="background:rgba(56,189,248,0.16);color:#38BDF8;">🎮</div>
+                    <div style="flex:1;">
+                      <strong style="font-size:0.72rem;display:block;">Manuel Sürüş &amp; Telemetri Kokpiti</strong>
+                      <span style="font-size:0.6rem;color:#9499B8;">Taktiksel joystick ile ileri, geri, sağ, sol ve AP kontrolü</span>
+                    </div>
+                    <span style="color:#38BDF8;font-weight:700;">›</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 06: SCAN QR ACCESS KEY FROM THE BOX (HIGHLIGHTED!) -->
+      <article class="qs-step-card qs-step-card--highlight" id="adim-6">
+        <div>
+          <div class="qs-step-meta">
+            <span class="qs-step-badge qs-step-badge--cyan" data-qs-i18n="s6.badge">Adım 06 · En Önemli Adım (Karekod)</span>
+          </div>
+          <h2 class="qs-step-title" data-qs-i18n="s6.title">Kutudan çıkan Karekod ile Erişim Anahtarını okutun.</h2>
+          <p class="qs-step-desc" data-qs-html="s6.desc">
+            Yüz Modu’nu ilk kez açtığınızda karşınıza <strong>Erişim Anahtarı</strong> ve veri paylaşım onayı ekranı gelir. Kutudan çıkan karekod kartını burada kullanacaksınız.
+          </p>
+          <ul class="qs-checklist">
+            <li><span class="qs-check-dot">1</span><span data-qs-html="s6.c1">Önce ekranın üst kısmındaki <strong>Üçüncü Taraf Yapay Zeka Veri Paylaşımı</strong> kutucuğunu işaretleyerek onaylayın.</span></li>
+            <li><span class="qs-check-dot">2</span><span data-qs-html="s6.c2">Turkuaz renkli <strong>“Karekod ile Tara ve Otomatik Kaydet”</strong> butonuna dokunun ve kamera iznini onaylayın.</span></li>
+            <li><span class="qs-check-dot">3</span><span data-qs-html="s6.c3">Açılan <strong>Karekod Tara</strong> çerçevesini kutudan çıkan <strong>Erişim Anahtarı Kartındaki</strong> karekoda tutun — anahtar tarandığı anda otomatik olarak kaydedilir!</span></li>
+            <li><span class="qs-check-dot">4</span><span data-qs-html="s6.c4">Son olarak <strong>“Onayla, Kaydet ve Yüz Modunu Aç”</strong> butonuna dokunun.</span></li>
+          </ul>
+          <div class="qs-tip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+            </svg>
+            <div data-qs-html="s6.tip">
+              <strong>İpucu:</strong> Ortam karanlıksa tarayıcı ekranının sağ üstündeki el feneri ikonuna dokunabilirsiniz. Karekod kartınız hasarlıysa aynı ekrandaki “Yapıştır” ile manuel anahtar da girebilirsiniz.
+            </div>
+          </div>
+        </div>
+
+        <div class="qs-visual">
+          <!-- Printed Box QR Card Callout -->
+          <div class="qs-qr-card">
+            <div class="qs-qr-thumb" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="2" width="11" height="11" rx="2" stroke="#0B0E17" stroke-width="2.4"/>
+                <rect x="5.5" y="5.5" width="4" height="4" fill="#0B0E17"/>
+                <rect x="23" y="2" width="11" height="11" rx="2" stroke="#0B0E17" stroke-width="2.4"/>
+                <rect x="26.5" y="5.5" width="4" height="4" fill="#0B0E17"/>
+                <rect x="2" y="23" width="11" height="11" rx="2" stroke="#0B0E17" stroke-width="2.4"/>
+                <rect x="5.5" y="26.5" width="4" height="4" fill="#0B0E17"/>
+                <rect x="16" y="4" width="3" height="3" fill="#0B0E17"/>
+                <rect x="16" y="10" width="3" height="6" fill="#0B0E17"/>
+                <rect x="10" y="16" width="6" height="3" fill="#0B0E17"/>
+                <rect x="19" y="16" width="5" height="5" fill="#0088AA"/>
+                <rect x="27" y="16" width="6" height="3" fill="#0B0E17"/>
+                <rect x="16" y="24" width="4" height="4" fill="#0B0E17"/>
+                <rect x="23" y="23" width="4" height="4" fill="#0B0E17"/>
+                <rect x="29" y="25" width="4" height="8" fill="#0B0E17"/>
+                <rect x="21" y="30" width="6" height="3" fill="#0B0E17"/>
+              </svg>
+            </div>
+            <div>
+              <span class="ios-mono-label" style="color:#00F0FF;" data-qs-i18n="s6.qrCardTitle">KUTUDAN ÇIKAN KART</span>
+              <strong style="display:block;font-size:0.92rem;margin:2px 0;">Milo Erişim Anahtarı (QR)</strong>
+              <span style="font-size:0.78rem;color:var(--subtext);" data-qs-i18n="s6.qrCardSub">Erişim Anahtarı Karekodu • Kameraya hizalayın</span>
+            </div>
+          </div>
+
+          <div class="qs-app-pair">
+            <!-- AIKeySheet -->
+            <div class="ios-device" aria-label="Erişim Anahtarı Ekranı">
+              <div class="ios-screen">
+                <div class="ios-island" aria-hidden="true"></div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div style="width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#7B61FF,#38BDF8);display:inline-flex;align-items:center;justify-content:center;font-size:0.85rem;">🔑</div>
+                  <strong style="font-size:0.9rem;">Erişim Anahtarı</strong>
+                </div>
+                <div class="ios-consent-row">
+                  <span class="ios-checkbox">✓</span>
+                  <span>Google LLC (Gemini API) yapay zeka veri paylaşım bilgilendirmesini okudum, onaylıyorum.</span>
+                </div>
+                <div class="ios-card">
+                  <span class="ios-mono-label" style="color:#00F0FF;">ERİŞİM ANAHTARI</span>
+                  <div class="ios-input">
+                    <span>••••••••••••</span>
+                    <span style="padding:2px 6px;border-radius:999px;background:rgba(0,240,255,0.16);color:#00F0FF;font-weight:700;font-size:0.58rem;">Karekod</span>
+                  </div>
+                  <div class="ios-primary-btn ios-primary-btn--cyan" style="padding:8px 9px;font-size:0.64rem;display:flex;align-items:center;justify-content:space-between;">
+                    <span>⊞ Karekod ile Tara ve Otomatik Kaydet</span>
+                    <span>📷</span>
+                  </div>
+                </div>
+                <div class="ios-primary-btn" style="font-size:0.65rem;">✦ Onayla, Kaydet ve Yüz Modunu Aç</div>
+              </div>
+            </div>
+
+            <!-- QRCodeScannerSheet -->
+            <div class="ios-device" aria-label="Karekod Tarayıcı Ekranı">
+              <div class="ios-screen">
+                <div class="ios-island" aria-hidden="true"></div>
+                <div class="ios-scanner-hud">
+                  <div style="width:100%;display:flex;align-items:center;justify-content:space-between;font-size:0.7rem;font-weight:700;">
+                    <span style="width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,0.1);display:inline-flex;align-items:center;justify-content:center;">✕</span>
+                    <span>Karekod Tara</span>
+                    <span style="width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,0.1);display:inline-flex;align-items:center;justify-content:center;">🔦</span>
+                  </div>
+
+                  <div class="ios-scanner-box" aria-hidden="true">
+                    <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="2" y="2" width="11" height="11" rx="2" stroke="#FFFFFF" stroke-width="2.2"/>
+                      <rect x="5.5" y="5.5" width="4" height="4" fill="#FFFFFF"/>
+                      <rect x="23" y="2" width="11" height="11" rx="2" stroke="#FFFFFF" stroke-width="2.2"/>
+                      <rect x="26.5" y="5.5" width="4" height="4" fill="#FFFFFF"/>
+                      <rect x="2" y="23" width="11" height="11" rx="2" stroke="#FFFFFF" stroke-width="2.2"/>
+                      <rect x="5.5" y="26.5" width="4" height="4" fill="#FFFFFF"/>
+                      <rect x="17" y="5" width="4" height="11" fill="#00F0FF"/>
+                      <rect x="12" y="17" width="12" height="4" fill="#FFFFFF"/>
+                      <rect x="22" y="23" width="10" height="4" fill="#00F0FF"/>
+                      <rect x="17" y="25" width="4" height="9" fill="#FFFFFF"/>
+                    </svg>
+                  </div>
+
+                  <div style="text-align:center;font-size:0.62rem;color:#D4D8E8;background:rgba(0,0,0,0.65);border:1px solid rgba(255,255,255,0.14);border-radius:999px;padding:7px 10px;line-height:1.4;">
+                    Erişim Anahtarı karekodunu çerçeveye hizalayın.<br>Tarandığında otomatik kaydedilir.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 07: DOCK IPHONE HORIZONTALLY (REAL HARDWARE IMAGES) -->
+      <article class="qs-step-card" id="adim-7">
+        <div>
+          <div class="qs-step-meta">
+            <span class="qs-step-badge" data-qs-i18n="s7.badge">Adım 07 · Fiziksel Yerleştirme</span>
+          </div>
+          <h2 class="qs-step-title" data-qs-i18n="s7.title">iPhone’unuzu mıknatıslı gövdeye yatay olarak yerleştirin.</h2>
+          <p class="qs-step-desc" data-qs-i18n="s7.desc">
+            Erişim Anahtarı doğrulandıktan sonra Yüz Modu tam ekran açılır. Şimdi iPhone’u Milo’nun gövdesine yerleştirin.
+          </p>
+          <ul class="qs-checklist">
+            <li><span class="qs-check-dot">1</span><span data-qs-html="s7.c1">iPhone’unuzu <strong>yatay (landscape)</strong> konuma getirin.</span></li>
+            <li><span class="qs-check-dot">2</span><span data-qs-html="s7.c2">Telefonun arka ortasını Milo’nun önündeki <strong>dairesel mıknatıslı başlığa</strong> yaklaştırın; alt kenarı <strong>iki gümüş destek ayağının</strong> içine oturtun.</span></li>
+            <li><span class="qs-check-dot">3</span><span data-qs-html="s7.c3">Kılıf kullanıyorsanız güçlü tutuş için <strong>MagSafe</strong> uyumlu veya ince kılıf tercih edin.</span></li>
+          </ul>
+          <div class="qs-tip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+            </svg>
+            <div data-qs-html="s7.tip">
+              <strong>Denge Kontrolü:</strong> Telefonun iki destek ayağına tam oturduğundan ve kameranın engellenmediğinden emin olun.
+            </div>
+          </div>
+        </div>
+
+        <div class="qs-visual">
+          <div class="qs-hw-stage" data-hw-stage>
+            <div class="qs-hw-media">
+              <img
+                src="assets/quickstart/robot-side-docked.jpg"
+                alt="iPhone'un Milo mıknatıslı gövdesine yatay yerleştirilmiş yan profil görüntüsü"
+                width="1400"
+                height="749"
+                loading="lazy"
+              >
+            </div>
+            <div class="qs-hw-caption">
+              <span class="qs-callout-tag">Yatay Manyetik Kilit</span>
+              <span class="qs-callout-tag">Gümüş Destek Ayakları</span>
+              <span class="qs-callout-tag">Optimum Görüş Açısı</span>
+            </div>
+            <div class="qs-hw-tabs" role="tablist" aria-label="Yerleştirme Görünümleri">
+              <button
+                type="button"
+                class="qs-hw-tab is-active"
+                role="tab"
+                aria-selected="true"
+                data-src="assets/quickstart/robot-side-docked.jpg"
+                data-alt="iPhone'un Milo mıknatıslı gövdesine yatay yerleştirilmiş yan profil görüntüsü"
+                data-tags="Yatay Manyetik Kilit|Gümüş Destek Ayakları|Optimum Görüş Açısı"
+                data-qs-i18n="s7.tabDockedSide"
+              >Yan Görünüm: Kilitli Duruş</button>
+              <button
+                type="button"
+                class="qs-hw-tab"
+                role="tab"
+                aria-selected="false"
+                data-src="assets/quickstart/chassis-angle-puck.jpg"
+                data-alt="Milo mıknatıslı ön tutucu ve iki gümüş destek ayağı"
+                data-tags="Dairesel Mıknatıslı Başlık|Çift Gümüş Destek Ayağı|Yeşil LED Durum Barı"
+                data-qs-i18n="s7.tabChassisAngle"
+              >Mıknatıs &amp; Destek Ayakları</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 08: PERMISSIONS & FIRST CONVERSATION (REAL ROBOT + FACE UI) -->
+      <article class="qs-step-card" id="adim-8">
+        <div>
+          <div class="qs-step-meta">
+            <span class="qs-step-badge qs-step-badge--green" data-qs-i18n="s8.badge">Adım 08 · İlk Konuşma</span>
+          </div>
+          <h2 class="qs-step-title" data-qs-i18n="s8.title">İzinleri verin ve “Merhaba Milo” deyin!</h2>
+          <p class="qs-step-desc" data-qs-html="s8.desc">
+            Altta <strong>DİNLİYOR</strong> göstergesi yandığında Milo sizinle konuşmaya tamamen hazırdır.
+          </p>
+          <ul class="qs-checklist">
+            <li><span class="qs-check-dot">1</span><span data-qs-html="s8.c1">iOS tarafından istenen <strong>Mikrofon</strong>, <strong>Konuşma Tanıma</strong> ve (göz takibi için) <strong>Kamera</strong> izinlerini onaylayın.</span></li>
+            <li><span class="qs-check-dot">2</span><span data-qs-html="s8.c2">Altta <strong>DİNLİYOR</strong> kapsülünü gördüğünüzde doğal ses tonunuzla ilk sorunuzu sorun.</span></li>
+            <li><span class="qs-check-dot">3</span><span data-qs-html="s8.c3">Sol üstteki <strong>TAKİP</strong> düğmesine dokunarak ön kamera ile yüz takibini ve gövde dönüşünü açın. Gmail, Google Drive ve Takvim için Entegrasyonlar menüsünü dilediğiniz an bağlayabilirsiniz.</span></li>
+          </ul>
+          <div class="qs-tip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>
+            </svg>
+            <div data-qs-html="s8.tip">
+              <strong>Örnek Komutlar:</strong> “Merhaba Milo, bugün nasılsın?”, “Beni takip et”, “Kamerada ne görüyorsun?” veya “Bugün takvimimde ne var?”
+            </div>
+          </div>
+        </div>
+
+        <div class="qs-visual">
+          <div class="qs-hw-stage" data-hw-stage>
+            <div class="qs-hw-media">
+              <img
+                src="assets/quickstart/robot-front-face-listening.jpg"
+                alt="Milo üzerinde yatay iPhone ekranında Normal MILO ve DİNLİYOR arayüzü"
+                width="1400"
+                height="758"
+                loading="lazy"
+              >
+            </div>
+            <div class="qs-hw-caption">
+              <span class="qs-callout-tag">Normal • MILO</span>
+              <span class="qs-callout-tag">DİNLİYOR Göstergesi</span>
+              <span class="qs-callout-tag">Üst HUD Kontrolleri (TAKİP / Ses / Klavye)</span>
+            </div>
+            <div class="qs-hw-tabs" role="tablist" aria-label="Canlı Yüz Görünümleri">
+              <button
+                type="button"
+                class="qs-hw-tab is-active"
+                role="tab"
+                aria-selected="true"
+                data-src="assets/quickstart/robot-front-face-listening.jpg"
+                data-alt="Milo üzerinde yatay iPhone ekranında Normal MILO ve DİNLİYOR arayüzü"
+                data-tags="Normal • MILO|DİNLİYOR Göstergesi|Üst HUD Kontrolleri"
+                data-qs-i18n="s8.tabListening"
+              >Canlı Yüz: Dinliyor Modu</button>
+              <button
+                type="button"
+                class="qs-hw-tab"
+                role="tab"
+                aria-selected="false"
+                data-src="assets/quickstart/robot-angle-face-tracking.jpg"
+                data-alt="Milo TAKİP modu aktifken yüz algılama ve takip kadrajı"
+                data-tags="TAKİP Aktif|Yüz Algılandı (LIVE)|Otomatik Gövde Dönüşü"
+                data-qs-i18n="s8.tabTracking"
+              >TAKİP Modu: Göz Teması</button>
+            </div>
+          </div>
+
+          <div class="qs-prompts-bar">
+            <div class="qs-prompt-pill" data-qs-i18n="s8.p1">“Merhaba Milo, bugün neler yapabiliriz?”</div>
+            <div class="qs-prompt-pill" data-qs-i18n="s8.p2">“Bana bak ve konuşurken beni takip et.”</div>
+            <div class="qs-prompt-pill" data-qs-i18n="s8.p3">“Masadaki nota bak, kısaca özetle.”</div>
+            <div class="qs-prompt-pill" data-qs-i18n="s8.p4">“Bugünkü takvimimi ve son maillerimi oku.”</div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- QUICK START TROUBLESHOOTING -->
+    <section class="qs-faq-section" id="qs-faq" aria-labelledby="qs-faq-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-qs-i18n="faq.eyebrow">Yardım &amp; İpuçları</span>
+          <h2 id="qs-faq-heading" data-qs-i18n="faq.title">Kurulumda sık sorulanlar</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" name="qs-faq" open>
+            <summary data-qs-i18n="faq.q1">Wi-Fi ayarlarında GISMO_AP ağını göremiyorum, ne yapmalıyım?</summary>
+            <div class="faq-content">
+              <p data-qs-i18n="faq.a1">
+                Alt kısımdaki güç anahtarının açık olduğunu ve ön alt kısımdaki yeşil LED’in yandığını kontrol edin. Pil çok düşükse robotu USB-C kablosuyla şarja takıp 1–2 dakika sonra Wi-Fi listesini yenileyin.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item" name="qs-faq">
+            <summary data-qs-i18n="faq.q2">Ev Wi-Fi ağıma bağlanırken hata alıyorum. Neden olabilir?</summary>
+            <div class="faq-content">
+              <p data-qs-i18n="faq.a2">
+                Milo donanımı 2.4 GHz Wi-Fi ağlarıyla çalışır. Yalnızca 5 GHz yayın yapan modemlerde bağlanmaz. Ayrıca şifreyi büyük/küçük harf duyarlı olarak doğru girdiğinizden emin olun.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item" name="qs-faq">
+            <summary data-qs-i18n="faq.q3">Kutudan çıkan Karekod kamerada hemen okunmuyor, ne yapabilirim?</summary>
+            <div class="faq-content">
+              <p data-qs-i18n="faq.a3">
+                Karekod Tara ekranında sağ üstteki el feneri simgesini açın ve kartı çerçeve içinden ~15–20 cm uzaklıkta sabit tutun. Yine de okunmazsa Erişim Anahtarı ekranındaki metin alanına kodu elle yapıştırabilirsiniz.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item" name="qs-faq">
+            <summary data-qs-i18n="faq.q4">Yüz takibi (TAKİP) açıkken robot dönmüyorsa ne kontrol etmeliyim?</summary>
+            <div class="faq-content">
+              <p data-qs-i18n="faq.a4">
+                Robotun 2.4 GHz Wi-Fi üzerinden çevrimiçi olduğunu ve pilinin %5’in üzerinde bulunduğunu doğrulayın. Ayrıca yüzünüzün iPhone ön kamerası kadrajında yeterince aydınlık olduğundan emin olun.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" style="padding: 36px 0;">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="assets/milo-logo.png" alt="Milo" width="24" height="24" loading="lazy" style="border-radius:6px;display:block;">
+          <p class="footer-copy">© 2026 Milo by Cerilas. <span data-qs-i18n="hero.eyebrow">İlk Kurulum ve Başlangıç Rehberi</span></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+          <a href="index.html" class="footer-copy" style="text-decoration:none;" data-qs-i18n="footer.backLanding">‹ Ana Sayfaya Dön</a>
+          <a href="support.html" class="footer-copy" style="text-decoration:none;" data-qs-i18n="footer.supportLink">Destek Merkezi</a>
+          <a href="privacy.html" class="footer-copy" style="text-decoration:none;" data-qs-i18n="footer.privacy">Gizlilik Politikası</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="quickstart.js?v=2"></script>
+</body>
+</html>

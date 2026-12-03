@@ -155,7 +155,8 @@ window.MILO_I18N = {
       s2Title: "Eşleştirin",
       s2Body: "Milo uygulaması evinizin kablosuz ağını otomatik bulur ve tek dokunuşla gövdeyle bağlantıyı kurar.",
       s3Title: "Merhaba Deyin",
-      s3Body: "“Merhaba Milo” diyerek sohbeti başlatın. Artık masanızda sizi tanıyan ve dinleyen bir dostunuz var."
+      s3Body: "“Merhaba Milo” diyerek sohbeti başlatın. Artık masanızda sizi tanıyan ve dinleyen bir dostunuz var.",
+      guideBtn: "Adım Adım Kurulum & Karekod Rehberi ›"
     },
     corporate: {
       eyebrow: "Kurumlar İçin Promosyon",
@@ -491,7 +492,8 @@ window.MILO_I18N = {
       s2Title: "Pair It",
       s2Body: "The Milo app automatically finds your home Wi-Fi and pairs with the motorized base in one tap.",
       s3Title: "Say Hello",
-      s3Body: "Just say “Hey Milo” to start talking. You now have a companion on your desk that knows and listens to you."
+      s3Body: "Just say “Hey Milo” to start talking. You now have a companion on your desk that knows and listens to you.",
+      guideBtn: "Step-by-Step Setup & QR Code Guide ›"
     },
     corporate: {
       eyebrow: "Corporate Gifting & Promotions",
