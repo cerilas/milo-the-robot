@@ -4390,6 +4390,8 @@ a.footer-pill:hover {
 .admin-body {
   background: #000000;
   color: var(--text);
+  color-scheme: dark;
+  accent-color: var(--accent, #2997ff);
   min-height: 100vh;
 }
 
@@ -4547,18 +4549,120 @@ a.footer-pill:hover {
 .admin-select {
   padding: 9px 12px;
   border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--bg-alt);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #14161d;
   color: var(--text);
+  color-scheme: dark;
   font: inherit;
   font-size: 0.86rem;
   min-width: 0;
+  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.admin-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 36px;
+  min-width: 140px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2386868b' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 14px 14px;
+}
+
+.admin-select:hover {
+  border-color: rgba(255, 255, 255, 0.24);
+  background-color: #191c25;
 }
 
 .admin-input:focus-visible,
 .admin-select:focus-visible {
   outline: none;
   border-color: var(--accent, #2997ff);
+  box-shadow: 0 0 0 3px rgba(41, 151, 255, 0.18);
+}
+
+.admin-toolbar .admin-select {
+  min-width: 165px;
+}
+
+.admin-select.issue-status-sel {
+  min-width: 118px;
+  padding-right: 28px;
+  background-position: right 9px center;
+}
+
+@supports (appearance: base-select) {
+  .admin-select,
+  .admin-select::picker(select) {
+    appearance: base-select;
+  }
+
+  .admin-select {
+    background-image: none;
+    padding-right: 12px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .admin-select.issue-status-sel {
+    padding-right: 10px;
+  }
+
+  .admin-select::picker-icon {
+    color: #86868b;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    transition: transform 0.18s ease, color 0.18s ease;
+  }
+
+  .admin-select:open::picker-icon {
+    transform: rotate(180deg);
+    color: var(--text);
+  }
+
+  .admin-select::picker(select) {
+    margin-top: 6px;
+    padding: 6px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: #14161d;
+    color: var(--text);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72);
+    min-width: anchor-size(width);
+  }
+
+  .admin-select option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 11px;
+    border-radius: 9px;
+    font-size: 0.84rem;
+    color: #f5f5f7;
+    cursor: pointer;
+    transition: background-color 0.12s ease;
+  }
+
+  .admin-select option:hover,
+  .admin-select option:focus-visible {
+    background: rgba(255, 255, 255, 0.08);
+    outline: none;
+  }
+
+  .admin-select option:checked {
+    background: rgba(41, 151, 255, 0.16);
+    color: #ffffff;
+    font-weight: 500;
+  }
+
+  .admin-select option::checkmark {
+    color: #2997ff;
+    font-size: 0.82rem;
+  }
 }
 
 .admin-table-wrap {
