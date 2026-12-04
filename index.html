@@ -53,9 +53,9 @@
         <button type="button" class="nav-text-btn open-order-modal" data-i18n="nav.inBox">
           Kutu İçeriği
         </button>
-        <button type="button" class="btn btn-nav open-order-modal" data-i18n="nav.order">
+        <a href="checkout.html" class="btn btn-nav" data-i18n="nav.order">
           Sipariş Et
-        </button>
+        </a>
       </div>
     </div>
   </header>
@@ -74,10 +74,14 @@
           <p class="hero-lead" data-i18n="hero.lead">
             iPhone’unuzu mıknatıslı gövdesine yerleştirin; Milo anında canlansın. Gözlerinizin içine bakar, 360° sessizce size döner ve tek bir sözünüzle tüm uygulamalarınızı yönetir.
           </p>
+          <div class="hero-price-pill" id="hero-live-price" hidden>
+            <span class="hero-price-dot" aria-hidden="true"></span>
+            <span id="hero-live-price-text"></span>
+          </div>
           <div class="hero-cta-row">
-            <button type="button" class="btn btn-primary open-order-modal" data-i18n="hero.ctaPrimary">
+            <a href="checkout.html" class="btn btn-primary" data-i18n="hero.ctaPrimary">
               Milo’yu Sipariş Et
-            </button>
+            </a>
             <a href="quickstart.html" class="btn btn-secondary" data-i18n="hero.ctaSecondary">
               Kurulumu Keşfet ›
             </a>
@@ -1053,9 +1057,9 @@
           Sizi dinleyen, gülümseyen ve her gününüzü daha keyifli hale getiren Milo ile hemen tanışın.
         </p>
         <div class="hero-cta-row">
-          <button type="button" class="btn btn-primary open-order-modal" data-i18n="closing.ctaPrimary">
+          <a href="checkout.html" class="btn btn-primary" data-i18n="closing.ctaPrimary">
             Milo’yu Sipariş Et
-          </button>
+          </a>
           <a href="#main-content" class="btn btn-secondary" data-i18n="closing.ctaSecondary">
             Yukarı dön ›
           </a>
@@ -1091,7 +1095,10 @@
           <p style="color: var(--subtext); font-size: 0.82rem; margin-top: 2px;" data-i18n="orderModal.i3Body">Saniyeler içinde kablosuz ağ eşleştirmesi için hızlı kılavuz.</p>
         </li>
       </ul>
-      <button value="ok" class="btn btn-primary" style="width: 100%;" data-i18n="orderModal.ok">Tamam</button>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <button value="ok" class="btn btn-secondary" style="width: 100%; justify-content: center;" data-i18n="orderModal.ok">Tamam</button>
+        <a href="checkout.html" id="modal-checkout-btn" class="btn btn-primary" style="width: 100%; justify-content: center;">Siparişe Geç ›</a>
+      </div>
     </form>
   </dialog>
 

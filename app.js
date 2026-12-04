@@ -526,14 +526,50 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Live dynamic USD -> TRY pricing badge on landing page
+  const heroPricePill = document.getElementById("hero-live-price");
+  const heroPriceText = document.getElementById("hero-live-price-text");
+  const modalCheckoutBtn = document.getElementById("modal-checkout-btn");
+  let latestPricing = null;
+
+  function renderLandingPricing() {
+    if (modalCheckoutBtn) {
+      modalCheckoutBtn.textContent = currentLang === "en" ? "Order Now ›" : "Siparişe Geç ›";
+    }
+    if (!heroPricePill || !heroPriceText || !latestPricing) return;
+    const locale = currentLang === "en" ? "en-US" : "tr-TR";
+    const formattedTry = new Intl.NumberFormat(locale, {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    }).format(latestPricing.unitPriceTry);
+    const usdLabel = `$${latestPricing.basePriceUsd} USD`;
+    heroPriceText.innerHTML =
+      currentLang === "en"
+        ? `Launch Price: <strong>${formattedTry} TL</strong> <span>(${usdLabel} · Live FX)</span>`
+        : `Başlangıç Fiyatı: <strong>${formattedTry} TL</strong> <span>(${usdLabel} · Güncel Kur)</span>`;
+    heroPricePill.hidden = false;
+  }
+
+  fetch("/api/pricing?qty=1", { cache: "no-store" })
+    .then((r) => r.json())
+    .then((data) => {
+      if (data?.ok && data.pricing) {
+        latestPricing = data.pricing;
+        renderLandingPricing();
+      }
+    })
+    .catch(() => {});
+
   if (langToggleBtn) {
     langToggleBtn.addEventListener("click", () => {
       applyLanguage(currentLang === "tr" ? "en" : "tr");
+      renderLandingPricing();
     });
   }
 
   // Initialize language & auto-cycle
   applyLanguage(currentLang);
+  renderLandingPricing();
   startAutoCycle();
 
   // Custom Large Cursor & Live Eye-Gaze Tracking

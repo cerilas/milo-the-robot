@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ödeme Tamamlanamadı — Milo</title>
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=1">
+  <link rel="alternate icon" type="image/png" href="assets/milo-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=23">
+</head>
+<body data-result-mode="fail">
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-link" aria-label="Milo Ana Sayfa">
+        <img src="assets/milo-logo.png" alt="Milo" class="brand-logo" width="26" height="26">
+        <span class="brand-name">Milo</span>
+      </a>
+      <div class="nav-actions">
+        <a href="support.html" class="btn btn-nav">Destek</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pay-result-page">
+    <div class="container">
+      <section class="pay-result-card">
+        <div class="pay-result-icon pay-result-icon--fail" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="m15 9-6 6"/>
+            <path d="m9 9 6 6"/>
+          </svg>
+        </div>
+        <span id="pr-eyebrow" class="eyebrow">PayTR Ödeme Sonucu</span>
+        <h1 id="pr-heading">Ödeme İşlemi Tamamlanamadı</h1>
+        <p id="pr-lead" class="pay-result-lead">
+          Kartınızdan herhangi bir tahsilat yapılmadı. Kart limitinizi, internet alışveriş izninizi veya 3D Secure şifrenizi kontrol ederek yeniden deneyebilirsiniz.
+        </p>
+
+        <dl id="pr-details" class="pay-result-details" hidden></dl>
+
+        <div class="pay-result-actions">
+          <a id="pr-cta-primary" href="checkout.html" class="btn btn-primary">Ödemeyi Tekrar Dene ›</a>
+          <a id="pr-cta-secondary" href="index.html" class="btn btn-secondary">Ana Sayfaya Dön</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="payment-result.js?v=1"></script>
+</body>
+</html>
