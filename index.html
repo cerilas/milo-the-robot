@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=24">
+  <link rel="stylesheet" href="styles.css?v=25">
 </head>
 <body>
   <div id="milo-cursor" class="milo-cursor" aria-hidden="true">
@@ -66,23 +66,19 @@
       <div class="hero-stage-grid" aria-hidden="true"></div>
       <div class="container">
         <div class="hero-intro">
-          <div class="hero-kicker-pill">
-            <span class="hero-kicker-dot" aria-hidden="true"></span>
-            <span data-i18n="hero.kicker">YAPAY ZEKA MASAÜSTÜ ROBOTU · İPHONE İLE HAYAT BULUR</span>
-          </div>
+          <p class="hero-eyebrow" data-i18n="hero.kicker">YAPAY ZEKA MASAÜSTÜ ROBOTU · İPHONE İLE HAYAT BULUR</p>
           <h1 data-i18n="hero.title">Masanızın en canlı üyesi.</h1>
           <p class="hero-lead" data-i18n="hero.lead">
             iPhone’unuzu mıknatıslı gövdesine yerleştirin; Milo anında canlansın. Gözlerinizin içine bakar, 360° sessizce size döner ve tek bir sözünüzle tüm uygulamalarınızı yönetir.
           </p>
-          <div class="hero-price-pill" id="hero-live-price" hidden>
-            <span class="hero-price-dot" aria-hidden="true"></span>
+          <p class="hero-price-line" id="hero-live-price" hidden>
             <span id="hero-live-price-text"></span>
-          </div>
+          </p>
           <div class="hero-cta-row">
             <a href="checkout.html" class="btn btn-primary" data-i18n="hero.ctaPrimary">
               Milo’yu Sipariş Et
             </a>
-            <a href="quickstart.html" class="btn btn-secondary" data-i18n="hero.ctaSecondary">
+            <a href="quickstart.html" class="btn-link-arrow" data-i18n="hero.ctaSecondary">
               Kurulumu Keşfet ›
             </a>
           </div>
@@ -102,7 +98,6 @@
                 class="appstore-badge-img"
               >
             </a>
-            <span class="appstore-meta-note" id="hero-appstore-note">iOS 16+ · Ücretsiz Eşlikçi Uygulama</span>
           </div>
         </div>
 
@@ -1078,7 +1073,7 @@
           <a href="checkout.html" class="btn btn-primary" data-i18n="closing.ctaPrimary">
             Milo’yu Sipariş Et
           </a>
-          <a href="#main-content" class="btn btn-secondary" data-i18n="closing.ctaSecondary">
+          <a href="#main-content" class="btn-link-arrow" data-i18n="closing.ctaSecondary">
             Yukarı dön ›
           </a>
         </div>
@@ -1343,6 +1338,6 @@
   </footer>
 
   <script src="i18n.js?v=22"></script>
-  <script src="app.js?v=23"></script>
+  <script src="app.js?v=24"></script>
 </body>
 </html>

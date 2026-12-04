@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Milo Sipariş ve Güvenli Ödeme — PayTR</title>
-  <meta name="description" content="Milo masaüstü yapay zeka robotunu güncel kur üzerinden dinamik TL fiyatıyla PayTR güvencesiyle sipariş edin.">
+  <meta name="description" content="Milo masaüstü yapay zeka robotunu PayTR 256-bit SSL güvencesiyle hemen sipariş edin.">
   <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=1">
   <link rel="alternate icon" type="image/png" href="assets/milo-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=23">
+  <link rel="stylesheet" href="styles.css?v=25">
 </head>
 <body>
   <a href="#checkout-main" class="skip-link" data-co-i18n="skip">Ödeme formuna atla</a>
@@ -44,39 +44,39 @@
         <span class="eyebrow" data-co-i18n="hero.eyebrow">Resmi Milo Mağazası • PayTR Güvencesi</span>
         <h1 data-co-i18n="hero.title">Milo Siparişini Tamamla</h1>
         <p class="checkout-lead" data-co-i18n="hero.lead">
-          Ürün başlangıç fiyatı $100 USD üzerinden güncel döviz kuru ile anlık TL’ye çevrilir ve PayTR 256-bit SSL korumalı ödeme ekranında tamamlanır.
+          Teslimat bilgilerinizi girin; ödemenizi PayTR 256-bit SSL korumalı güvenli ödeme ekranında tamamlayın.
         </p>
 
         <ol class="checkout-steps" aria-label="Sipariş Adımları">
           <li id="step-pill-1" class="checkout-step-pill is-active">
-            <span class="checkout-step-num">1</span>
+            <span class="checkout-step-num">01</span>
             <span data-co-i18n="steps.shipping">Teslimat Bilgileri</span>
           </li>
           <li id="step-pill-2" class="checkout-step-pill">
-            <span class="checkout-step-num">2</span>
+            <span class="checkout-step-num">02</span>
             <span data-co-i18n="steps.payment">PayTR Güvenli Ödeme</span>
           </li>
           <li id="step-pill-3" class="checkout-step-pill">
-            <span class="checkout-step-num">3</span>
+            <span class="checkout-step-num">03</span>
             <span data-co-i18n="steps.confirm">Sipariş Onayı</span>
           </li>
         </ol>
       </div>
 
       <div class="checkout-grid">
-        <!-- LEFT COLUMN: ORDER SUMMARY & LIVE USD -> TRY PRICING -->
+        <!-- LEFT COLUMN: ORDER SUMMARY -->
         <aside class="checkout-summary-card" aria-label="Sipariş Özeti">
           <div class="checkout-product-media">
             <img src="assets/gallery/milo-studio-hero.jpg" alt="Milo Masaüstü Yapay Zeka Robotu" width="720" height="480" loading="eager">
-            <span class="checkout-stock-badge">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span data-co-i18n="summary.inStock">Stoktan Aynı Gün / Ertesi Gün Kargo</span>
-            </span>
           </div>
 
           <div class="checkout-summary-body">
             <div class="checkout-product-head">
               <div>
+                <p class="checkout-stock-line">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span data-co-i18n="summary.inStock">Stoktan Aynı Gün / Ertesi Gün Kargo</span>
+                </p>
                 <h2 data-co-i18n="summary.productTitle">Milo Masaüstü Yapay Zeka Robotu</h2>
                 <p data-co-i18n="summary.productSub">Kutu içi Karekod Erişim Kartı + Örgülü USB-C Kablo dahil</p>
               </div>
@@ -96,18 +96,10 @@
               </div>
             </div>
 
-            <!-- Live USD -> TRY Breakdown -->
+            <!-- Customer-facing TL Breakdown -->
             <div class="checkout-price-box" aria-live="polite">
               <div class="price-row">
-                <span data-co-i18n="summary.baseUsdLabel">Baz Fiyat (USD)</span>
-                <strong id="co-base-usd">$100.00 USD</strong>
-              </div>
-              <div class="price-row">
-                <span data-co-i18n="summary.fxRateLabel">Güncel Kur</span>
-                <span id="co-fx-rate" class="mono-val">—</span>
-              </div>
-              <div class="price-row">
-                <span data-co-i18n="summary.unitTryLabel">Birim Fiyat (TL)</span>
+                <span data-co-i18n="summary.unitTryLabel">Birim Fiyat</span>
                 <strong id="co-unit-try">—</strong>
               </div>
               <div class="price-row">
@@ -116,10 +108,9 @@
               </div>
               <div class="price-divider"></div>
               <div class="price-row price-row--total">
-                <span data-co-i18n="summary.totalLabel">Toplam Ödenecek (TL)</span>
+                <span data-co-i18n="summary.totalLabel">Toplam</span>
                 <strong id="co-total-try" class="price-total-val">—</strong>
               </div>
-              <p id="co-fx-meta" class="price-fx-meta"></p>
             </div>
 
             <ul class="checkout-perks">
@@ -339,6 +330,6 @@
   </footer>
 
   <script src="https://www.paytr.com/js/iframeResizer.min.js" defer></script>
-  <script src="checkout.js?v=1"></script>
+  <script src="checkout.js?v=2"></script>
 </body>
 </html>

@@ -526,32 +526,26 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Live dynamic USD -> TRY pricing badge on landing page
+  // Live TRY teaser price on landing page
   const heroPricePill = document.getElementById("hero-live-price");
   const heroPriceText = document.getElementById("hero-live-price-text");
-  const heroAppstoreNote = document.getElementById("hero-appstore-note");
   const modalCheckoutBtn = document.getElementById("modal-checkout-btn");
   let latestPricing = null;
 
   function renderLandingPricing() {
-    if (heroAppstoreNote) {
-      heroAppstoreNote.textContent =
-        currentLang === "en" ? "iOS 16+ · Free Companion App" : "iOS 16+ · Ücretsiz Eşlikçi Uygulama";
-    }
     if (modalCheckoutBtn) {
       modalCheckoutBtn.textContent = currentLang === "en" ? "Order Now ›" : "Siparişe Geç ›";
     }
     if (!heroPricePill || !heroPriceText || !latestPricing) return;
     const locale = currentLang === "en" ? "en-US" : "tr-TR";
     const formattedTry = new Intl.NumberFormat(locale, {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
     }).format(latestPricing.unitPriceTry);
-    const usdLabel = `$${latestPricing.basePriceUsd} USD`;
-    heroPriceText.innerHTML =
+    heroPriceText.textContent =
       currentLang === "en"
-        ? `Launch Price: <strong>${formattedTry} TL</strong> <span>(${usdLabel} · Live FX)</span>`
-        : `Başlangıç Fiyatı: <strong>${formattedTry} TL</strong> <span>(${usdLabel} · Güncel Kur)</span>`;
+        ? `From ${formattedTry} TL`
+        : `${formattedTry} TL’den başlayan fiyatlarla`;
     heroPricePill.hidden = false;
   }
 

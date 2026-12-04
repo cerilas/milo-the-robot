@@ -357,11 +357,11 @@ async function getUsdTryQuote(forceRefresh = false) {
 
 function calculatePricing(quote, quantity = 1) {
   const qty = Math.max(1, Math.min(MAX_QUANTITY, Math.trunc(Number(quantity) || 1)));
-  // Compute exact unit kuruş so unitPriceTry * qty matches payment_amount kuruş identically.
-  const unitAmountKurus = Math.round(BASE_PRICE_USD * quote.rate * 100);
-  const unitPriceTry = unitAmountKurus / 100;
+  // Convert backend USD base price via live FX and round to clean whole TRY for customer pricing.
+  const unitPriceTry = Math.round(BASE_PRICE_USD * quote.rate);
+  const unitAmountKurus = unitPriceTry * 100;
   const totalAmountKurus = unitAmountKurus * qty;
-  const totalTry = totalAmountKurus / 100;
+  const totalTry = unitPriceTry * qty;
 
   return {
     basePriceUsd: BASE_PRICE_USD,
@@ -376,7 +376,17 @@ function calculatePricing(quote, quantity = 1) {
     unitPriceTry,
     totalAmountKurus,
     totalTry,
-    totalUsd: Number((BASE_PRICE_USD * qty).toFixed(2)),
+  };
+}
+
+function toPublicPricing(pricing) {
+  return {
+    quantity: pricing.quantity,
+    currency: pricing.currency,
+    unitAmountKurus: pricing.unitAmountKurus,
+    unitPriceTry: pricing.unitPriceTry,
+    totalAmountKurus: pricing.totalAmountKurus,
+    totalTry: pricing.totalTry,
   };
 }
 
@@ -571,7 +581,7 @@ function createApp() {
     });
   });
 
-  // Live USD -> TRY dynamic pricing endpoint
+  // Live TRY dynamic pricing endpoint
   app.get('/api/pricing', async (req, res) => {
     try {
       const qtyParam = req.query.qty ?? req.query.quantity ?? 1;
@@ -583,7 +593,7 @@ function createApp() {
       res.set('Cache-Control', 'no-store');
       res.json({
         ok: true,
-        pricing,
+        pricing: toPublicPricing(pricing),
         paytrConfigured: paytr.configured,
         testMode: paytr.testMode === '1',
       });
@@ -719,7 +729,7 @@ function createApp() {
         merchantOid,
         token: paytrData.token,
         iframeUrl: `${PAYTR_IFRAME_BASE}${paytrData.token}`,
-        pricing,
+        pricing: toPublicPricing(pricing),
         testMode: paytr.testMode === '1',
       });
     } catch (err) {

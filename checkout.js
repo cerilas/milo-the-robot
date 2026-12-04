@@ -19,7 +19,7 @@
       hero: {
         eyebrow: 'Resmi Milo Mağazası • PayTR Güvencesi',
         title: 'Milo Siparişini Tamamla',
-        lead: 'Ürün başlangıç fiyatı $100 USD üzerinden güncel döviz kuru ile anlık TL’ye çevrilir ve PayTR 256-bit SSL korumalı ödeme ekranında tamamlanır.',
+        lead: 'Teslimat bilgilerinizi girin; ödemenizi PayTR 256-bit SSL korumalı güvenli ödeme ekranında tamamlayın.',
       },
       steps: {
         shipping: 'Teslimat Bilgileri',
@@ -31,17 +31,13 @@
         productTitle: 'Milo Masaüstü Yapay Zeka Robotu',
         productSub: 'Kutu içi Karekod Erişim Kartı + Örgülü USB-C Kablo dahil',
         qtyLabel: 'Sipariş Adedi',
-        baseUsdLabel: 'Baz Fiyat (USD)',
-        fxRateLabel: 'Güncel Kur',
-        unitTryLabel: 'Birim Fiyat (TL)',
+        unitTryLabel: 'Birim Fiyat',
         shippingLabel: 'Kargo (Yurtiçi)',
         shippingFree: 'Ücretsiz',
-        totalLabel: 'Toplam Ödenecek (TL)',
+        totalLabel: 'Toplam',
         perk1: 'Kutu içinden çıkan Karekod Erişim Kartı ile 3 dakikada kurulum',
         perk2: 'PayTR 3D Secure & tüm kredi/banka kartlarına taksit',
         perk3: '14 gün koşulsuz iade ve 2 yıl Cerilas donanım garantisi',
-        fxLiveText: 'Canlı kur ({source}) üzerinden $100 USD baz alınarak dinamik hesaplandı.',
-        fxFallbackText: 'Yedek kur referansı üzerinden $100 USD baz alınarak hesaplandı.',
       },
       warn: {
         title: 'PayTR Mağaza Bilgileri Bekleniyor',
@@ -102,7 +98,7 @@
       hero: {
         eyebrow: 'Official Milo Store • Secured by PayTR',
         title: 'Complete Your Milo Order',
-        lead: 'Anchored at $100 USD, pricing converts dynamically to TRY using the live exchange rate and completes inside PayTR’s 256-bit SSL checkout.',
+        lead: 'Enter your delivery details and complete payment inside PayTR’s 256-bit SSL protected checkout.',
       },
       steps: {
         shipping: 'Shipping Details',
@@ -114,17 +110,13 @@
         productTitle: 'Milo Desktop AI Companion Robot',
         productSub: 'Includes QR Access Key Card + Braided USB-C Cable',
         qtyLabel: 'Quantity',
-        baseUsdLabel: 'Base Price (USD)',
-        fxRateLabel: 'Live FX Rate',
-        unitTryLabel: 'Unit Price (TRY)',
+        unitTryLabel: 'Unit Price',
         shippingLabel: 'Shipping',
         shippingFree: 'Free',
-        totalLabel: 'Total Due (TRY)',
+        totalLabel: 'Total',
         perk1: '3-minute setup using the included QR Access Key Card inside the box',
         perk2: 'PayTR 3D Secure & installment options on supported cards',
         perk3: '14-day return window & 2-year Cerilas hardware warranty',
-        fxLiveText: 'Dynamically calculated from $100 USD via live FX feed ({source}).',
-        fxFallbackText: 'Calculated from $100 USD using backup exchange rate.',
       },
       warn: {
         title: 'PayTR Merchant Keys Required',
@@ -182,11 +174,8 @@
   const qtyMinusBtn = document.getElementById('co-qty-minus');
   const qtyPlusBtn = document.getElementById('co-qty-plus');
   const qtyOutput = document.getElementById('co-qty-value');
-  const baseUsdEl = document.getElementById('co-base-usd');
-  const fxRateEl = document.getElementById('co-fx-rate');
   const unitTryEl = document.getElementById('co-unit-try');
   const totalTryEl = document.getElementById('co-total-try');
-  const fxMetaEl = document.getElementById('co-fx-meta');
   const langBtn = document.getElementById('co-lang-btn');
   const configWarnEl = document.getElementById('co-config-warning');
   const globalErrorEl = document.getElementById('co-global-error');
@@ -217,15 +206,12 @@
 
   function formatTry(amount) {
     const locale = currentLang === 'en' ? 'en-US' : 'tr-TR';
+    const hasFraction = Math.round(amount * 100) % 100 !== 0;
     const num = new Intl.NumberFormat(locale, {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
+      minimumFractionDigits: hasFraction ? 2 : 0,
+      maximumFractionDigits: hasFraction ? 2 : 0,
     }).format(amount);
     return `${num} TL`;
-  }
-
-  function formatUsd(amount) {
-    return `$${Number(amount).toFixed(2)} USD`;
   }
 
   function applyTranslations() {
@@ -257,25 +243,16 @@
     if (!pricingState) return;
     const dict = COPY[currentLang];
 
-    // Recompute exact kuruş-aligned total locally when stepper clicks faster than fetch
     const unitKurus = pricingState.unitAmountKurus;
     const unitTry = unitKurus / 100;
     const totalTry = (unitKurus * quantity) / 100;
-    const totalUsd = pricingState.basePriceUsd * quantity;
 
     if (qtyOutput) qtyOutput.textContent = String(quantity);
     if (qtyMinusBtn) qtyMinusBtn.disabled = quantity <= 1;
     if (qtyPlusBtn) qtyPlusBtn.disabled = quantity >= MAX_QTY;
 
-    if (baseUsdEl) baseUsdEl.textContent = `${formatUsd(pricingState.basePriceUsd)} × ${quantity} = ${formatUsd(totalUsd)}`;
-    if (fxRateEl) fxRateEl.textContent = `1 USD = ${pricingState.fxRate.toFixed(4)} TRY`;
     if (unitTryEl) unitTryEl.textContent = formatTry(unitTry);
     if (totalTryEl) totalTryEl.textContent = formatTry(totalTry);
-
-    if (fxMetaEl) {
-      const tpl = pricingState.fxLive ? dict.summary.fxLiveText : dict.summary.fxFallbackText;
-      fxMetaEl.textContent = tpl.replace('{source}', pricingState.fxSource);
-    }
 
     if (submitLabelEl && !isSubmitting) {
       submitLabelEl.textContent = `${dict.form.submit} (${formatTry(totalTry)})`;

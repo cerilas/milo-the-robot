@@ -270,32 +270,17 @@ body {
 }
 
 .hero-intro {
-  max-width: 740px;
-  margin: 0 auto 38px;
+  max-width: 720px;
+  margin: 0 auto 42px;
 }
 
-.hero-kicker-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: rgba(245, 245, 247, 0.86);
-  margin-bottom: 16px;
-}
-
-.hero-kicker-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--emo-primary);
-  box-shadow: 0 0 10px var(--emo-primary);
-  transition: background-color 0.35s ease, box-shadow 0.35s ease;
+.hero-eyebrow {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #86868b;
+  margin-bottom: 14px;
 }
 
 .hero h1 {
@@ -313,10 +298,22 @@ body {
 .hero-lead {
   font-size: clamp(1.02rem, 1.7vw, 1.18rem);
   color: var(--subtext);
-  max-width: 56ch;
-  margin: 0 auto 24px;
+  max-width: 54ch;
+  margin: 0 auto 20px;
   font-weight: 400;
   line-height: 1.56;
+}
+
+.hero-price-line {
+  font-size: 1.04rem;
+  font-weight: 400;
+  color: rgba(245, 245, 247, 0.88);
+  letter-spacing: -0.01em;
+  margin: 0 auto 22px;
+}
+
+.hero-price-line[hidden] {
+  display: none !important;
 }
 
 .hero-cta-row {
@@ -324,7 +321,23 @@ body {
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 20px;
+}
+
+.btn-link-arrow {
+  display: inline-flex;
+  align-items: center;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #2997ff;
+  text-decoration: none;
+  padding: 8px 4px;
+  transition: opacity 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.btn-link-arrow:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 /* 3-Column Spatial Theater */
@@ -371,25 +384,17 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 4px 9px;
-  border-radius: 999px;
-  background: rgba(0, 212, 170, 0.13);
-  border: 1px solid rgba(0, 212, 170, 0.34);
   color: #55E6C1;
-  font-size: 0.64rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
 }
 
 .motor-angle-pill {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.62rem;
-  font-weight: 700;
-  color: var(--text);
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: var(--subtext);
   white-space: nowrap;
 }
 
@@ -488,13 +493,10 @@ body {
 }
 
 .app-card-pill {
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.12);
   color: var(--emo-primary);
-  font-size: 0.63rem;
-  font-weight: 700;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   white-space: nowrap;
 }
 
@@ -1658,34 +1660,29 @@ dialog.milo-modal::backdrop {
 
 .footer-meta-pills {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 8px;
-  margin-top: 4px;
+  margin-top: 6px;
 }
 
 .footer-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 11px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border-subtle);
+  gap: 7px;
   color: var(--subtext);
-  font-size: 0.75rem;
-  font-weight: 500;
+  font-size: 0.78rem;
+  font-weight: 400;
   text-decoration: none;
-  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+  transition: color 0.2s ease;
 }
 
 a.footer-pill:hover {
-  border-color: var(--border);
   color: var(--text);
-  background: rgba(255, 255, 255, 0.07);
 }
 
 .footer-pill--ssl svg {
-  color: var(--success);
+  color: var(--subtext);
   flex-shrink: 0;
 }
 
@@ -3546,32 +3543,6 @@ a.footer-pill:hover {
    CHECKOUT & PAYTR E-COMMERCE FLOW
    ========================================================================== */
 
-.hero-price-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  margin-bottom: 18px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border);
-  font-size: 0.84rem;
-  color: var(--subtext);
-}
-
-.hero-price-pill strong {
-  color: var(--text);
-  font-weight: 600;
-}
-
-.hero-price-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #00E5B0;
-  flex-shrink: 0;
-}
-
 .checkout-page {
   padding: 44px 0 84px;
   min-height: calc(100vh - 140px);
@@ -3606,43 +3577,46 @@ a.footer-pill:hover {
   display: inline-flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
+  gap: 24px;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .checkout-step-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--border-subtle);
-  background: var(--surface);
+  gap: 7px;
+  padding: 10px 2px;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
   color: var(--subtext);
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   font-weight: 500;
 }
 
 .checkout-step-pill.is-active {
-  border-color: rgba(41, 151, 255, 0.6);
-  background: rgba(41, 151, 255, 0.12);
+  border-bottom-color: var(--accent, #2997ff);
   color: var(--text);
 }
 
 .checkout-step-num {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(255, 255, 255, 0.08);
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.74rem;
+  color: var(--subtext);
+  font-weight: 600;
 }
 
 .checkout-step-pill.is-active .checkout-step-num {
-  background: var(--accent, #2997ff);
-  color: #ffffff;
+  color: var(--accent, #2997ff);
+}
+
+.checkout-stock-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--subtext);
+  margin-bottom: 8px;
 }
 
 .checkout-grid {
@@ -3861,7 +3835,6 @@ a.footer-pill:hover {
   line-height: 1.5;
 }
 
-.hero-price-pill[hidden],
 .checkout-alert[hidden],
 .checkout-form[hidden],
 .paytr-step[hidden],
@@ -3870,8 +3843,8 @@ a.footer-pill:hover {
 }
 
 .checkout-alert--warn {
-  background: rgba(255, 184, 0, 0.1);
-  border: 1px solid rgba(255, 184, 0, 0.35);
+  background: rgba(255, 184, 0, 0.08);
+  border: 1px solid rgba(255, 184, 0, 0.28);
   color: #ffe399;
 }
 
@@ -3882,8 +3855,8 @@ a.footer-pill:hover {
 }
 
 .checkout-alert--error {
-  background: rgba(255, 79, 94, 0.12);
-  border: 1px solid rgba(255, 79, 94, 0.45);
+  background: rgba(255, 79, 94, 0.1);
+  border: 1px solid rgba(255, 79, 94, 0.35);
   color: #ffb8bf;
 }
 
@@ -3903,14 +3876,10 @@ a.footer-pill:hover {
 .checkout-ssl-tag {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: rgba(0, 229, 176, 0.08);
-  border: 1px solid rgba(0, 229, 176, 0.28);
-  color: #00E5B0;
-  font-size: 0.74rem;
-  font-weight: 600;
+  gap: 5px;
+  color: var(--subtext);
+  font-size: 0.76rem;
+  font-weight: 500;
   white-space: nowrap;
 }
 
@@ -4157,6 +4126,25 @@ a.footer-pill:hover {
 }
 
 @media (max-width: 640px) {
+  .checkout-steps {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    gap: 16px;
+    scrollbar-width: none;
+  }
+
+  .checkout-steps::-webkit-scrollbar {
+    display: none;
+  }
+
+  .checkout-step-pill {
+    font-size: 0.76rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
   .checkout-form-card,
   .checkout-summary-body {
     padding: 20px;
@@ -4168,12 +4156,9 @@ a.footer-pill:hover {
    ========================================================================== */
 
 .hero-appstore-row {
-  display: inline-flex;
-  align-items: center;
+  display: flex;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 16px;
+  margin-top: 20px;
 }
 
 .closing-appstore-row {
@@ -4183,7 +4168,7 @@ a.footer-pill:hover {
 }
 
 .footer-appstore-wrap {
-  margin-top: 16px;
+  margin-top: 14px;
 }
 
 .qs-hero-actions {
@@ -4191,7 +4176,7 @@ a.footer-pill:hover {
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 16px;
 }
 
 .qs-appstore-cta {
@@ -4199,37 +4184,25 @@ a.footer-pill:hover {
 }
 
 .appstore-badge-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 12px;
-  padding: 2px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06));
-  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08);
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+  display: inline-block;
   text-decoration: none;
+  opacity: 0.94;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .appstore-badge-link:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(41, 151, 255, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.28);
+  opacity: 1;
+  transform: translateY(-1px);
 }
 
 .appstore-badge-link:focus-visible {
   outline: 2px solid var(--accent, #2997ff);
-  outline-offset: 3px;
+  outline-offset: 4px;
+  border-radius: 8px;
 }
 
 .appstore-badge-img {
   display: block;
   height: 44px;
   width: auto;
-  border-radius: 10px;
-}
-
-.appstore-meta-note {
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--subtext);
-  letter-spacing: 0.01em;
 }
