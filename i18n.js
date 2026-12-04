@@ -353,7 +353,7 @@ window.MILO_I18N = {
         {
           src: "assets/gallery/milo-studio-hero.jpg",
           label: "Stüdyo Tasarım",
-          title: "Mat siyah geometrik gövde, fırçalanmış alüminyum tutucular.",
+          title: "Yalın mat siyah gövde, iPhone’unuzla canlanan tasarım.",
           desc: "Özel açılı manyetik standı iPhone’unuzu güvenle taşır; tekerlekli motorlu tabanı ise konuşurken sessizce size doğru döner."
         },
         {
@@ -760,7 +760,7 @@ window.MILO_I18N = {
         {
           src: "assets/gallery/milo-studio-hero.jpg",
           label: "Studio Design",
-          title: "Faceted matte-black chassis, brushed-silver cradle hooks.",
+          title: "Minimalist matte-black body, brought to life by your iPhone.",
           desc: "An angled magnetic dock holds your phone securely while the quiet motorized base turns smoothly to meet your gaze."
         },
         {
