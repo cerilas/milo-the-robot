@@ -5,7 +5,7 @@ window.MILO_I18N = {
     pageTitle: "Milo — Masanızdaki Canlı Dostunuz",
     nav: {
       experience: "Deneyim",
-      dialogue: "Birlikte Yaşamak",
+      dialogue: "Birlikte Yaşam",
       capabilities: "Yetenekler",
       corporate: "Kurumsal",
       setup: "Kurulum",
@@ -145,7 +145,7 @@ window.MILO_I18N = {
       c5Body: "Şarj seviyesini her an ekranda gösterir. Enerjisi azaldığında size haber verir ve pil sağlığını korumak için güvenli dinlenme moduna geçer."
     },
     dialogue: {
-      eyebrow: "Birlikte Yaşamak",
+      eyebrow: "Birlikte Yaşam",
       title: "Bir cümle söyleyin, gerisini Milo’ya bırakın.",
       lead: "Gün içindeki doğal anlardan birini seçin; Milo’nun size nasıl yanıt verdiğini ve nasıl tepki gösterdiğini görün.",
       faceLabel: "Yüz İfadesi",
@@ -290,7 +290,7 @@ window.MILO_I18N = {
       colSupport: "Destek & Kurumsal",
       colLegal: "Yasal",
       linkExperience: "Deneyim",
-      linkDialogue: "Birlikte Yaşamak",
+      linkDialogue: "Birlikte Yaşam",
       linkWorkflows: "İş Akışları",
       linkCapabilities: "Yetenekler",
       linkGallery: "Galeri",
