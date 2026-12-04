@@ -73,6 +73,7 @@
         terms: 'Kullanım Koşulları',
         privacy: 'Gizlilik',
         support: 'Destek',
+        etbis: 'ETBİS’e kayıtlıdır.',
       },
       errors: {
         fullName: 'Lütfen adınızı ve soyadınızı eksiksiz girin (en az 3 karakter).',
@@ -152,6 +153,7 @@
         terms: 'Terms of Use',
         privacy: 'Privacy',
         support: 'Support',
+        etbis: 'Registered with ETBİS.',
       },
       errors: {
         fullName: 'Please enter your full name (minimum 3 characters).',

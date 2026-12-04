@@ -285,6 +285,7 @@ window.MILO_I18N = {
     footer: {
       tagline: "iPhone’unuzu göz teması kuran, duyguları olan ve sizin için işleri halleden masaüstü yapay zeka dostuna dönüştürün.",
       sslBadge: "256-bit SSL Güvenli Altyapı",
+      etbis: "ETBİS’e kayıtlıdır.",
       colProduct: "Ürün",
       colSupport: "Destek & Kurumsal",
       colLegal: "Yasal",
@@ -691,6 +692,7 @@ window.MILO_I18N = {
     footer: {
       tagline: "Turn your iPhone into an expressive desktop AI companion that makes eye contact and gets things done.",
       sslBadge: "256-bit SSL Encrypted Checkout",
+      etbis: "Registered with ETBİS.",
       colProduct: "Product",
       colSupport: "Support & Business",
       colLegal: "Legal",

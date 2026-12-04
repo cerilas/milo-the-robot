@@ -134,7 +134,8 @@
       footer: {
         backLanding: "‹ Ana Sayfaya Dön",
         supportLink: "Destek Merkezi",
-        privacy: "Gizlilik Politikası"
+        privacy: "Gizlilik Politikası",
+        etbis: "ETBİS’e kayıtlıdır."
       }
     },
     en: {
@@ -269,7 +270,8 @@
       footer: {
         backLanding: "‹ Back to Home",
         supportLink: "Support Center",
-        privacy: "Privacy Policy"
+        privacy: "Privacy Policy",
+        etbis: "Registered with ETBİS."
       }
     }
   };
