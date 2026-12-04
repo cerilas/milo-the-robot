@@ -6,7 +6,7 @@
 
   const COPY = {
     tr: {
-      pageTitle: 'Milo Sipariş ve Güvenli Ödeme — PayTR',
+      pageTitle: 'Milo Sipariş ve Güvenli Ödeme',
       skip: 'Ödeme formuna atla',
       langBtn: 'EN',
       langAria: 'Switch language to English',
@@ -17,13 +17,13 @@
         back: '‹ Mağazaya Dön',
       },
       hero: {
-        eyebrow: 'Resmi Milo Mağazası • PayTR Güvencesi',
+        eyebrow: 'Resmi Milo Mağazası • 256-bit SSL',
         title: 'Milo Siparişini Tamamla',
-        lead: 'Teslimat bilgilerinizi girin; ödemenizi PayTR 256-bit SSL korumalı güvenli ödeme ekranında tamamlayın.',
+        lead: 'Teslimat bilgilerinizi girin; ödemenizi 256-bit SSL korumalı güvenli ödeme ekranında tamamlayın.',
       },
       steps: {
         shipping: 'Teslimat Bilgileri',
-        payment: 'PayTR Güvenli Ödeme',
+        payment: 'Güvenli Ödeme',
         confirm: 'Sipariş Onayı',
       },
       summary: {
@@ -36,12 +36,8 @@
         shippingFree: 'Ücretsiz',
         totalLabel: 'Toplam',
         perk1: 'Kutu içinden çıkan Karekod Erişim Kartı ile 3 dakikada kurulum',
-        perk2: 'PayTR 3D Secure & tüm kredi/banka kartlarına taksit',
+        perk2: '3D Secure & tüm kredi/banka kartlarına taksit imkanı',
         perk3: '14 gün koşulsuz iade ve 2 yıl Cerilas donanım garantisi',
-      },
-      warn: {
-        title: 'PayTR Mağaza Bilgileri Bekleniyor',
-        body: 'Sunucuda henüz PAYTR_MERCHANT_ID, PAYTR_MERCHANT_KEY ve PAYTR_MERCHANT_SALT tanımlanmamış. Bilgileri .env veya Railway değişkenlerine eklediğiniz anda canlı ödeme iframe’i otomatik aktif olur.',
       },
       form: {
         heading: 'İletişim ve Teslimat Bilgileri',
@@ -60,9 +56,9 @@
         note: 'Sipariş / Kargo Notu (İsteğe bağlı)',
         notePh: 'Teslimat saati veya kurumsal fatura bilgisi',
         termsHtml: '<a href="terms.html" target="_blank" rel="noopener">Mesafeli Satış Koşullarını</a> ve <a href="privacy.html" target="_blank" rel="noopener">Gizlilik / KVKK Politikası</a>’nı okudum, onaylıyorum.',
-        submit: 'PayTR Güvenli Ödemeye Geç',
-        submitting: 'PayTR Oturumu Hazırlanıyor...',
-        trustNote: 'Kart bilgileriniz PayTR sunucularında 3D Secure ile şifrelenir; Milo sunucularında saklanmaz.',
+        submit: 'Güvenli Öde',
+        submitting: 'Ödeme Ekranı Hazırlanıyor...',
+        trustNote: 'Kart bilgileriniz 3D Secure ile şifrelenir; Milo sunucularında asla saklanmaz.',
       },
       iframe: {
         oidLabel: 'Sipariş Referansı:',
@@ -86,7 +82,7 @@
       },
     },
     en: {
-      pageTitle: 'Order Milo & Secure Checkout — PayTR',
+      pageTitle: 'Order Milo & Secure Checkout',
       skip: 'Skip to checkout form',
       langBtn: 'TR',
       langAria: 'Dili Türkçe yap',
@@ -97,13 +93,13 @@
         back: '‹ Back to Store',
       },
       hero: {
-        eyebrow: 'Official Milo Store • Secured by PayTR',
+        eyebrow: 'Official Milo Store • 256-bit SSL',
         title: 'Complete Your Milo Order',
-        lead: 'Enter your delivery details and complete payment inside PayTR’s 256-bit SSL protected checkout.',
+        lead: 'Enter your delivery details and complete payment in our 256-bit SSL protected checkout.',
       },
       steps: {
         shipping: 'Shipping Details',
-        payment: 'PayTR Payment',
+        payment: 'Secure Payment',
         confirm: 'Confirmation',
       },
       summary: {
@@ -116,12 +112,8 @@
         shippingFree: 'Free',
         totalLabel: 'Total',
         perk1: '3-minute setup using the included QR Access Key Card inside the box',
-        perk2: 'PayTR 3D Secure & installment options on supported cards',
+        perk2: '3D Secure & installment options on supported cards',
         perk3: '14-day return window & 2-year Cerilas hardware warranty',
-      },
-      warn: {
-        title: 'PayTR Merchant Keys Required',
-        body: 'PAYTR_MERCHANT_ID, PAYTR_MERCHANT_KEY and PAYTR_MERCHANT_SALT are not set on the server yet. Add them in .env or Railway variables to activate the live PayTR payment iframe.',
       },
       form: {
         heading: 'Contact & Delivery Details',
@@ -140,9 +132,9 @@
         note: 'Order / Delivery Note (Optional)',
         notePh: 'Preferred delivery window or invoice note',
         termsHtml: 'I have read and agree to the <a href="terms.html" target="_blank" rel="noopener">Terms of Sale</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.',
-        submit: 'Continue to PayTR Payment',
-        submitting: 'Preparing PayTR Session...',
-        trustNote: 'Card credentials are encrypted directly on PayTR 3D Secure servers and never stored by Milo.',
+        submit: 'Pay Securely',
+        submitting: 'Preparing Secure Checkout...',
+        trustNote: 'Card credentials are encrypted via 3D Secure and never stored on Milo servers.',
       },
       iframe: {
         oidLabel: 'Order Reference:',

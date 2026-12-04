@@ -8,17 +8,17 @@
     tr: {
       success: {
         title: 'Sipariş Alındı — Milo',
-        eyebrow: 'PayTR Ödeme Sonucu',
+        eyebrow: 'Sipariş ve Ödeme Sonucu',
         headingPaid: 'Siparişiniz Onaylandı',
         headingPending: 'Ödeme Doğrulaması Bekleniyor',
         leadPaid: 'Milo siparişiniz başarıyla alındı. Kutu hazırlığı tamamlandığında kargo takip bilgileriniz e-posta adresinize gönderilecek.',
-        leadPending: 'PayTR tarafındaki işleminiz yönlendirildi. Banka bildirimi ulaştığında sipariş durumunuz otomatik güncellenecektir.',
+        leadPending: 'Ödeme işleminiz yönlendirildi. Banka onayı ulaştığında sipariş durumunuz otomatik güncellenecektir.',
         ctaPrimary: 'Kurulum Rehberini İncele ›',
         ctaSecondary: 'Ana Sayfaya Dön',
       },
       fail: {
         title: 'Ödeme Tamamlanamadı — Milo',
-        eyebrow: 'PayTR Ödeme Sonucu',
+        eyebrow: 'Sipariş ve Ödeme Sonucu',
         heading: 'Ödeme İşlemi Tamamlanamadı',
         lead: 'Kartınızdan herhangi bir tahsilat yapılmadı. Kart limitinizi, internet alışveriş izninizi veya 3D Secure şifrenizi kontrol ederek yeniden deneyebilirsiniz.',
         ctaPrimary: 'Ödemeyi Tekrar Dene ›',
@@ -41,17 +41,17 @@
     en: {
       success: {
         title: 'Order Confirmed — Milo',
-        eyebrow: 'PayTR Payment Result',
+        eyebrow: 'Order & Payment Status',
         headingPaid: 'Your Order Is Confirmed',
         headingPending: 'Awaiting Payment Confirmation',
         leadPaid: 'Your Milo order has been confirmed. We will send tracking details to your email address once shipped.',
-        leadPending: 'Your PayTR session returned successfully. Order status will update automatically as soon as the bank webhook arrives.',
+        leadPending: 'Your payment session returned successfully. Order status will update automatically once bank confirmation arrives.',
         ctaPrimary: 'Open Quick Start Guide ›',
         ctaSecondary: 'Back to Home',
       },
       fail: {
         title: 'Payment Not Completed — Milo',
-        eyebrow: 'PayTR Payment Result',
+        eyebrow: 'Order & Payment Status',
         heading: 'Payment Could Not Be Completed',
         lead: 'No charge was finalized. Please verify your card limit, online purchase permissions, or 3D Secure code and try again.',
         ctaPrimary: 'Try Payment Again ›',

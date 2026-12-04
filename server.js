@@ -621,8 +621,8 @@ function createApp() {
         code: 'PAYTR_NOT_CONFIGURED',
         error:
           validation.clean.lang === 'en'
-            ? 'PayTR merchant credentials (.env: PAYTR_MERCHANT_ID, PAYTR_MERCHANT_KEY, PAYTR_MERCHANT_SALT) are not configured yet.'
-            : 'PayTR mağaza bilgileri (.env: PAYTR_MERCHANT_ID, PAYTR_MERCHANT_KEY, PAYTR_MERCHANT_SALT) henüz tanımlanmamış.',
+            ? 'Online payment is currently temporarily unavailable. Please try again shortly.'
+            : 'Online ödeme sistemi şu anda bakımda. Lütfen kısa süre sonra tekrar deneyin.',
       });
     }
 
