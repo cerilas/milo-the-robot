@@ -23,6 +23,7 @@
   let ordersCache = [];
   let usersCache = [];
   let unassignedRobotsCache = [];
+  let activeUserFilter = 'all';
 
   const STATUS_LABELS = {
     pending: 'Ödeme Bekliyor',
@@ -82,6 +83,38 @@
     const hrs = Math.floor(mins / 60);
     const remMins = mins % 60;
     return `${hrs} sa ${remMins} dk`;
+  }
+
+  function formatRelativeDate(iso) {
+    if (!iso) return '—';
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '—';
+    const diffSec = Math.round((Date.now() - d.getTime()) / 1000);
+    if (diffSec < 60) return 'Az önce';
+    const diffMin = Math.floor(diffSec / 60);
+    if (diffMin < 60) return `${diffMin} dk önce`;
+    const diffHr = Math.floor(diffMin / 60);
+    if (diffHr < 24) return `${diffHr} sa önce`;
+    const diffDay = Math.floor(diffHr / 24);
+    if (diffDay < 7) return `${diffDay} gün önce`;
+    return formatDate(iso);
+  }
+
+  function getBatteryDisplay(robot, includeVoltage = false) {
+    const pct = robot?.batteryPercent;
+    if (pct === null || pct === undefined || Number.isNaN(Number(pct))) {
+      return { text: '—', cls: '' };
+    }
+    const n = Number(pct);
+    const cls = n <= 20 ? 'is-low' : 'is-good';
+    const volt = includeVoltage && robot?.batteryVoltage ? ` · ${robot.batteryVoltage}V` : '';
+    return { text: `%${n}${volt}`, cls };
+  }
+
+  function getUserRobots(u) {
+    if (Array.isArray(u?.robots) && u.robots.length) return u.robots;
+    if (u?.robot) return [u.robot];
+    return [];
   }
 
   async function api(url, opts = {}) {
@@ -450,76 +483,194 @@
 
   // ---------- TAB 4: ROBOT & APP USERS TELEMETRY ----------
 
+  function matchesUserFilter(u, filterKey) {
+    const robots = getUserRobots(u);
+    if (filterKey === 'online') return robots.some((r) => r.isOnline);
+    if (filterKey === 'multi') return robots.length > 1;
+    if (filterKey === 'unpaired') return robots.length === 0;
+    if (filterKey === 'issues') return (u.openIssuesCount || 0) > 0;
+    return true;
+  }
+
+  function updateUsersFilterCounts() {
+    const keys = ['all', 'online', 'multi', 'unpaired', 'issues'];
+    keys.forEach((k) => {
+      const el = document.getElementById(`users-count-${k}`);
+      if (el) el.textContent = String(usersCache.filter((u) => matchesUserFilter(u, k)).length);
+    });
+  }
+
+  function renderUsersList() {
+    const listEl = document.getElementById('users-list');
+    if (!listEl) return;
+
+    const visibleUsers = usersCache.filter((u) => matchesUserFilter(u, activeUserFilter));
+
+    if (!visibleUsers.length) {
+      listEl.innerHTML = '<div class="admin-empty-card">Seçili filtreye uygun kullanıcı bulunamadı.</div>';
+      return;
+    }
+
+    listEl.innerHTML = visibleUsers
+      .map((u) => {
+        const robots = getUserRobots(u);
+        const primary = robots[0] || null;
+        const extras = robots.slice(1);
+        const primaryBatt = getBatteryDisplay(primary);
+
+        const robotColumnHtml = primary
+          ? `
+            <div class="admin-robot-primary-box ${primary.isOnline ? 'is-online' : ''}">
+              <div class="admin-robot-title-line">
+                <span class="status-dot ${primary.isOnline ? 'is-on' : 'is-off'}"></span>
+                <strong>${esc(primary.name)}</strong>
+                <span class="admin-pill-default">Varsayılan</span>
+                ${extras.length ? `<span class="admin-pill-count">+${extras.length} robot</span>` : ''}
+                ${primary.linkedExplicitly === false ? '<span class="admin-cell-sub">IP eşleşmesi</span>' : ''}
+              </div>
+              <div class="admin-robot-stats">
+                <span class="admin-robot-battery ${primaryBatt.cls}">${esc(primaryBatt.text)}</span>
+                <span title="${esc(formatDate(primary.lastSeen))}">${primary.isOnline ? 'Çevrimiçi' : esc(formatRelativeDate(primary.lastSeen))}</span>
+              </div>
+            </div>
+            ${
+              extras.length
+                ? `<div class="admin-robot-secondary-strip">
+                    ${extras
+                      .map((rb) => {
+                        const b = getBatteryDisplay(rb);
+                        return `
+                          <span class="admin-robot-mini-chip" title="Son görülme: ${esc(formatDate(rb.lastSeen))}">
+                            <span class="status-dot ${rb.isOnline ? 'is-on' : 'is-off'}"></span>
+                            <span>${esc(rb.name)}</span>
+                            <span>${esc(b.text)}</span>
+                            <span>· ${rb.isOnline ? 'Çevrimiçi' : esc(formatRelativeDate(rb.lastSeen))}</span>
+                          </span>`;
+                      })
+                      .join('')}
+                   </div>`
+                : ''
+            }`
+          : '<div class="admin-robot-none">Henüz eşleşmiş robot yok</div>';
+
+        return `
+          <article class="admin-user-card" data-uid="${esc(u.id)}" tabindex="0" role="button" aria-label="${esc(u.fullName)} detayını aç">
+            <div>
+              <div class="admin-user-card-head">
+                <span class="admin-user-name">${esc(u.fullName)}</span>
+                <span class="admin-badge">${esc(AUTH_LABELS[u.authProvider] || u.authProvider)}</span>
+                ${u.openIssuesCount ? `<span class="admin-badge admin-badge--failed">${u.openIssuesCount} açık sorun</span>` : ''}
+              </div>
+              <div class="admin-user-contact">
+                <span>${esc(u.phone || 'Telefon yok')}</span>
+                <span>${esc(u.email || 'E-posta yok')}</span>
+              </div>
+              <div class="admin-user-meta-strip">
+                <span title="${esc(formatDate(u.lastAppOpenAt))}">Son app: ${esc(formatRelativeDate(u.lastAppOpenAt))}</span>
+                <span>Süre: ${esc(formatDuration(u.lastAppDurationSec))}</span>
+                <span>Hafıza: ${u.memoriesCount || 0}</span>
+                <span>Not: ${u.notesCount || 0}</span>
+              </div>
+            </div>
+
+            <div class="admin-user-robots-col">
+              ${robotColumnHtml}
+            </div>
+
+            <div class="admin-user-chevron">Detay ›</div>
+          </article>`;
+      })
+      .join('');
+
+    listEl.querySelectorAll('.admin-user-card[data-uid]').forEach((card) => {
+      const open = () => openUserDrawer(card.dataset.uid);
+      card.addEventListener('click', open);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          open();
+        }
+      });
+    });
+  }
+
   async function loadUsers() {
     const q = document.getElementById('users-search')?.value.trim() || '';
-    const tbody = document.getElementById('users-tbody');
+    const listEl = document.getElementById('users-list');
     const warnEl = document.getElementById('telemetry-warning');
     const warnText = document.getElementById('telemetry-warning-text');
-    if (!tbody) return;
+    if (!listEl) return;
 
     try {
       const data = await api(`/api/admin/telemetry/users?q=${encodeURIComponent(q)}`);
       if (warnEl) warnEl.hidden = true;
       usersCache = data.users || [];
       unassignedRobotsCache = data.unassignedRobots || [];
-
-      if (!usersCache.length) {
-        tbody.innerHTML = '<tr><td colspan="8" class="admin-empty-cell">Kullanıcı kaydı bulunamadı.</td></tr>';
-        return;
-      }
-
-      tbody.innerHTML = usersCache
-        .map((u) => {
-          const r = u.robot;
-          const batt = r && r.batteryPercent !== null && r.batteryPercent !== undefined ? `%${r.batteryPercent}` : '—';
-          return `
-            <tr class="admin-row-click" data-uid="${esc(u.id)}">
-              <td>
-                <strong>${esc(u.fullName)}</strong>
-                <div class="admin-cell-sub">${esc(AUTH_LABELS[u.authProvider] || u.authProvider)}</div>
-              </td>
-              <td>
-                <div>${esc(u.phone || '—')}</div>
-                <div class="admin-cell-sub">${esc(u.email || '—')}</div>
-              </td>
-              <td>
-                ${
-                  r
-                    ? `<strong>${esc(r.name)}</strong><div class="admin-cell-sub"><span class="status-dot ${r.isOnline ? 'is-on' : 'is-off'}"></span> ${r.isOnline ? 'Çevrimiçi' : 'Çevrimdışı'}</div>`
-                    : '<span class="admin-cell-sub">Bağlı robot yok</span>'
-                }
-              </td>
-              <td>${batt}${r?.batteryVoltage ? ` <span class="admin-cell-sub">(${r.batteryVoltage}V)</span>` : ''}</td>
-              <td>
-                <div>${formatDate(r?.firstSetupAt)}</div>
-                <div class="admin-cell-sub">İlk net: ${formatDate(r?.firstOnlineAt)}</div>
-              </td>
-              <td>
-                <div>${formatDate(r?.lastSeen)}</div>
-                <div class="admin-cell-sub">App: ${formatDate(u.lastAppOpenAt)}</div>
-              </td>
-              <td>${formatDuration(u.lastAppDurationSec)}</td>
-              <td>
-                <div class="admin-cell-sub">${u.memoriesCount} hafıza</div>
-                <div class="admin-cell-sub">${u.notesCount} not · ${u.openIssuesCount} sorun</div>
-              </td>
-            </tr>`;
-        })
-        .join('');
-
-      tbody.querySelectorAll('tr[data-uid]').forEach((row) => {
-        row.addEventListener('click', () => openUserDrawer(row.dataset.uid));
-      });
+      updateUsersFilterCounts();
+      renderUsersList();
     } catch (err) {
       if (warnEl && warnText) {
         warnText.textContent = err.message;
         warnEl.hidden = false;
       }
-      tbody.innerHTML = '<tr><td colspan="8" class="admin-empty-cell">Kullanıcı verisi alınamadı.</td></tr>';
+      listEl.innerHTML = '<div class="admin-empty-card">Kullanıcı verisi alınamadı.</div>';
     }
   }
 
-  async function openUserDrawer(userId) {
+  function renderSelectedRobotPanel(userId, robots, selectedRobotId) {
+    const rb = robots.find((item) => item.id === selectedRobotId) || robots[0];
+    if (!rb) return '';
+    const batt = getBatteryDisplay(rb, true);
+
+    return `
+      <div class="admin-metric-grid">
+        <div class="admin-metric-tile">
+          <span>Robota Verilen İsim</span>
+          <strong>${esc(rb.name)} ${rb.isDefault ? '<span class="admin-pill-default" style="margin-left:4px;">Varsayılan</span>' : ''}</strong>
+        </div>
+        <div class="admin-metric-tile">
+          <span>Bağlantı &amp; Son IP</span>
+          <strong><span class="status-dot ${rb.isOnline ? 'is-on' : 'is-off'}"></span>${rb.isOnline ? 'Çevrimiçi' : 'Çevrimdışı'} · <span class="mono-val">${esc(rb.lastIp || '—')}</span></strong>
+        </div>
+        <div class="admin-metric-tile">
+          <span>Son Görünüm Batarya</span>
+          <strong class="admin-robot-battery ${batt.cls}">${esc(batt.text)}</strong>
+        </div>
+        <div class="admin-metric-tile">
+          <span>İlk Kurulum Tarihi</span>
+          <strong>${formatDate(rb.firstSetupAt)}</strong>
+        </div>
+        <div class="admin-metric-tile">
+          <span>İlk İnternete Bağlanma</span>
+          <strong>${formatDate(rb.firstOnlineAt)}</strong>
+        </div>
+        <div class="admin-metric-tile">
+          <span>Son İnternete Bağlanma</span>
+          <strong>${formatDate(rb.lastSeen)}</strong>
+        </div>
+      </div>
+
+      <div class="admin-robot-actions-bar">
+        <span class="admin-cell-sub">
+          Robot ID: <span class="mono-val">${esc(rb.id)}</span> ·
+          ${rb.linkedExplicitly ? 'Hesaba doğrudan bağlı' : 'Aynı ağ IP üzerinden otomatik eşleşti'}
+        </span>
+        <div class="admin-inline-row">
+          ${
+            !rb.isDefault
+              ? `<button type="button" class="btn btn-primary btn-sm js-set-default-robot" data-rid="${esc(rb.id)}">Varsayılan Robot Yap</button>`
+              : ''
+          }
+          ${
+            !rb.linkedExplicitly
+              ? `<button type="button" class="btn btn-secondary btn-sm js-pin-robot" data-rid="${esc(rb.id)}">Hesaba Kalıcı Bağla</button>`
+              : `<button type="button" class="btn btn-secondary btn-sm js-unlink-robot" data-rid="${esc(rb.id)}">Eşleşmeyi Kaldır</button>`
+          }
+        </div>
+      </div>`;
+  }
+
+  async function openUserDrawer(userId, preferredRobotId = null) {
     const dialog = document.getElementById('admin-user-drawer');
     const title = document.getElementById('user-drawer-title');
     const body = document.getElementById('user-drawer-body');
@@ -527,108 +678,134 @@
 
     title.textContent = 'Yükleniyor...';
     body.innerHTML = '<p class="admin-cell-sub">Telemetri kayıtları getiriliyor...</p>';
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
 
     try {
       const detail = await api(`/api/admin/telemetry/users/${encodeURIComponent(userId)}`);
-      const { user: u, robots, unassignedRobots, memories, commands, notes, issues, telemetryCapabilities } = detail;
+      const { user: u, robots = [], unassignedRobots, memories, commands, notes, issues, telemetryCapabilities } = detail;
       title.textContent = u.fullName;
 
-      const r = robots[0] || null;
-      const robotBlock = robots.length
-        ? robots
-            .map(
-              (rb) => `
-            <div class="admin-robot-item">
-              <dl class="admin-kv-list">
-                <dt>Robota Verilen İsim</dt><dd><strong>${esc(rb.name)}</strong></dd>
-                <dt>İlk Kurulum Tarihi</dt><dd>${formatDate(rb.firstSetupAt)}</dd>
-                <dt>İlk İnternete Bağlanma</dt><dd>${formatDate(rb.firstOnlineAt)}</dd>
-                <dt>Son İnternete Bağlanma</dt><dd>${formatDate(rb.lastSeen)} (${rb.isOnline ? 'Şu an Çevrimiçi' : 'Çevrimdışı'})</dd>
-                <dt>Son Görünüm Batarya</dt><dd>${rb.batteryPercent !== null && rb.batteryPercent !== undefined ? `%${rb.batteryPercent}` : '—'}${rb.batteryVoltage ? ` (${rb.batteryVoltage}V)` : ''}</dd>
-                <dt>Robot Son IP</dt><dd class="mono-val">${esc(rb.lastIp || '—')}</dd>
-              </dl>
-            </div>`
-            )
-            .join('')
-        : '<p class="admin-cell-sub">Bu hesaba otomatik eşleşmiş robot bulunamadı.</p>';
+      let activeRobotId =
+        preferredRobotId && robots.some((r) => r.id === preferredRobotId)
+          ? preferredRobotId
+          : robots[0]?.id || null;
 
       const linkRobotOptions = (unassignedRobots || unassignedRobotsCache || [])
         .map((ur) => `<option value="${esc(ur.id)}">${esc(ur.name)} (${esc(ur.id.slice(0, 8))})</option>`)
         .join('');
 
+      const robotsSectionHtml = robots.length
+        ? `
+          <div class="admin-robot-tabs" id="drawer-robot-tabs" role="tablist" aria-label="Kullanıcının Robotları">
+            ${robots
+              .map((rb) => {
+                const b = getBatteryDisplay(rb);
+                const isActive = rb.id === activeRobotId;
+                return `
+                  <button type="button" class="admin-robot-tab ${isActive ? 'is-active' : ''}" data-rid="${esc(rb.id)}" role="tab" aria-selected="${isActive}">
+                    <span class="status-dot ${rb.isOnline ? 'is-on' : 'is-off'}"></span>
+                    <span>${esc(rb.name)}</span>
+                    ${rb.isDefault ? '<span class="admin-pill-default">Varsayılan</span>' : ''}
+                    <span class="admin-cell-sub" style="margin:0;">${esc(b.text)}</span>
+                  </button>`;
+              })
+              .join('')}
+          </div>
+          <div id="drawer-robot-detail">${renderSelectedRobotPanel(userId, robots, activeRobotId)}</div>`
+        : '<p class="admin-cell-sub">Bu hesaba henüz eşleşmiş bir robot bulunmuyor.</p>';
+
       body.innerHTML = `
+        <div class="admin-detail-section">
+          <h3>Kullanıcı Hesabı ve Uygulama Aktivitesi</h3>
+          <div class="admin-metric-grid">
+            <div class="admin-metric-tile">
+              <span>Giriş Yöntemi</span>
+              <strong>${esc(AUTH_LABELS[u.authProvider] || u.authProvider)}</strong>
+            </div>
+            <div class="admin-metric-tile">
+              <span>Telefon</span>
+              <strong>${esc(u.phone || '—')}</strong>
+            </div>
+            <div class="admin-metric-tile">
+              <span>E-posta</span>
+              <strong>${esc(u.email || '—')}</strong>
+            </div>
+            <div class="admin-metric-tile">
+              <span>Son App Açılma</span>
+              <strong>${formatDate(u.lastAppOpenAt)}</strong>
+            </div>
+            <div class="admin-metric-tile">
+              <span>Son Kullanım Süresi</span>
+              <strong>${formatDuration(u.lastAppDurationSec)}</strong>
+            </div>
+            <div class="admin-metric-tile">
+              <span>Hesap Açılışı · Son IP</span>
+              <strong>${formatDate(u.createdAt)} · <span class="mono-val">${esc(u.lastAppIp || '—')}</span></strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-detail-section">
+          <div class="admin-memory-head" style="margin-bottom:12px;">
+            <h3 style="margin:0;">Eşleşmiş Robotlar (${robots.length})</h3>
+            ${robots.length > 1 ? '<span class="admin-cell-sub">Varsayılan robot her zaman ilk sırada açılır</span>' : ''}
+          </div>
+          ${robotsSectionHtml}
+          ${
+            linkRobotOptions
+              ? `
+            <form id="link-robot-form" class="admin-inline-row" style="margin-top:14px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.06);">
+              <select id="link-robot-select" class="admin-select">${linkRobotOptions}</select>
+              <label class="admin-toggle"><input type="checkbox" id="link-robot-default" ${robots.length === 0 ? 'checked' : ''}> Varsayılan yap</label>
+              <button type="submit" class="btn btn-secondary btn-sm">Robotu Bağla</button>
+            </form>`
+              : ''
+          }
+        </div>
+
         <div class="admin-drawer-cols">
           <div class="admin-detail-section">
-            <h3>Kullanıcı ve App Aktivitesi</h3>
-            <dl class="admin-kv-list">
-              <dt>Ad Soyad</dt><dd>${esc(u.fullName)}</dd>
-              <dt>Giriş Yöntemi</dt><dd>${esc(AUTH_LABELS[u.authProvider] || u.authProvider)}</dd>
-              <dt>Telefon</dt><dd>${esc(u.phone || '—')}</dd>
-              <dt>E-posta</dt><dd>${esc(u.email || '—')}</dd>
-              <dt>Hesap Oluşturma</dt><dd>${formatDate(u.createdAt)}</dd>
-              <dt>Son App Açılma</dt><dd>${formatDate(u.lastAppOpenAt)}</dd>
-              <dt>Son App Kullanma Süresi</dt><dd>${formatDuration(u.lastAppDurationSec)}</dd>
-              <dt>Son App IP</dt><dd class="mono-val">${esc(u.lastAppIp || '—')}</dd>
-            </dl>
+            <h3>Tanıma Metinleri / Hafıza (${memories.length})</h3>
+            ${
+              memories.length
+                ? `<div class="admin-memory-list">
+                    ${memories
+                      .map(
+                        (m) => `
+                      <div class="admin-memory-item">
+                        <div class="admin-memory-head">
+                          <strong>${esc(m.subject)}</strong>
+                          <span class="admin-cell-sub">${esc(m.category)} · ${formatDate(m.updated_at)}</span>
+                        </div>
+                        <p>${esc(m.content)}</p>
+                      </div>`
+                      )
+                      .join('')}
+                   </div>`
+                : '<p class="admin-cell-sub">Henüz sunucuya senkronize edilmiş kalıcı tanıma metni yok.</p>'
+            }
           </div>
 
           <div class="admin-detail-section">
-            <h3>Robot Donanımı</h3>
-            ${robotBlock}
+            <h3>Talimatlar ve Donanım Komutları (${commands.length})</h3>
+            <p class="admin-cell-sub" style="margin-bottom:10px;">${esc(telemetryCapabilities?.voiceTranscriptNote || '')}</p>
             ${
-              linkRobotOptions
-                ? `
-              <form id="link-robot-form" class="admin-inline-row" style="margin-top:12px;">
-                <select id="link-robot-select" class="admin-select">${linkRobotOptions}</select>
-                <button type="submit" class="btn btn-secondary btn-sm">Robotu Bağla</button>
-              </form>`
-                : ''
+              commands.length
+                ? `<div class="admin-cmd-list">
+                    ${commands
+                      .slice(0, 25)
+                      .map(
+                        (c) => `
+                      <div class="admin-cmd-row">
+                        <span>${esc(COMMAND_LABELS[c.command] || c.command)}</span>
+                        <span class="admin-cell-sub">${esc(c.robot_name)} · ${formatDate(c.created_at)}</span>
+                      </div>`
+                      )
+                      .join('')}
+                   </div>`
+                : '<p class="admin-cell-sub">Kayıtlı robot komutu bulunamadı.</p>'
             }
           </div>
-        </div>
-
-        <div class="admin-detail-section">
-          <h3>Robotun Kullanıcıyı Tanımak İçin Kaydettiği Metinler (${memories.length})</h3>
-          ${
-            memories.length
-              ? `<div class="admin-memory-list">
-                  ${memories
-                    .map(
-                      (m) => `
-                    <div class="admin-memory-item">
-                      <div class="admin-memory-head">
-                        <strong>${esc(m.subject)}</strong>
-                        <span class="admin-cell-sub">${esc(m.category)} · ${formatDate(m.updated_at)}</span>
-                      </div>
-                      <p>${esc(m.content)}</p>
-                    </div>`
-                    )
-                    .join('')}
-                 </div>`
-              : '<p class="admin-cell-sub">Henüz sunucuya senkronize edilmiş kalıcı tanıma metni yok.</p>'
-          }
-        </div>
-
-        <div class="admin-detail-section">
-          <h3>Kullanıcı Talimatları ve Donanım Komutları (${commands.length})</h3>
-          <p class="admin-cell-sub" style="margin-bottom:10px;">${esc(telemetryCapabilities?.voiceTranscriptNote || '')}</p>
-          ${
-            commands.length
-              ? `<div class="admin-cmd-list">
-                  ${commands
-                    .slice(0, 25)
-                    .map(
-                      (c) => `
-                    <div class="admin-cmd-row">
-                      <span>${esc(COMMAND_LABELS[c.command] || c.command)}</span>
-                      <span class="admin-cell-sub">${esc(c.robot_name)} · ${formatDate(c.created_at)}</span>
-                    </div>`
-                    )
-                    .join('')}
-                 </div>`
-              : '<p class="admin-cell-sub">Kayıtlı robot komutu bulunamadı.</p>'
-          }
         </div>
 
         <div class="admin-drawer-cols">
@@ -705,14 +882,67 @@
         </div>
       `;
 
+      const bindRobotPanelActions = () => {
+        const panel = body.querySelector('#drawer-robot-detail');
+        if (!panel) return;
+
+        panel.querySelector('.js-set-default-robot')?.addEventListener('click', async (e) => {
+          const rid = e.currentTarget.dataset.rid;
+          await api(`/api/admin/telemetry/users/${encodeURIComponent(userId)}/default-robot`, {
+            method: 'POST',
+            body: JSON.stringify({ robot_id: rid }),
+          });
+          await openUserDrawer(userId, rid);
+          loadUsers();
+        });
+
+        panel.querySelector('.js-pin-robot')?.addEventListener('click', async (e) => {
+          const rid = e.currentTarget.dataset.rid;
+          await api(`/api/admin/telemetry/users/${encodeURIComponent(userId)}/link-robot`, {
+            method: 'POST',
+            body: JSON.stringify({ robot_id: rid, make_default: false }),
+          });
+          await openUserDrawer(userId, rid);
+          loadUsers();
+        });
+
+        panel.querySelector('.js-unlink-robot')?.addEventListener('click', async (e) => {
+          const rid = e.currentTarget.dataset.rid;
+          await api(`/api/admin/telemetry/users/${encodeURIComponent(userId)}/robots/${encodeURIComponent(rid)}`, {
+            method: 'DELETE',
+          });
+          await openUserDrawer(userId);
+          loadUsers();
+        });
+      };
+
+      bindRobotPanelActions();
+
+      body.querySelectorAll('#drawer-robot-tabs .admin-robot-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeRobotId = tab.dataset.rid;
+          body.querySelectorAll('#drawer-robot-tabs .admin-robot-tab').forEach((el) => {
+            const on = el.dataset.rid === activeRobotId;
+            el.classList.toggle('is-active', on);
+            el.setAttribute('aria-selected', String(on));
+          });
+          const detailBox = body.querySelector('#drawer-robot-detail');
+          if (detailBox) {
+            detailBox.innerHTML = renderSelectedRobotPanel(userId, robots, activeRobotId);
+            bindRobotPanelActions();
+          }
+        });
+      });
+
       body.querySelector('#link-robot-form')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const robotId = body.querySelector('#link-robot-select').value;
+        const makeDefault = Boolean(body.querySelector('#link-robot-default')?.checked);
         await api(`/api/admin/telemetry/users/${encodeURIComponent(userId)}/link-robot`, {
           method: 'POST',
-          body: JSON.stringify({ robot_id: robotId }),
+          body: JSON.stringify({ robot_id: robotId, make_default: makeDefault }),
         });
-        await openUserDrawer(userId);
+        await openUserDrawer(userId, robotId);
         loadUsers();
       });
 
@@ -793,6 +1023,15 @@
   document.getElementById('orders-search')?.addEventListener('input', loadOrders);
   document.getElementById('orders-status-filter')?.addEventListener('change', loadOrders);
   document.getElementById('users-search')?.addEventListener('input', loadUsers);
+  document.querySelectorAll('#users-filter-pills .admin-filter-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeUserFilter = btn.dataset.userFilter || 'all';
+      document.querySelectorAll('#users-filter-pills .admin-filter-pill').forEach((el) => {
+        el.classList.toggle('is-active', el === btn);
+      });
+      renderUsersList();
+    });
+  });
 
   document.getElementById('create-product-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();

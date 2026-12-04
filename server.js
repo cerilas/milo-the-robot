@@ -1375,6 +1375,18 @@ function createApp() {
     forwardTelemetry(res, `/api/admin/users/${encodeURIComponent(req.params.id)}/link-robot`, 'POST', req.body);
   });
 
+  app.post('/api/admin/telemetry/users/:id/default-robot', requireAdmin, (req, res) => {
+    forwardTelemetry(res, `/api/admin/users/${encodeURIComponent(req.params.id)}/default-robot`, 'POST', req.body);
+  });
+
+  app.delete('/api/admin/telemetry/users/:id/robots/:robotId', requireAdmin, (req, res) => {
+    forwardTelemetry(
+      res,
+      `/api/admin/users/${encodeURIComponent(req.params.id)}/robots/${encodeURIComponent(req.params.robotId)}`,
+      'DELETE'
+    );
+  });
+
   app.post('/api/admin/telemetry/users/:id/notes', requireAdmin, (req, res) => {
     forwardTelemetry(res, `/api/admin/users/${encodeURIComponent(req.params.id)}/notes`, 'POST', req.body);
   });

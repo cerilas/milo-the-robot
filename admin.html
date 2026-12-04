@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=28">
+  <link rel="stylesheet" href="styles.css?v=31">
 </head>
 <body class="admin-body">
   <header class="site-header admin-header">
@@ -271,11 +271,19 @@
         <div class="admin-panel-head">
           <div>
             <h2>Robot ve Mobil Uygulama Kullanıcıları</h2>
-            <p class="admin-panel-sub">Mobil uygulamayı bozmadan arka plandan toplanan canlı bağlantı, pil, hafıza ve destek kayıtları.</p>
+            <p class="admin-panel-sub">Kullanıcı hesapları, varsayılan ve çoklu robot eşleşmeleri, pil durumu, hafıza ve destek kayıtları.</p>
           </div>
           <div class="admin-toolbar">
             <input type="search" id="users-search" class="admin-input" placeholder="Ad soyad, e-posta, telefon, robot adı...">
           </div>
+        </div>
+
+        <div class="admin-filter-pills" id="users-filter-pills" role="tablist" aria-label="Kullanıcı filtresi">
+          <button type="button" class="admin-filter-pill is-active" data-user-filter="all">Tümü <span id="users-count-all">0</span></button>
+          <button type="button" class="admin-filter-pill" data-user-filter="online">Çevrimiçi Robot <span id="users-count-online">0</span></button>
+          <button type="button" class="admin-filter-pill" data-user-filter="multi">Çoklu Robot <span id="users-count-multi">0</span></button>
+          <button type="button" class="admin-filter-pill" data-user-filter="unpaired">Robot Yok <span id="users-count-unpaired">0</span></button>
+          <button type="button" class="admin-filter-pill" data-user-filter="issues">Açık Sorun <span id="users-count-issues">0</span></button>
         </div>
 
         <div id="telemetry-warning" class="checkout-alert checkout-alert--warn" hidden>
@@ -286,24 +294,8 @@
           </div>
         </div>
 
-        <div class="admin-table-wrap">
-          <table class="admin-table">
-            <thead>
-              <tr>
-                <th>Kullanıcı &amp; Giriş</th>
-                <th>İletişim</th>
-                <th>Robot &amp; Durum</th>
-                <th>Batarya</th>
-                <th>İlk Kurulum / İlk Net</th>
-                <th>Son Net / Son App</th>
-                <th>Son Kullanım</th>
-                <th>Kayıtlar</th>
-              </tr>
-            </thead>
-            <tbody id="users-tbody">
-              <tr><td colspan="8" class="admin-empty-cell">Yükleniyor...</td></tr>
-            </tbody>
-          </table>
+        <div id="users-list" class="admin-users-list">
+          <div class="admin-empty-card">Yükleniyor...</div>
         </div>
       </section>
     </div>
@@ -341,6 +333,6 @@
     </div>
   </dialog>
 
-  <script src="admin.js?v=1"></script>
+  <script src="admin.js?v=2"></script>
 </body>
 </html>
