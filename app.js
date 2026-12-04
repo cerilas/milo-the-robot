@@ -181,6 +181,9 @@ document.addEventListener("DOMContentLoaded", () => {
     updateAutoCycleButton();
     updateMotorReadout(currentMotorDeg);
     renderHeroScene(currentSceneIdx, false);
+    if (window.Milo3D && typeof window.Milo3D.setLang === "function") {
+      window.Milo3D.setLang(lang);
+    }
   }
 
   function setEmotionPalette(key) {

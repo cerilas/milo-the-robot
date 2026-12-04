@@ -818,6 +818,22 @@ function createApp() {
     return res.json({ ok: true, order: toPublicOrderSummary(order) });
   });
 
+  // Serve bundled Three.js ESM + Draco decoder runtime safely without exposing node_modules
+  app.use(
+    '/vendor/three/build',
+    express.static(path.join(ROOT_DIR, 'node_modules', 'three', 'build'), {
+      maxAge: '7d',
+      index: false,
+    })
+  );
+  app.use(
+    '/vendor/three/jsm',
+    express.static(path.join(ROOT_DIR, 'node_modules', 'three', 'examples', 'jsm'), {
+      maxAge: '7d',
+      index: false,
+    })
+  );
+
   // Block sensitive files & directories from static exposure
   app.use((req, res, next) => {
     const lowerPath = req.path.toLowerCase();
