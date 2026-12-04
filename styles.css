@@ -4162,3 +4162,74 @@ a.footer-pill:hover {
     padding: 20px;
   }
 }
+
+/* ==========================================================================
+   OFFICIAL APP STORE BADGE CTAS
+   ========================================================================== */
+
+.hero-appstore-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.closing-appstore-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+.footer-appstore-wrap {
+  margin-top: 16px;
+}
+
+.qs-hero-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.qs-appstore-cta {
+  margin-top: 16px;
+}
+
+.appstore-badge-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  padding: 2px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06));
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+  text-decoration: none;
+}
+
+.appstore-badge-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(41, 151, 255, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.28);
+}
+
+.appstore-badge-link:focus-visible {
+  outline: 2px solid var(--accent, #2997ff);
+  outline-offset: 3px;
+}
+
+.appstore-badge-img {
+  display: block;
+  height: 44px;
+  width: auto;
+  border-radius: 10px;
+}
+
+.appstore-meta-note {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--subtext);
+  letter-spacing: 0.01em;
+}

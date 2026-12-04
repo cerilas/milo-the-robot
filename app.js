@@ -529,10 +529,15 @@ document.addEventListener("DOMContentLoaded", () => {
   // Live dynamic USD -> TRY pricing badge on landing page
   const heroPricePill = document.getElementById("hero-live-price");
   const heroPriceText = document.getElementById("hero-live-price-text");
+  const heroAppstoreNote = document.getElementById("hero-appstore-note");
   const modalCheckoutBtn = document.getElementById("modal-checkout-btn");
   let latestPricing = null;
 
   function renderLandingPricing() {
+    if (heroAppstoreNote) {
+      heroAppstoreNote.textContent =
+        currentLang === "en" ? "iOS 16+ · Free Companion App" : "iOS 16+ · Ücretsiz Eşlikçi Uygulama";
+    }
     if (modalCheckoutBtn) {
       modalCheckoutBtn.textContent = currentLang === "en" ? "Order Now ›" : "Siparişe Geç ›";
     }
