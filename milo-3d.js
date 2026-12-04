@@ -89,15 +89,15 @@ async function initMilo3D() {
 
   const camera = new THREE.PerspectiveCamera(30, width / height, 0.05, 50);
   const HERO_DIR = new THREE.Vector3(-0.78, 0.34, 0.52).normalize();
-  const HERO_TARGET = new THREE.Vector3(0, 0.44, 0);
+  const HERO_TARGET = new THREE.Vector3(0, 0.42, 0);
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function computeFitDistance(aspect) {
     const vFov = THREE.MathUtils.degToRad(camera.fov);
     const halfV = vFov / 2;
-    const halfH = Math.atan(Math.tan(halfV) * Math.max(0.5, aspect));
-    const boundingRadius = 1.48;
-    const distV = boundingRadius / Math.sin(halfV);
-    const distH = boundingRadius / Math.sin(halfH);
+    const halfH = Math.atan(Math.tan(halfV) * Math.max(0.55, aspect));
+    const distV = 1.02 / Math.sin(halfV);
+    const distH = 1.26 / Math.sin(halfH);
     return Math.max(distV, distH);
   }
 
@@ -113,6 +113,8 @@ async function initMilo3D() {
   controls.minPolarAngle = 0.25;
   controls.maxPolarAngle = Math.PI * 0.49;
   controls.rotateSpeed = 0.75;
+  controls.autoRotate = !prefersReducedMotion;
+  controls.autoRotateSpeed = 0.9;
   controls.update();
 
   // Studio 3-point + floor rim lighting
@@ -172,14 +174,23 @@ async function initMilo3D() {
   let gazeX = 0;
   let gazeY = 0;
   let isUserDragging = false;
+  let resumeAutoRotateTimer = null;
 
   controls.addEventListener('start', () => {
     isUserDragging = true;
+    controls.autoRotate = false;
+    clearTimeout(resumeAutoRotateTimer);
     stageEl.classList.add('is-dragging');
   });
   controls.addEventListener('end', () => {
     isUserDragging = false;
     stageEl.classList.remove('is-dragging');
+    clearTimeout(resumeAutoRotateTimer);
+    if (!prefersReducedMotion) {
+      resumeAutoRotateTimer = setTimeout(() => {
+        controls.autoRotate = true;
+      }, 2600);
+    }
   });
 
   window.addEventListener(
@@ -454,7 +465,6 @@ async function initMilo3D() {
   ro.observe(stageEl);
 
   // Animation loop
-  let yawSway = 0;
   function animate(now) {
     requestAnimationFrame(animate);
 
@@ -469,19 +479,14 @@ async function initMilo3D() {
       }
     }
 
-    // Smooth eye gaze + subtle living robot head follow when user isn't dragging
+    // Smooth eye gaze toward cursor
     if (currentMood === 'sleeping') {
       gazeX += (0 - gazeX) * 0.08;
       gazeY += (0 - gazeY) * 0.08;
-      yawSway += (0 - yawSway) * 0.06;
     } else {
       gazeX += (cursorTargetX - gazeX) * 0.12;
       gazeY += (cursorTargetY - gazeY) * 0.12;
-      const targetYaw = isUserDragging ? yawSway : cursorTargetX * 0.16;
-      yawSway += (targetYaw - yawSway) * 0.06;
     }
-
-    robotPivot.rotation.y = yawSway;
 
     drawScreenFace(now);
     controls.update();

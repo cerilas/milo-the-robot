@@ -4115,6 +4115,10 @@ a.footer-pill:hover {
 }
 
 @media (max-width: 640px) {
+  .hero-3d-stage {
+    height: clamp(300px, 46vh, 380px);
+  }
+
   .checkout-steps {
     display: flex;
     flex-wrap: nowrap;
@@ -4153,9 +4157,9 @@ a.footer-pill:hover {
 /* Real 3D CAD Stage */
 .hero-3d-stage {
   position: relative;
-  width: min(920px, 100%);
-  height: clamp(340px, 50vh, 480px);
-  margin: 8px auto 0;
+  width: min(1060px, 100%);
+  height: clamp(420px, 62vh, 600px);
+  margin: 4px auto 0;
   cursor: grab;
   touch-action: pan-y;
 }
