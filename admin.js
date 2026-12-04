@@ -488,12 +488,14 @@
     if (filterKey === 'online') return robots.some((r) => r.isOnline);
     if (filterKey === 'multi') return robots.length > 1;
     if (filterKey === 'unpaired') return robots.length === 0;
+    if (filterKey === 'apikey') return Boolean(u.hasApiKey);
+    if (filterKey === 'noapikey') return !u.hasApiKey;
     if (filterKey === 'issues') return (u.openIssuesCount || 0) > 0;
     return true;
   }
 
   function updateUsersFilterCounts() {
-    const keys = ['all', 'online', 'multi', 'unpaired', 'issues'];
+    const keys = ['all', 'online', 'multi', 'unpaired', 'apikey', 'noapikey', 'issues'];
     keys.forEach((k) => {
       const el = document.getElementById(`users-count-${k}`);
       if (el) el.textContent = String(usersCache.filter((u) => matchesUserFilter(u, k)).length);
@@ -559,6 +561,11 @@
               <div class="admin-user-card-head">
                 <span class="admin-user-name">${esc(u.fullName)}</span>
                 <span class="admin-badge">${esc(AUTH_LABELS[u.authProvider] || u.authProvider)}</span>
+                ${
+                  u.hasApiKey
+                    ? `<span class="admin-badge admin-badge--ok" title="Tanımlı anahtar: ${esc(u.apiKeyMasked)}">API Key Hazır</span>`
+                    : '<span class="admin-badge admin-badge--pending">API Key Eksik</span>'
+                }
                 ${u.openIssuesCount ? `<span class="admin-badge admin-badge--failed">${u.openIssuesCount} açık sorun</span>` : ''}
               </div>
               <div class="admin-user-contact">
@@ -570,6 +577,7 @@
                 <span>Süre: ${esc(formatDuration(u.lastAppDurationSec))}</span>
                 <span>Hafıza: ${u.memoriesCount || 0}</span>
                 <span>Not: ${u.notesCount || 0}</span>
+                ${u.apiKeyMasked ? `<span class="mono-val">Key: ${esc(u.apiKeyMasked)}</span>` : ''}
               </div>
             </div>
 
@@ -742,6 +750,81 @@
               <span>Hesap Açılışı · Son IP</span>
               <strong>${formatDate(u.createdAt)} · <span class="mono-val">${esc(u.lastAppIp || '—')}</span></strong>
             </div>
+          </div>
+        </div>
+
+        <div class="admin-detail-section">
+          <div class="admin-memory-head" style="margin-bottom:12px;">
+            <h3 style="margin:0;">Özel Gemini API Anahtarı &amp; Karekod</h3>
+            <span class="admin-badge ${u.customApiKey ? 'admin-badge--ok' : 'admin-badge--pending'}">
+              ${u.customApiKey ? 'Tanımlı &amp; Hazır' : 'Tanımlanmadı'}
+            </span>
+          </div>
+          <div class="admin-api-key-grid">
+            <div class="admin-api-key-form-wrap">
+              <form id="user-api-key-form" class="admin-inline-form">
+                <div class="admin-inline-row">
+                  <input
+                    type="password"
+                    id="user-api-key-input"
+                    class="admin-input mono-val"
+                    value="${esc(u.customApiKey || '')}"
+                    placeholder="AIzaSy... (Google AI Studio / Gemini API Anahtarı)"
+                    autocomplete="off"
+                    spellcheck="false"
+                  >
+                  <button type="button" id="toggle-api-key-vis" class="btn btn-secondary btn-sm">Göster</button>
+                </div>
+                <div class="admin-inline-row" style="flex-wrap:wrap;">
+                  <button type="submit" class="btn btn-primary btn-sm">Anahtarı Kaydet &amp; QR Üret</button>
+                  <button type="button" id="validate-api-key-btn" class="btn btn-secondary btn-sm">Google ile Doğrula</button>
+                  ${
+                    u.customApiKey
+                      ? `<button type="button" id="copy-api-key-btn" class="btn btn-secondary btn-sm">Kopyala</button>
+                         <button type="button" id="delete-api-key-btn" class="btn btn-secondary btn-sm">Kaldır</button>`
+                      : ''
+                  }
+                </div>
+              </form>
+              <p id="api-key-feedback" class="admin-cell-sub" style="margin-top:8px;">
+                ${
+                  u.apiKeyUpdatedAt
+                    ? `Son güncelleme: ${formatDate(u.apiKeyUpdatedAt)} · iOS uygulamasındaki “Karekod ile Tara ve Otomatik Kaydet” ekranı bu kodu doğrudan okur.`
+                    : 'Kullanıcıya özel anahtarı kaydedin; indirilebilir PNG/SVG karekod anında hazır olur.'
+                }
+              </p>
+            </div>
+            ${
+              u.customApiKey
+                ? `
+              <div class="admin-qr-card">
+                <div class="admin-qr-box">
+                  <img
+                    src="/api/admin/telemetry/users/${encodeURIComponent(userId)}/api-key/qr?format=svg&t=${Date.now()}"
+                    alt="${esc(u.fullName)} API Key QR"
+                    class="admin-qr-preview"
+                    width="156"
+                    height="156"
+                  >
+                </div>
+                <div class="admin-qr-actions">
+                  <a
+                    href="/api/admin/telemetry/users/${encodeURIComponent(userId)}/api-key/qr?format=png&download=1"
+                    class="btn btn-primary btn-sm"
+                    download
+                  >QR İndir (PNG)</a>
+                  <a
+                    href="/api/admin/telemetry/users/${encodeURIComponent(userId)}/api-key/qr?format=svg&download=1"
+                    class="btn btn-secondary btn-sm"
+                    download
+                  >QR İndir (SVG)</a>
+                </div>
+              </div>`
+                : `
+              <div class="admin-qr-empty">
+                Anahtar kaydedildiğinde taranabilir yüksek çözünürlüklü PNG / SVG karekod burada görünür.
+              </div>`
+            }
           </div>
         </div>
 
@@ -932,6 +1015,76 @@
             bindRobotPanelActions();
           }
         });
+      });
+
+      body.querySelector('#toggle-api-key-vis')?.addEventListener('click', (e) => {
+        const inp = body.querySelector('#user-api-key-input');
+        if (!inp) return;
+        const showing = inp.type === 'text';
+        inp.type = showing ? 'password' : 'text';
+        e.currentTarget.textContent = showing ? 'Göster' : 'Gizle';
+      });
+
+      body.querySelector('#user-api-key-form')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fb = body.querySelector('#api-key-feedback');
+        const keyVal = body.querySelector('#user-api-key-input')?.value.trim() || '';
+        try {
+          await api(`/api/admin/telemetry/users/${encodeURIComponent(userId)}/api-key`, {
+            method: 'PUT',
+            body: JSON.stringify({ api_key: keyVal }),
+          });
+          await Promise.all([openUserDrawer(userId, activeRobotId), loadUsers()]);
+        } catch (err) {
+          if (fb) {
+            fb.textContent = err.message;
+            fb.style.color = '#ff8a95';
+          }
+        }
+      });
+
+      body.querySelector('#validate-api-key-btn')?.addEventListener('click', async () => {
+        const fb = body.querySelector('#api-key-feedback');
+        const keyVal = body.querySelector('#user-api-key-input')?.value.trim() || '';
+        if (!fb) return;
+        fb.textContent = 'Google Gemini API ile doğrulanıyor...';
+        fb.style.color = '#86868b';
+        try {
+          const check = await api('/api/admin/telemetry/validate-api-key', {
+            method: 'POST',
+            body: JSON.stringify({ api_key: keyVal }),
+          });
+          if (check.valid) {
+            fb.textContent = check.message || 'Anahtar geçerli ve aktif.';
+            fb.style.color = '#55e6c1';
+          } else {
+            fb.textContent = check.error || 'Anahtar doğrulanamadı.';
+            fb.style.color = '#ff8a95';
+          }
+        } catch (err) {
+          fb.textContent = err.message;
+          fb.style.color = '#ff8a95';
+        }
+      });
+
+      body.querySelector('#copy-api-key-btn')?.addEventListener('click', async (e) => {
+        const keyVal = body.querySelector('#user-api-key-input')?.value.trim() || '';
+        if (!keyVal) return;
+        const btn = e.currentTarget;
+        try {
+          await navigator.clipboard.writeText(keyVal);
+          btn.textContent = 'Kopyalandı';
+          setTimeout(() => { btn.textContent = 'Kopyala'; }, 1600);
+        } catch {
+          btn.textContent = 'Kopyalanamadı';
+        }
+      });
+
+      body.querySelector('#delete-api-key-btn')?.addEventListener('click', async () => {
+        await api(`/api/admin/telemetry/users/${encodeURIComponent(userId)}/api-key`, {
+          method: 'DELETE',
+        });
+        await Promise.all([openUserDrawer(userId, activeRobotId), loadUsers()]);
       });
 
       body.querySelector('#link-robot-form')?.addEventListener('submit', async (e) => {

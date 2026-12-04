@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=31">
+  <link rel="stylesheet" href="styles.css?v=33">
 </head>
 <body class="admin-body">
   <header class="site-header admin-header">
@@ -283,6 +283,8 @@
           <button type="button" class="admin-filter-pill" data-user-filter="online">Çevrimiçi Robot <span id="users-count-online">0</span></button>
           <button type="button" class="admin-filter-pill" data-user-filter="multi">Çoklu Robot <span id="users-count-multi">0</span></button>
           <button type="button" class="admin-filter-pill" data-user-filter="unpaired">Robot Yok <span id="users-count-unpaired">0</span></button>
+          <button type="button" class="admin-filter-pill" data-user-filter="apikey">API Key Hazır <span id="users-count-apikey">0</span></button>
+          <button type="button" class="admin-filter-pill" data-user-filter="noapikey">API Key Eksik <span id="users-count-noapikey">0</span></button>
           <button type="button" class="admin-filter-pill" data-user-filter="issues">Açık Sorun <span id="users-count-issues">0</span></button>
         </div>
 
@@ -333,6 +335,6 @@
     </div>
   </dialog>
 
-  <script src="admin.js?v=2"></script>
+  <script src="admin.js?v=3"></script>
 </body>
 </html>
