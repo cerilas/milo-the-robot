@@ -908,62 +908,114 @@ body {
 .milo-screen[data-emotion="sleeping"] .milo-eye::before { opacity: 0; }
 
 .milo-mouth {
-  width: 60px;
-  height: 9px;
-  border-radius: 999px;
-  background: var(--emo-primary);
-  box-shadow: 0 0 16px var(--emo-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 36px;
   translate: calc(var(--gaze-x, 0px) * 0.45) calc(var(--gaze-y, 0px) * 0.45);
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  filter:
+    drop-shadow(0 0 8px var(--emo-glow))
+    drop-shadow(0 2px 12px rgba(0, 0, 0, 0.35));
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
 }
 
-.milo-screen[data-emotion="veryHappy"] .milo-mouth {
-  width: 72px;
-  height: 30px;
-  background: transparent;
-  border-bottom: 7px solid var(--emo-primary);
-  border-radius: 0 0 44px 44px;
-  box-shadow: none;
-  filter: drop-shadow(0 4px 10px var(--emo-primary));
+.milo-mouth-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
 
-.milo-screen[data-emotion="happy"] .milo-mouth {
-  width: 64px;
-  height: 26px;
-  background: transparent;
-  border-bottom: 6.5px solid var(--emo-primary);
-  border-radius: 0 0 38px 38px;
-  box-shadow: none;
-  filter: drop-shadow(0 4px 10px var(--emo-primary));
+.milo-mouth-arc {
+  transition:
+    d 0.34s cubic-bezier(0.34, 1.56, 0.64, 1),
+    stroke-width 0.28s ease,
+    opacity 0.22s ease;
 }
 
-.milo-screen[data-emotion="sad"] .milo-mouth {
-  width: 58px;
-  height: 22px;
-  background: transparent;
-  border-top: 6.5px solid var(--emo-primary);
-  border-radius: 38px 38px 0 0;
-  box-shadow: none;
-  transform: translateY(6px);
+.milo-mouth-bars,
+.milo-mouth-circle {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.75);
+  transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.milo-screen[data-emotion="angry"] .milo-mouth { width: 48px; height: 8px; transform: rotate(-5deg); }
-.milo-screen[data-emotion="thoughtful"] .milo-mouth { width: 36px; height: 8px; transform: translateX(10px); }
-.milo-screen[data-emotion="surprised"] .milo-mouth {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: transparent;
-  border: 5.5px solid var(--emo-primary);
+/* Soft curved mouth paths per emotion */
+.milo-screen[data-emotion="happy"] .milo-mouth-arc {
+  d: path("M 22 13 Q 48 30 74 13");
+  stroke-width: 7;
 }
-.milo-screen[data-emotion="listening"] .milo-mouth {
-  width: 44px;
-  height: 20px;
-  border-radius: 12px;
-  background: rgba(122, 251, 255, 0.2);
-  border: 2px solid var(--emo-primary);
+
+.milo-screen[data-emotion="veryHappy"] .milo-mouth-arc {
+  d: path("M 17 10 Q 48 35 79 10");
+  stroke-width: 7.5;
 }
-.milo-screen[data-emotion="sleeping"] .milo-mouth { width: 26px; height: 6px; opacity: 0.5; }
+
+.milo-screen[data-emotion="neutral"] .milo-mouth-arc {
+  d: path("M 27 20 Q 48 24 69 20");
+  stroke-width: 6.8;
+}
+
+.milo-screen[data-emotion="thoughtful"] .milo-mouth-arc {
+  d: path("M 35 21 Q 50 23 64 20");
+  stroke-width: 6.5;
+}
+
+.milo-screen[data-emotion="sad"] .milo-mouth-arc {
+  d: path("M 24 27 Q 48 13 72 27");
+  stroke-width: 7;
+}
+
+.milo-screen[data-emotion="angry"] .milo-mouth-arc {
+  d: path("M 28 23 Q 48 19 68 21");
+  stroke-width: 6.8;
+}
+
+.milo-screen[data-emotion="sleeping"] .milo-mouth-arc {
+  d: path("M 37 21 Q 48 22 59 21");
+  stroke-width: 5.5;
+  opacity: 0.55;
+}
+
+/* Listening uses 3 gentle rounded capsule bars */
+.milo-screen[data-emotion="listening"] .milo-mouth-arc {
+  opacity: 0;
+}
+.milo-screen[data-emotion="listening"] .milo-mouth-bars {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .milo-screen[data-emotion="listening"] .milo-mouth-bars rect {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: mouthBarPulse 1.15s ease-in-out infinite;
+  }
+  .milo-screen[data-emotion="listening"] .milo-mouth-bars rect:nth-child(2) {
+    animation-delay: 0.18s;
+  }
+  .milo-screen[data-emotion="listening"] .milo-mouth-bars rect:nth-child(3) {
+    animation-delay: 0.34s;
+  }
+}
+
+@keyframes mouthBarPulse {
+  0%, 100% { transform: scaleY(0.76); opacity: 0.8; }
+  50% { transform: scaleY(1.12); opacity: 1; }
+}
+
+/* Surprised uses a soft glowing ring */
+.milo-screen[data-emotion="surprised"] .milo-mouth-arc {
+  opacity: 0;
+}
+.milo-screen[data-emotion="surprised"] .milo-mouth-circle {
+  opacity: 1;
+  transform: scale(1);
+}
 
 .hud-bottom {
   display: flex;

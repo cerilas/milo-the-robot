@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=21">
+  <link rel="stylesheet" href="styles.css?v=22">
 </head>
 <body>
   <div id="milo-cursor" class="milo-cursor" aria-hidden="true">
@@ -153,7 +153,39 @@
                       </div>
                       <div class="milo-eye right" id="eye-right"></div>
                     </div>
-                    <div class="milo-mouth" id="milo-mouth"></div>
+                    <div class="milo-mouth" id="milo-mouth">
+                      <svg class="milo-mouth-svg" viewBox="0 0 96 42" width="84" height="36" fill="none" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="milo-mouth-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="var(--emo-primary)"/>
+                            <stop offset="50%" stop-color="var(--emo-secondary)"/>
+                            <stop offset="100%" stop-color="var(--emo-primary)"/>
+                          </linearGradient>
+                        </defs>
+                        <path
+                          id="milo-mouth-path"
+                          class="milo-mouth-arc"
+                          d="M 22 13 Q 48 30 74 13"
+                          stroke="url(#milo-mouth-grad)"
+                          stroke-width="7.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <g class="milo-mouth-bars">
+                          <rect x="31" y="13" width="7.5" height="16" rx="3.75" fill="var(--emo-primary)"/>
+                          <rect x="44.25" y="9" width="7.5" height="24" rx="3.75" fill="var(--emo-secondary)"/>
+                          <rect x="57.5" y="13" width="7.5" height="16" rx="3.75" fill="var(--emo-primary)"/>
+                        </g>
+                        <circle
+                          class="milo-mouth-circle"
+                          cx="48"
+                          cy="21"
+                          r="11.5"
+                          stroke="url(#milo-mouth-grad)"
+                          stroke-width="6.5"
+                        />
+                      </svg>
+                    </div>
                   </div>
                 </div>
 
@@ -1249,7 +1281,7 @@
     </div>
   </footer>
 
-  <script src="i18n.js?v=20"></script>
-  <script src="app.js?v=20"></script>
+  <script src="i18n.js?v=22"></script>
+  <script src="app.js?v=22"></script>
 </body>
 </html>

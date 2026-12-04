@@ -34,7 +34,18 @@ document.addEventListener("DOMContentLoaded", () => {
   const leftCardEl = document.querySelector(".stage-float-card--left");
   const leftEye = document.getElementById("eye-left");
   const rightEye = document.getElementById("eye-right");
+  const mouthPathEl = document.getElementById("milo-mouth-path");
   const scenarioDockEl = document.querySelector(".scenario-dock");
+
+  const MOUTH_PATHS = {
+    happy: "M 22 13 Q 48 30 74 13",
+    veryHappy: "M 17 10 Q 48 35 79 10",
+    neutral: "M 27 20 Q 48 24 69 20",
+    thoughtful: "M 35 21 Q 50 23 64 20",
+    sad: "M 24 27 Q 48 13 72 27",
+    angry: "M 28 23 Q 48 19 68 21",
+    sleeping: "M 37 21 Q 48 22 59 21"
+  };
   const scenarioBtns = document.querySelectorAll(".scenario-btn");
   const autoCycleBtn = document.getElementById("toggle-autocycle-btn");
   const langToggleBtn = document.getElementById("lang-toggle");
@@ -180,6 +191,9 @@ document.addEventListener("DOMContentLoaded", () => {
     root.style.setProperty("--emo-secondary", colors.secondary);
     root.style.setProperty("--emo-glow", colors.glow);
     screenEl.setAttribute("data-emotion", key);
+    if (mouthPathEl && MOUTH_PATHS[key]) {
+      mouthPathEl.setAttribute("d", MOUTH_PATHS[key]);
+    }
   }
 
   function renderHeroScene(index, animateTransition = true) {
