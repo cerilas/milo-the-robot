@@ -1853,6 +1853,16 @@ a.footer-pill:hover {
   font-size: 0.78rem;
 }
 
+.footer-etbis-link {
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.footer-etbis-link:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
 /* Integrations Marquee Banner */
 .integrations-marquee-section {
   padding: 40px 0 48px;

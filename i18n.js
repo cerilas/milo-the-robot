@@ -304,8 +304,7 @@ window.MILO_I18N = {
       terms: "Kullanım Koşulları",
       deletion: "Veri Silme",
       support: "Destek Merkezi",
-      copy: "© 2026 Milo by Cerilas. Tüm hakları saklıdır.",
-      originNote: "İstanbul’dan tüm dünyaya."
+      copy: "© 2026 Milo by Cerilas. Tüm hakları saklıdır."
     },
     workflows: {
       eyebrow: "Uçtan Uca İş Akışları",
@@ -711,8 +710,7 @@ window.MILO_I18N = {
       terms: "Terms of Use",
       deletion: "Data Deletion",
       support: "Support Center",
-      copy: "© 2026 Milo by Cerilas. All rights reserved.",
-      originNote: "Crafted by Cerilas."
+      copy: "© 2026 Milo by Cerilas. All rights reserved."
     },
     workflows: {
       eyebrow: "End-to-End Workflows",
