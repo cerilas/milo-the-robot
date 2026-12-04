@@ -4789,6 +4789,20 @@ a.footer-pill:hover {
   margin-bottom: 14px;
 }
 
+.admin-notify-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.admin-notify-summary::-webkit-details-marker {
+  display: none;
+}
+
 .admin-products-grid {
   display: flex;
   flex-direction: column;

@@ -244,7 +244,74 @@
       });
     } catch (err) {
       tbody.innerHTML = `<tr><td colspan="7" class="admin-empty-cell">${esc(err.message)}</td></tr>`;
+    } finally {
+      loadNotificationSettings();
     }
+  }
+
+  function applyNotificationRuntimePills(runtime) {
+    const emailPill = document.getElementById('notify-email-pill');
+    const smsPill = document.getElementById('notify-sms-pill');
+    if (emailPill && runtime) {
+      emailPill.className = `admin-badge ${runtime.emailConfigured ? 'admin-badge--ok' : 'admin-badge--pending'}`;
+      emailPill.textContent = runtime.emailConfigured
+        ? `E-posta: Aktif (${runtime.emailProvider.toUpperCase()})`
+        : 'E-posta: Ayar Gerekli';
+    }
+    if (smsPill && runtime) {
+      smsPill.className = `admin-badge ${runtime.smsConfigured ? 'admin-badge--ok' : 'admin-badge--pending'}`;
+      smsPill.textContent = runtime.smsConfigured
+        ? `SMS: Aktif (${runtime.netgsmHeader || 'CERILAS AS'})`
+        : 'SMS: Yapılandırılmadı';
+    }
+  }
+
+  async function loadNotificationSettings() {
+    try {
+      const data = await api('/api/admin/notifications/settings');
+      applyNotificationRuntimePills(data.runtime);
+      const s = data.settings || {};
+      const setVal = (id, v) => {
+        const el = document.getElementById(id);
+        if (el) el.value = v ?? '';
+      };
+      setVal('nt-smtp-host', s.smtpHost);
+      setVal('nt-smtp-port', s.smtpPort || 587);
+      setVal('nt-smtp-user', s.smtpUser);
+      setVal('nt-smtp-pass', s.smtpPass);
+      setVal('nt-mail-from', s.mailFrom);
+      setVal('nt-resend-key', s.resendApiKey);
+      setVal('nt-netgsm-user', s.netgsmUsercode);
+      setVal('nt-netgsm-pass', s.netgsmPassword);
+      setVal('nt-netgsm-header', s.netgsmHeader || 'CERILAS AS');
+      setVal('nt-admin-email', s.adminNotifyEmail);
+      setVal('nt-admin-phone', s.adminNotifyPhone);
+      const emailChk = document.getElementById('nt-email-enabled');
+      const smsChk = document.getElementById('nt-sms-enabled');
+      if (emailChk) emailChk.checked = s.emailEnabled !== false;
+      if (smsChk) smsChk.checked = s.smsEnabled !== false;
+    } catch {
+      // Non-blocking
+    }
+  }
+
+  function renderOrderNotificationRow(log) {
+    const label = log.event === 'shipped' ? 'Kargo Bildirimi' : 'Sipariş Onayı';
+    const emailTxt = log.email?.sent
+      ? 'E-posta: Gönderildi'
+      : `E-posta: ${log.email?.error || 'Gönderilemedi'}`;
+    const smsTxt = log.sms?.sent
+      ? 'SMS: Gönderildi'
+      : `SMS: ${log.sms?.error || 'Gönderilemedi'}`;
+    return `
+      <div class="admin-note-item" style="flex-direction:column; gap:4px;">
+        <div class="admin-memory-head" style="width:100%; margin:0;">
+          <strong>${esc(label)}</strong>
+          <span class="admin-cell-sub">${formatDate(log.at)}</span>
+        </div>
+        <div class="admin-cell-sub">${esc(emailTxt)}</div>
+        <div class="admin-cell-sub">${esc(smsTxt)}</div>
+      </div>`;
   }
 
   function openOrderDrawer(oid) {
@@ -302,7 +369,47 @@
         </div>
         <button type="submit" class="btn btn-primary btn-sm">Değişiklikleri Kaydet</button>
       </form>
+
+      <div class="admin-detail-section">
+        <div class="admin-memory-head" style="margin-bottom:10px;">
+          <h3 style="margin:0;">Müşteri Bildirimleri (E-posta &amp; SMS)</h3>
+          <button type="button" id="order-send-notify-btn" class="btn btn-secondary btn-sm">Bilgilendirme Gönder</button>
+        </div>
+        <div id="order-notify-feedback" class="admin-cell-sub" style="margin-bottom:8px;"></div>
+        <div class="admin-notes-list">
+          ${
+            Array.isArray(order.notificationLogs) && order.notificationLogs.length
+              ? [...order.notificationLogs].reverse().map(renderOrderNotificationRow).join('')
+              : '<p class="admin-cell-sub">Bu sipariş için henüz e-posta veya SMS bildirim kaydı yok.</p>'
+          }
+        </div>
+      </div>
     `;
+
+    body.querySelector('#order-send-notify-btn')?.addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
+      const fb = body.querySelector('#order-notify-feedback');
+      btn.disabled = true;
+      if (fb) fb.textContent = 'E-posta ve SMS gönderiliyor...';
+      try {
+        const resp = await api(`/api/admin/orders/${encodeURIComponent(order.merchantOid)}/notify`, {
+          method: 'POST',
+          body: JSON.stringify({}),
+        });
+        await loadOrders();
+        openOrderDrawer(order.merchantOid);
+        const newFb = document.getElementById('order-notify-feedback');
+        if (newFb && resp.result) {
+          const eStatus = resp.result.email?.sent ? 'E-posta OK' : `E-posta: ${resp.result.email?.error || 'Hata'}`;
+          const sStatus = resp.result.sms?.sent ? 'SMS OK' : `SMS: ${resp.result.sms?.error || 'Hata'}`;
+          newFb.textContent = `${eStatus} · ${sStatus}`;
+        }
+      } catch (err) {
+        if (fb) fb.textContent = err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    });
 
     body.querySelector('#order-update-form').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -1196,6 +1303,77 @@
 
   document.getElementById('orders-search')?.addEventListener('input', loadOrders);
   document.getElementById('orders-status-filter')?.addEventListener('change', loadOrders);
+
+  document.getElementById('notify-settings-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fb = document.getElementById('notify-test-feedback');
+    try {
+      const resp = await api('/api/admin/notifications/settings', {
+        method: 'PUT',
+        body: JSON.stringify({
+          smtpHost: document.getElementById('nt-smtp-host').value,
+          smtpPort: Number(document.getElementById('nt-smtp-port').value || 587),
+          smtpUser: document.getElementById('nt-smtp-user').value,
+          smtpPass: document.getElementById('nt-smtp-pass').value,
+          mailFrom: document.getElementById('nt-mail-from').value,
+          resendApiKey: document.getElementById('nt-resend-key').value,
+          netgsmUsercode: document.getElementById('nt-netgsm-user').value,
+          netgsmPassword: document.getElementById('nt-netgsm-pass').value,
+          netgsmHeader: document.getElementById('nt-netgsm-header').value,
+          adminNotifyEmail: document.getElementById('nt-admin-email').value,
+          adminNotifyPhone: document.getElementById('nt-admin-phone').value,
+          emailEnabled: document.getElementById('nt-email-enabled').checked,
+          smsEnabled: document.getElementById('nt-sms-enabled').checked,
+        }),
+      });
+      applyNotificationRuntimePills(resp.runtime);
+      if (fb) {
+        fb.textContent = 'Bildirim ayarları kaydedildi.';
+        fb.style.color = '#55e6c1';
+      }
+    } catch (err) {
+      if (fb) {
+        fb.textContent = err.message;
+        fb.style.color = '#ff8a95';
+      }
+    }
+  });
+
+  document.getElementById('notify-test-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fb = document.getElementById('notify-test-feedback');
+    const email = document.getElementById('nt-test-email')?.value.trim() || '';
+    const phone = document.getElementById('nt-test-phone')?.value.trim() || '';
+    if (!email && !phone) {
+      if (fb) {
+        fb.textContent = 'Test için en az bir e-posta veya telefon girin.';
+        fb.style.color = '#ff8a95';
+      }
+      return;
+    }
+    if (fb) {
+      fb.textContent = 'Test bildirimi gönderiliyor...';
+      fb.style.color = '#86868b';
+    }
+    try {
+      const res = await api('/api/admin/notifications/test', {
+        method: 'POST',
+        body: JSON.stringify({ email, phone }),
+      });
+      const parts = [];
+      if (res.email) parts.push(res.email.sent ? 'E-posta gönderildi' : `E-posta: ${res.email.error}`);
+      if (res.sms) parts.push(res.sms.sent ? 'SMS gönderildi' : `SMS: ${res.sms.error}`);
+      if (fb) {
+        fb.textContent = parts.join(' · ');
+        fb.style.color = '#55e6c1';
+      }
+    } catch (err) {
+      if (fb) {
+        fb.textContent = err.message;
+        fb.style.color = '#ff8a95';
+      }
+    }
+  });
   document.getElementById('apikeys-search')?.addEventListener('input', loadApiKeys);
   document.getElementById('apikeys-status-filter')?.addEventListener('change', renderApiKeysList);
   document.getElementById('users-search')?.addEventListener('input', loadUsers);

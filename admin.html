@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=36">
+  <link rel="stylesheet" href="styles.css?v=37">
 </head>
 <body class="admin-body">
   <header class="site-header admin-header">
@@ -144,6 +144,78 @@
             </tbody>
           </table>
         </div>
+
+        <details class="admin-subcard admin-notify-card" id="notify-settings-card" style="margin-top:20px;">
+          <summary class="admin-notify-summary">
+            <div>
+              <strong>Bildirim Altyapısı (CERİLAS E-posta &amp; NetGSM SMS)</strong>
+              <span class="admin-cell-sub" style="display:block;">Ödeme onaylandığında ve kargoya verildiğinde müşteriye otomatik iletilir.</span>
+            </div>
+            <div class="admin-inline-row">
+              <span id="notify-email-pill" class="admin-badge admin-badge--pending">E-posta: Kontrol ediliyor</span>
+              <span id="notify-sms-pill" class="admin-badge admin-badge--pending">SMS: Kontrol ediliyor</span>
+            </div>
+          </summary>
+
+          <form id="notify-settings-form" class="admin-form-grid" style="margin-top:18px;">
+            <div class="form-field">
+              <label for="nt-smtp-host">SMTP Sunucusu</label>
+              <input type="text" id="nt-smtp-host" class="admin-input" placeholder="Örn. smtp.gmail.com">
+            </div>
+            <div class="form-field">
+              <label for="nt-smtp-port">SMTP Port</label>
+              <input type="number" id="nt-smtp-port" class="admin-input" placeholder="587">
+            </div>
+            <div class="form-field">
+              <label for="nt-smtp-user">SMTP Kullanıcı / E-posta</label>
+              <input type="text" id="nt-smtp-user" class="admin-input" placeholder="support@cerilas.com">
+            </div>
+            <div class="form-field">
+              <label for="nt-smtp-pass">SMTP Şifre / Uygulama Şifresi</label>
+              <input type="password" id="nt-smtp-pass" class="admin-input" autocomplete="new-password" placeholder="Uygulama parolası">
+            </div>
+            <div class="form-field">
+              <label for="nt-mail-from">Gönderen Başlığı (From)</label>
+              <input type="text" id="nt-mail-from" class="admin-input" placeholder="CERİLAS <support@cerilas.com>">
+            </div>
+            <div class="form-field">
+              <label for="nt-resend-key">veya Resend API Key</label>
+              <input type="password" id="nt-resend-key" class="admin-input" autocomplete="off" placeholder="re_...">
+            </div>
+            <div class="form-field">
+              <label for="nt-netgsm-user">NetGSM Kullanıcı Kodu (Opsiyonel)</label>
+              <input type="text" id="nt-netgsm-user" class="admin-input" placeholder="Boşsa Gismo backend kullanılır">
+            </div>
+            <div class="form-field">
+              <label for="nt-netgsm-pass">NetGSM Parola (Opsiyonel)</label>
+              <input type="password" id="nt-netgsm-pass" class="admin-input" autocomplete="new-password">
+            </div>
+            <div class="form-field">
+              <label for="nt-netgsm-header">NetGSM Başlık</label>
+              <input type="text" id="nt-netgsm-header" class="admin-input" placeholder="CERILAS AS">
+            </div>
+            <div class="form-field">
+              <label for="nt-admin-email">Ekip Kopya E-postası (Opsiyonel)</label>
+              <input type="email" id="nt-admin-email" class="admin-input" placeholder="orders@cerilas.com">
+            </div>
+            <div class="form-field">
+              <label for="nt-admin-phone">Ekip Kopya Telefonu (Opsiyonel)</label>
+              <input type="text" id="nt-admin-phone" class="admin-input" placeholder="05XX XXX XX XX">
+            </div>
+            <div class="admin-form-actions" style="gap:10px; flex-wrap:wrap;">
+              <label class="admin-toggle"><input type="checkbox" id="nt-email-enabled" checked> E-posta Aktif</label>
+              <label class="admin-toggle"><input type="checkbox" id="nt-sms-enabled" checked> SMS Aktif</label>
+              <button type="submit" class="btn btn-primary btn-sm">Ayarları Kaydet</button>
+            </div>
+          </form>
+
+          <form id="notify-test-form" class="admin-inline-row" style="margin-top:16px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.06); flex-wrap:wrap;">
+            <input type="email" id="nt-test-email" class="admin-input" placeholder="Test e-posta adresi...">
+            <input type="text" id="nt-test-phone" class="admin-input" placeholder="Test cep telefonu (05XX...)">
+            <button type="submit" class="btn btn-secondary btn-sm">Test Gönder</button>
+            <span id="notify-test-feedback" class="admin-cell-sub"></span>
+          </form>
+        </details>
       </section>
 
       <!-- TAB 2: PRODUCTS & PRICING -->
@@ -390,6 +462,6 @@
     </div>
   </dialog>
 
-  <script src="admin.js?v=4"></script>
+  <script src="admin.js?v=6"></script>
 </body>
 </html>

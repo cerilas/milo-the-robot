@@ -10,6 +10,12 @@ const express = require('express');
 const QRCode = require('qrcode');
 const { Pool } = require('pg');
 const { createStoreManager } = require('./lib/store-catalog');
+const {
+  resolveNotificationRuntime,
+  notifyOrderCustomer,
+  sendEmailRaw,
+  sendSmsRaw,
+} = require('./lib/notifications');
 
 const ROOT_DIR = __dirname;
 const DATA_DIR = path.join(ROOT_DIR, 'data');
@@ -110,10 +116,12 @@ async function initStorage() {
           test_mode TEXT NOT NULL,
           failure_reason TEXT,
           callback_payload JSONB,
+          notification_logs JSONB NOT NULL DEFAULT '[]'::jsonb,
           created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
           updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
           paid_at TIMESTAMPTZ
         );
+        ALTER TABLE milo_orders ADD COLUMN IF NOT EXISTS notification_logs JSONB NOT NULL DEFAULT '[]'::jsonb;
       `);
       pgReady = true;
       await storeManager.initStoreTables();
@@ -227,6 +235,7 @@ function mapPgOrder(row) {
     lang: row.lang,
     trackingCode: row.tracking_code || null,
     adminNote: row.admin_note || null,
+    notificationLogs: Array.isArray(row.notification_logs) ? row.notification_logs : [],
     customer: {
       fullName: row.customer_name,
       email: row.customer_email,
@@ -335,6 +344,47 @@ async function updateOrderStatus(merchantOid, fields) {
   };
   await writeJsonOrders(orders);
   return orders[merchantOid];
+}
+
+async function appendOrderNotificationLog(merchantOid, logEntry) {
+  if (!merchantOid || !logEntry) return null;
+  if (pgReady && pgPool) {
+    await pgPool.query(
+      `UPDATE milo_orders
+       SET notification_logs = (COALESCE(notification_logs, '[]'::jsonb) || $2::jsonb),
+           updated_at = NOW()
+       WHERE merchant_oid = $1`,
+      [merchantOid, JSON.stringify([logEntry])]
+    );
+    return findOrder(merchantOid);
+  }
+  const orders = await readJsonOrders();
+  const existing = orders[merchantOid];
+  if (!existing) return null;
+  const prevLogs = Array.isArray(existing.notificationLogs) ? existing.notificationLogs : [];
+  orders[merchantOid] = {
+    ...existing,
+    notificationLogs: [...prevLogs.slice(-14), logEntry],
+    updatedAt: new Date().toISOString(),
+  };
+  await writeJsonOrders(orders);
+  return orders[merchantOid];
+}
+
+async function dispatchOrderNotification(order, eventType = 'paid') {
+  if (!order) return null;
+  try {
+    const dbSettings = await storeManager.getNotificationSettings();
+    const result = await notifyOrderCustomer(order, eventType, dbSettings);
+    console.log(
+      `[notifications] order=${order.merchantOid} event=${eventType} emailSent=${result.email?.sent} smsSent=${result.sms?.sent}`
+    );
+    await appendOrderNotificationLog(order.merchantOid, result);
+    return result;
+  } catch (err) {
+    console.error(`[notifications] order=${order.merchantOid} error:`, err.message);
+    return null;
+  }
 }
 
 // ---------- Live USD -> TRY FX Pricing ----------
@@ -1104,12 +1154,13 @@ function createApp() {
         // Idempotent handling: PayTR retries until it receives plain text OK.
         if (existing.status === 'pending') {
           if (status === 'success') {
-            await updateOrderStatus(merchantOid, {
+            const paidOrder = await updateOrderStatus(merchantOid, {
               status: 'paid',
               failureReason: null,
               paidAt: new Date().toISOString(),
               callbackPayload: { status, totalAmount, paymentType: paymentType || null },
             });
+            dispatchOrderNotification(paidOrder || existing, 'paid').catch(() => {});
           } else {
             const reason = [failedCode, failedMsg].filter(Boolean).join(': ') || 'Payment failed';
             await updateOrderStatus(merchantOid, {
@@ -1259,9 +1310,125 @@ function createApp() {
 
   app.patch('/api/admin/orders/:merchantOid', requireAdmin, async (req, res) => {
     try {
+      const prevOrder = await findOrder(req.params.merchantOid);
+      if (!prevOrder) return res.status(404).json({ ok: false, error: 'Sipariş bulunamadı.' });
+
       const updated = await updateOrderAdmin(req.params.merchantOid, req.body || {});
       if (!updated) return res.status(404).json({ ok: false, error: 'Sipariş bulunamadı.' });
-      return res.json({ ok: true, order: updated });
+
+      let notificationResult = null;
+      if (updated.status === 'shipped' && prevOrder.status !== 'shipped') {
+        notificationResult = await dispatchOrderNotification(updated, 'shipped');
+      } else if (updated.status === 'paid' && prevOrder.status === 'pending') {
+        notificationResult = await dispatchOrderNotification(updated, 'paid');
+      }
+
+      const freshOrder = (await findOrder(req.params.merchantOid)) || updated;
+      return res.json({ ok: true, order: freshOrder, notificationResult });
+    } catch (err) {
+      return res.status(500).json({ ok: false, error: err.message });
+    }
+  });
+
+  app.post('/api/admin/orders/:merchantOid/notify', requireAdmin, async (req, res) => {
+    try {
+      const order = await findOrder(req.params.merchantOid);
+      if (!order) return res.status(404).json({ ok: false, error: 'Sipariş bulunamadı.' });
+      const eventType =
+        req.body?.event === 'shipped' || (req.body?.event !== 'paid' && order.status === 'shipped')
+          ? 'shipped'
+          : 'paid';
+      const result = await dispatchOrderNotification(order, eventType);
+      const freshOrder = (await findOrder(req.params.merchantOid)) || order;
+      return res.json({ ok: true, result, order: freshOrder });
+    } catch (err) {
+      return res.status(500).json({ ok: false, error: err.message });
+    }
+  });
+
+  app.get('/api/admin/notifications/settings', requireAdmin, async (_req, res) => {
+    try {
+      const dbSettings = await storeManager.getNotificationSettings();
+      const runtime = resolveNotificationRuntime(dbSettings);
+      return res.json({
+        ok: true,
+        runtime: {
+          emailConfigured: runtime.emailConfigured,
+          smsConfigured: runtime.smsConfigured,
+          emailProvider: runtime.emailProvider,
+          smsProvider: runtime.smsProvider,
+          emailEnabled: runtime.emailEnabled,
+          smsEnabled: runtime.smsEnabled,
+          mailFrom: runtime.mailFrom,
+          netgsmHeader: runtime.netgsmHeader,
+        },
+        settings: {
+          ...dbSettings,
+          smtpPass: dbSettings.smtpPass ? '••••••••' : '',
+          resendApiKey: dbSettings.resendApiKey ? '••••••••' : '',
+          netgsmPassword: dbSettings.netgsmPassword ? '••••••••' : '',
+        },
+      });
+    } catch (err) {
+      return res.status(500).json({ ok: false, error: err.message });
+    }
+  });
+
+  app.put('/api/admin/notifications/settings', requireAdmin, async (req, res) => {
+    try {
+      const saved = await storeManager.saveNotificationSettings(req.body || {});
+      const runtime = resolveNotificationRuntime(saved);
+      return res.json({
+        ok: true,
+        runtime: {
+          emailConfigured: runtime.emailConfigured,
+          smsConfigured: runtime.smsConfigured,
+          emailProvider: runtime.emailProvider,
+          smsProvider: runtime.smsProvider,
+          emailEnabled: runtime.emailEnabled,
+          smsEnabled: runtime.smsEnabled,
+          mailFrom: runtime.mailFrom,
+          netgsmHeader: runtime.netgsmHeader,
+        },
+      });
+    } catch (err) {
+      return res.status(400).json({ ok: false, error: err.message });
+    }
+  });
+
+  app.post('/api/admin/notifications/test', requireAdmin, async (req, res) => {
+    try {
+      const dbSettings = await storeManager.getNotificationSettings();
+      const runtime = resolveNotificationRuntime(dbSettings);
+      const testEmail = String(req.body?.email || '').trim();
+      const testPhone = String(req.body?.phone || '').trim();
+      const out = { ok: true, email: null, sms: null };
+
+      if (testEmail) {
+        try {
+          out.email = await sendEmailRaw({
+            to: testEmail,
+            subject: 'CERİLAS — Bildirim Test E-postası',
+            text: 'Bu mesaj milo.cerilas.com sipariş bildirim altyapısını doğrulamak için gönderilmiştir.',
+            html: '<p>Bu mesaj <strong>CERİLAS</strong> sipariş bildirim altyapısını doğrulamak için gönderilmiştir.</p>',
+            runtime,
+          });
+        } catch (err) {
+          out.email = { sent: false, error: err.message };
+        }
+      }
+      if (testPhone) {
+        try {
+          out.sms = await sendSmsRaw({
+            phone: testPhone,
+            message: 'CERILAS bildirim testi: Siparis SMS altyapisi aktif.',
+            runtime,
+          });
+        } catch (err) {
+          out.sms = { sent: false, error: err.message };
+        }
+      }
+      return res.json(out);
     } catch (err) {
       return res.status(500).json({ ok: false, error: err.message });
     }
