@@ -4404,7 +4404,8 @@ a.footer-pill:hover {
 .admin-tabs {
   display: inline-flex;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
+  min-width: 0;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -5242,8 +5243,81 @@ a.footer-pill:hover {
   line-height: 1.5;
 }
 
+.admin-apikeys-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.admin-apikey-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) auto;
+  gap: 20px;
+  align-items: center;
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.admin-apikey-main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.admin-apikey-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.admin-apikey-secret-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-apikey-secret-box {
+  flex: 1 1 260px;
+  min-width: 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.84rem;
+  color: var(--text);
+  word-break: break-all;
+}
+
+.admin-apikey-edit-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) 170px auto auto;
+  gap: 8px;
+  align-items: center;
+}
+
+@media (max-width: 960px) {
+  .admin-tabs {
+    order: 3;
+    width: 100%;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .admin-header .admin-nav-bar {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 8px 0 0;
+  }
+}
+
 @media (max-width: 900px) {
-  .admin-api-key-grid {
+  .admin-api-key-grid,
+  .admin-apikey-card,
+  .admin-apikey-edit-row {
     grid-template-columns: 1fr;
   }
   .admin-user-card {
@@ -5265,15 +5339,5 @@ a.footer-pill:hover {
   .admin-form-grid,
   .admin-drawer-cols {
     grid-template-columns: 1fr;
-  }
-  .admin-tabs {
-    order: 3;
-    width: 100%;
-    border-top: 1px solid var(--border-subtle);
-  }
-  .admin-header .admin-nav-bar {
-    flex-wrap: wrap;
-    height: auto;
-    padding: 8px 0 0;
   }
 }

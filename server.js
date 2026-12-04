@@ -1350,6 +1350,138 @@ function createApp() {
     }
   });
 
+  // Standalone API Key & Printable QR Management
+  const slugifyQrName = (raw) =>
+    String(raw || 'key')
+      .replace(/ı/g, 'i')
+      .replace(/İ/g, 'I')
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 44) || 'key';
+
+  app.get('/api/admin/api-keys', requireAdmin, async (req, res) => {
+    try {
+      const q = String(req.query.q || '').trim().toLowerCase();
+      let items = await storeManager.listApiKeys();
+      if (q) {
+        items = items.filter((item) =>
+          `${item.label} ${item.note} ${item.apiKeyMasked} ${item.status}`.toLowerCase().includes(q)
+        );
+      }
+      return res.json({ ok: true, apiKeys: items });
+    } catch (err) {
+      return res.status(500).json({ ok: false, error: err.message });
+    }
+  });
+
+  app.post('/api/admin/api-keys', requireAdmin, async (req, res) => {
+    try {
+      const record = await storeManager.createApiKey(req.body || {});
+      return res.status(201).json({ ok: true, apiKey: record });
+    } catch (err) {
+      return res.status(400).json({ ok: false, error: err.message });
+    }
+  });
+
+  app.patch('/api/admin/api-keys/:id', requireAdmin, async (req, res) => {
+    try {
+      const record = await storeManager.updateApiKey(req.params.id, req.body || {});
+      return res.json({ ok: true, apiKey: record });
+    } catch (err) {
+      return res.status(400).json({ ok: false, error: err.message });
+    }
+  });
+
+  app.delete('/api/admin/api-keys/:id', requireAdmin, async (req, res) => {
+    try {
+      await storeManager.deleteApiKey(req.params.id);
+      return res.json({ ok: true });
+    } catch (err) {
+      return res.status(400).json({ ok: false, error: err.message });
+    }
+  });
+
+  app.post('/api/admin/api-keys/validate', requireAdmin, async (req, res) => {
+    const apiKey = String(req.body?.api_key || req.body?.apiKey || '').trim();
+    if (!apiKey || apiKey.length < 30 || /\s/.test(apiKey)) {
+      return res.status(400).json({
+        ok: false,
+        valid: false,
+        error: 'Erişim Anahtarı biçimi geçersiz (boşluksuz ve en az 30 karakter olmalı).',
+      });
+    }
+    try {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models?pageSize=1&key=${encodeURIComponent(apiKey)}`;
+      const resp = await fetch(url, { signal: AbortSignal.timeout(10000) });
+      if (resp.ok) {
+        return res.json({ ok: true, valid: true, message: 'Anahtar Google Gemini API ile doğrulandı.' });
+      }
+      if (resp.status === 400 || resp.status === 401 || resp.status === 403) {
+        return res.status(200).json({
+          ok: true,
+          valid: false,
+          error: 'Google Gemini API bu anahtarı reddetti (geçersiz veya yetkisiz).',
+        });
+      }
+      return res.status(200).json({
+        ok: true,
+        valid: false,
+        error: `Doğrulama yanıtı alınamadı (HTTP ${resp.status}).`,
+      });
+    } catch {
+      return res.status(502).json({
+        ok: false,
+        valid: false,
+        error: 'Google Gemini doğrulama sunucusuna ulaşılamadı.',
+      });
+    }
+  });
+
+  app.get('/api/admin/api-keys/:id/qr', requireAdmin, async (req, res) => {
+    try {
+      const record = await storeManager.getApiKey(req.params.id);
+      if (!record || !record.apiKey) {
+        return res.status(404).json({ ok: false, error: 'API anahtarı bulunamadı.' });
+      }
+
+      const format = String(req.query.format || 'png').toLowerCase() === 'svg' ? 'svg' : 'png';
+      const wantDownload = req.query.download === '1' || req.query.download === 'true';
+      const filename = `milo-api-key-${slugifyQrName(record.label)}.${format}`;
+
+      res.setHeader('Cache-Control', 'no-store');
+      if (wantDownload) {
+        res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+      }
+
+      if (format === 'svg') {
+        const svg = await QRCode.toString(record.apiKey, {
+          type: 'svg',
+          errorCorrectionLevel: 'M',
+          margin: 4,
+          width: 600,
+          color: { dark: '#000000', light: '#FFFFFF' },
+        });
+        res.setHeader('Content-Type', 'image/svg+xml; charset=utf-8');
+        return res.send(svg);
+      }
+
+      const png = await QRCode.toBuffer(record.apiKey, {
+        type: 'png',
+        errorCorrectionLevel: 'M',
+        margin: 4,
+        width: 1024,
+        color: { dark: '#000000', light: '#FFFFFF' },
+      });
+      res.setHeader('Content-Type', 'image/png');
+      return res.send(png);
+    } catch (err) {
+      return res.status(500).json({ ok: false, error: `QR üretilemedi: ${err.message}` });
+    }
+  });
+
   // Gismo App Backend Telemetry & CRM Proxy Routes
   const forwardTelemetry = async (res, pathSuffix, method = 'GET', body = undefined) => {
     const resp = await proxyGismoTelemetry(pathSuffix, method, body);
@@ -1386,110 +1518,6 @@ function createApp() {
       `/api/admin/users/${encodeURIComponent(req.params.id)}/robots/${encodeURIComponent(req.params.robotId)}`,
       'DELETE'
     );
-  });
-
-  app.put('/api/admin/telemetry/users/:id/api-key', requireAdmin, (req, res) => {
-    forwardTelemetry(res, `/api/admin/users/${encodeURIComponent(req.params.id)}/api-key`, 'PUT', req.body);
-  });
-
-  app.delete('/api/admin/telemetry/users/:id/api-key', requireAdmin, (req, res) => {
-    forwardTelemetry(res, `/api/admin/users/${encodeURIComponent(req.params.id)}/api-key`, 'DELETE');
-  });
-
-  app.post('/api/admin/telemetry/validate-api-key', requireAdmin, async (req, res) => {
-    const apiKey = String(req.body?.api_key || '').trim();
-    if (!apiKey || apiKey.length < 30 || /\s/.test(apiKey)) {
-      return res.status(400).json({
-        ok: false,
-        valid: false,
-        error: 'Erişim Anahtarı biçimi geçersiz (boşluksuz ve en az 30 karakter olmalı).',
-      });
-    }
-    try {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models?pageSize=1&key=${encodeURIComponent(apiKey)}`;
-      const resp = await fetch(url, { signal: AbortSignal.timeout(10000) });
-      if (resp.ok) {
-        return res.json({ ok: true, valid: true, message: 'Anahtar Google Gemini API ile doğrulandı.' });
-      }
-      if (resp.status === 400 || resp.status === 401 || resp.status === 403) {
-        return res.status(200).json({
-          ok: true,
-          valid: false,
-          error: 'Google Gemini API bu anahtarı reddetti (geçersiz veya yetkisiz).',
-        });
-      }
-      return res.status(200).json({
-        ok: true,
-        valid: false,
-        error: `Doğrulama yanıtı alınamadı (HTTP ${resp.status}).`,
-      });
-    } catch (err) {
-      return res.status(502).json({
-        ok: false,
-        valid: false,
-        error: 'Google Gemini doğrulama sunucusuna ulaşılamadı.',
-      });
-    }
-  });
-
-  app.get('/api/admin/telemetry/users/:id/api-key/qr', requireAdmin, async (req, res) => {
-    const resp = await proxyGismoTelemetry(`/api/admin/users/${encodeURIComponent(req.params.id)}`);
-    if (!resp.ok) {
-      return res.status(resp.status || 502).json({
-        ok: false,
-        error: resp.data?.error || resp.error || 'Kullanıcı API anahtarı okunamadı.',
-      });
-    }
-    const user = resp.data?.user || {};
-    const apiKey = String(user.customApiKey || '').trim();
-    if (!apiKey) {
-      return res.status(404).json({ ok: false, error: 'Bu kullanıcı için tanımlı API anahtarı yok.' });
-    }
-
-    const format = String(req.query.format || 'png').toLowerCase() === 'svg' ? 'svg' : 'png';
-    const wantDownload = req.query.download === '1' || req.query.download === 'true';
-    const asciiSlug =
-      String(user.fullName || user.email || user.id || 'user')
-        .replace(/ı/g, 'i')
-        .replace(/İ/g, 'I')
-        .normalize('NFKD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-+|-+$/g, '')
-        .slice(0, 40) || 'user';
-    const filename = `milo-api-key-${asciiSlug}.${format}`;
-
-    try {
-      res.setHeader('Cache-Control', 'no-store');
-      if (wantDownload) {
-        res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
-      }
-
-      if (format === 'svg') {
-        const svg = await QRCode.toString(apiKey, {
-          type: 'svg',
-          errorCorrectionLevel: 'M',
-          margin: 4,
-          width: 600,
-          color: { dark: '#000000', light: '#FFFFFF' },
-        });
-        res.setHeader('Content-Type', 'image/svg+xml; charset=utf-8');
-        return res.send(svg);
-      }
-
-      const png = await QRCode.toBuffer(apiKey, {
-        type: 'png',
-        errorCorrectionLevel: 'M',
-        margin: 4,
-        width: 1024,
-        color: { dark: '#000000', light: '#FFFFFF' },
-      });
-      res.setHeader('Content-Type', 'image/png');
-      return res.send(png);
-    } catch (err) {
-      return res.status(500).json({ ok: false, error: `QR üretilemedi: ${err.message}` });
-    }
   });
 
   app.post('/api/admin/telemetry/users/:id/notes', requireAdmin, (req, res) => {

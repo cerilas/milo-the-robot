@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=33">
+  <link rel="stylesheet" href="styles.css?v=35">
 </head>
 <body class="admin-body">
   <header class="site-header admin-header">
@@ -25,6 +25,7 @@
         <button type="button" class="admin-tab-btn is-active" data-tab="orders">Siparişler</button>
         <button type="button" class="admin-tab-btn" data-tab="products">Ürünler &amp; Fiyat</button>
         <button type="button" class="admin-tab-btn" data-tab="discounts">İndirim Kodları</button>
+        <button type="button" class="admin-tab-btn" data-tab="apikeys">API Anahtarları</button>
         <button type="button" class="admin-tab-btn" data-tab="users">Robot Kullanıcıları</button>
       </nav>
 
@@ -283,8 +284,6 @@
           <button type="button" class="admin-filter-pill" data-user-filter="online">Çevrimiçi Robot <span id="users-count-online">0</span></button>
           <button type="button" class="admin-filter-pill" data-user-filter="multi">Çoklu Robot <span id="users-count-multi">0</span></button>
           <button type="button" class="admin-filter-pill" data-user-filter="unpaired">Robot Yok <span id="users-count-unpaired">0</span></button>
-          <button type="button" class="admin-filter-pill" data-user-filter="apikey">API Key Hazır <span id="users-count-apikey">0</span></button>
-          <button type="button" class="admin-filter-pill" data-user-filter="noapikey">API Key Eksik <span id="users-count-noapikey">0</span></button>
           <button type="button" class="admin-filter-pill" data-user-filter="issues">Açık Sorun <span id="users-count-issues">0</span></button>
         </div>
 
@@ -297,6 +296,62 @@
         </div>
 
         <div id="users-list" class="admin-users-list">
+          <div class="admin-empty-card">Yükleniyor...</div>
+        </div>
+      </section>
+
+      <!-- TAB 5: STANDALONE API KEYS & QR MANAGEMENT -->
+      <section id="tab-apikeys" class="admin-panel" hidden>
+        <div class="admin-panel-head">
+          <div>
+            <h2>API Anahtarları &amp; Karekod Yönetimi</h2>
+            <p class="admin-panel-sub">Kutu kartları veya özel teslimatlar için Gemini API anahtarı oluşturun, not ekleyin ve hazır app uyumlu QR olarak indirin.</p>
+          </div>
+          <div class="admin-toolbar">
+            <input type="search" id="apikeys-search" class="admin-input" placeholder="Başlık, not veya anahtar ara...">
+            <select id="apikeys-status-filter" class="admin-select" aria-label="Durum filtresi">
+              <option value="all">Tüm Durumlar</option>
+              <option value="ready">Hazır</option>
+              <option value="assigned">Verildi / Kullanımda</option>
+              <option value="revoked">İptal</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="admin-subcard">
+          <h3>Yeni API Anahtarı &amp; QR Kartı Oluştur</h3>
+          <form id="create-apikey-form" class="admin-form-grid">
+            <div class="form-field">
+              <label for="new-apikey-label">Başlık / Etiket *</label>
+              <input type="text" id="new-apikey-label" class="admin-input" required placeholder="Örn. Kutu #042 — Seri 2">
+            </div>
+            <div class="form-field">
+              <label for="new-apikey-value">Gemini API Anahtarı *</label>
+              <input type="text" id="new-apikey-value" class="admin-input mono-val" required placeholder="AIzaSy..." autocomplete="off" spellcheck="false">
+            </div>
+            <div class="form-field">
+              <label for="new-apikey-status">Durum</label>
+              <select id="new-apikey-status" class="admin-select">
+                <option value="ready">Hazır</option>
+                <option value="assigned">Verildi / Kullanımda</option>
+                <option value="revoked">İptal</option>
+              </select>
+            </div>
+            <div class="form-field" style="grid-column: span 2;">
+              <label for="new-apikey-note">Not</label>
+              <input type="text" id="new-apikey-note" class="admin-input" placeholder="Kutu numarası, müşteri bilgisi veya açıklama...">
+            </div>
+            <div class="admin-form-actions" style="gap:8px; flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary btn-sm">Oluştur &amp; QR Üret</button>
+              <button type="button" id="validate-new-apikey-btn" class="btn btn-secondary btn-sm">Google ile Doğrula</button>
+            </div>
+          </form>
+          <p id="new-apikey-feedback" class="admin-cell-sub" style="margin-top:10px;">
+            Oluşturulan her anahtar doğrudan iOS uygulamasındaki “Karekod ile Tara ve Otomatik Kaydet” ekranında taratılabilir PNG/SVG QR olarak indirilebilir.
+          </p>
+        </div>
+
+        <div id="apikeys-list" class="admin-apikeys-list">
           <div class="admin-empty-card">Yükleniyor...</div>
         </div>
       </section>
@@ -335,6 +390,6 @@
     </div>
   </dialog>
 
-  <script src="admin.js?v=3"></script>
+  <script src="admin.js?v=4"></script>
 </body>
 </html>
