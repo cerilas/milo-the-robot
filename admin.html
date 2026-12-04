@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Milo Yönetim Merkezi</title>
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=1">
+  <link rel="alternate icon" type="image/png" href="assets/milo-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=28">
+</head>
+<body class="admin-body">
+  <header class="site-header admin-header">
+    <div class="container nav-bar admin-nav-bar">
+      <a href="index.html" class="brand-link" aria-label="Milo Storefront">
+        <img src="assets/milo-logo.png" alt="Milo" class="brand-logo" width="26" height="26">
+        <span class="brand-name">Milo Yönetim</span>
+      </a>
+
+      <nav id="admin-nav-tabs" class="admin-tabs" aria-label="Yönetim Sekmeleri" hidden>
+        <button type="button" class="admin-tab-btn is-active" data-tab="orders">Siparişler</button>
+        <button type="button" class="admin-tab-btn" data-tab="products">Ürünler &amp; Fiyat</button>
+        <button type="button" class="admin-tab-btn" data-tab="discounts">İndirim Kodları</button>
+        <button type="button" class="admin-tab-btn" data-tab="users">Robot Kullanıcıları</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="admin-refresh-btn" class="btn btn-secondary btn-sm" hidden>Yenile</button>
+        <button type="button" id="admin-logout-btn" class="btn btn-nav" hidden>Çıkış</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- LOGIN VIEW -->
+  <main id="admin-login-view" class="admin-login-view">
+    <div class="container">
+      <section class="admin-login-card">
+        <span class="eyebrow">Cerilas • İç Operasyon Paneli</span>
+        <h1>Milo Yönetim Girişi</h1>
+        <p class="admin-login-sub">
+          Siparişleri, fiyatları, indirim kodlarını ve aktif Milo robot kullanıcılarını tek merkezden yönetin.
+        </p>
+
+        <div id="admin-dev-hint" class="checkout-alert checkout-alert--warn" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <div>
+            <strong>Geliştirme Modu</strong>
+            <p>Ortamda <code>ADMIN_PASSWORD</code> tanımlı değil; lokal giriş parolası: <code>milo-admin-2026</code></p>
+          </div>
+        </div>
+
+        <div id="admin-login-error" class="checkout-alert checkout-alert--error" role="alert" hidden>
+          <span id="admin-login-error-text"></span>
+        </div>
+
+        <form id="admin-login-form" class="checkout-form" novalidate>
+          <div class="form-field">
+            <label for="admin-username">Kullanıcı Adı</label>
+            <input type="text" id="admin-username" name="username" value="admin" autocomplete="username" required>
+          </div>
+          <div class="form-field">
+            <label for="admin-password">Parola</label>
+            <input type="password" id="admin-password" name="password" autocomplete="current-password" required>
+          </div>
+          <button type="submit" id="admin-login-submit" class="btn btn-primary checkout-submit-btn">Giriş Yap</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- AUTHENTICATED WORKSPACE -->
+  <main id="admin-workspace" class="admin-workspace" hidden>
+    <div class="container admin-container">
+      <!-- KPI Overview Row -->
+      <section class="admin-kpi-grid" aria-label="Özet Metrikler">
+        <div class="admin-kpi-card">
+          <span class="admin-kpi-label">Onaylı Ciro</span>
+          <strong class="admin-kpi-value" id="kpi-revenue">—</strong>
+        </div>
+        <div class="admin-kpi-card">
+          <span class="admin-kpi-label">Toplam / Ödendi</span>
+          <strong class="admin-kpi-value" id="kpi-orders">—</strong>
+        </div>
+        <div class="admin-kpi-card">
+          <span class="admin-kpi-label">Kargo Bekleyen</span>
+          <strong class="admin-kpi-value" id="kpi-toship">—</strong>
+        </div>
+        <div class="admin-kpi-card">
+          <span class="admin-kpi-label">Uygulama Kullanıcıları</span>
+          <strong class="admin-kpi-value" id="kpi-users">—</strong>
+        </div>
+        <div class="admin-kpi-card">
+          <span class="admin-kpi-label">Çevrimiçi Robotlar</span>
+          <strong class="admin-kpi-value" id="kpi-online-robots">—</strong>
+        </div>
+        <div class="admin-kpi-card">
+          <span class="admin-kpi-label">Açık Kullanıcı Sorunu</span>
+          <strong class="admin-kpi-value" id="kpi-open-issues">—</strong>
+        </div>
+      </section>
+
+      <!-- TAB 1: ORDERS -->
+      <section id="tab-orders" class="admin-panel">
+        <div class="admin-panel-head">
+          <div>
+            <h2>Siparişler</h2>
+            <p class="admin-panel-sub">PayTR ödemeleri, teslimat adresleri ve kargo durumları.</p>
+          </div>
+          <div class="admin-toolbar">
+            <input type="search" id="orders-search" class="admin-input" placeholder="Sipariş no, müşteri, şehir ara...">
+            <select id="orders-status-filter" class="admin-select" aria-label="Durum filtresi">
+              <option value="all">Tüm Durumlar</option>
+              <option value="paid">Ödendi</option>
+              <option value="preparing">Hazırlanıyor</option>
+              <option value="shipped">Kargoda</option>
+              <option value="delivered">Teslim Edildi</option>
+              <option value="pending">Ödeme Bekliyor</option>
+              <option value="failed">Başarısız</option>
+              <option value="cancelled">İptal</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Sipariş No</th>
+                <th>Müşteri</th>
+                <th>Ürün &amp; Adet</th>
+                <th>İndirim</th>
+                <th>Tutar</th>
+                <th>Durum</th>
+                <th>Tarih</th>
+              </tr>
+            </thead>
+            <tbody id="orders-tbody">
+              <tr><td colspan="7" class="admin-empty-cell">Yükleniyor...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 2: PRODUCTS & PRICING -->
+      <section id="tab-products" class="admin-panel" hidden>
+        <div class="admin-panel-head">
+          <div>
+            <h2>Ürünler ve Fiyatlandırma</h2>
+            <p class="admin-panel-sub" id="admin-fx-info">Dinamik USD→TL veya sabit TL fiyat belirleyin ve mağazaya yeni ürünler ekleyin.</p>
+          </div>
+        </div>
+
+        <div id="products-list" class="admin-products-grid"></div>
+
+        <div class="admin-subcard">
+          <h3>Yeni Ürün Ekle</h3>
+          <form id="create-product-form" class="admin-form-grid">
+            <div class="form-field">
+              <label for="new-prod-name">Ürün Adı (TR) *</label>
+              <input type="text" id="new-prod-name" class="admin-input" required placeholder="Örn. Milo Masaüstü Robot — Kurumsal Paket">
+            </div>
+            <div class="form-field">
+              <label for="new-prod-name-en">Ürün Adı (EN)</label>
+              <input type="text" id="new-prod-name-en" class="admin-input" placeholder="Milo Desktop AI Robot — Pro Bundle">
+            </div>
+            <div class="form-field">
+              <label for="new-prod-sub">Kısa Açıklama</label>
+              <input type="text" id="new-prod-sub" class="admin-input" placeholder="Kutu içeriği / özellik özeti">
+            </div>
+            <div class="form-field">
+              <label for="new-prod-mode">Fiyatlama Modu</label>
+              <select id="new-prod-mode" class="admin-select">
+                <option value="usd_dynamic">Dinamik USD (Canlı Kurla TL’ye Çevir)</option>
+                <option value="fixed_try">Sabit TL Fiyatı</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="new-prod-usd">USD Fiyatı</label>
+              <input type="number" id="new-prod-usd" class="admin-input" min="1" step="1" value="100">
+            </div>
+            <div class="form-field">
+              <label for="new-prod-try">Sabit TL Fiyatı (Seçiliyse)</label>
+              <input type="number" id="new-prod-try" class="admin-input" min="1" step="1" placeholder="Örn. 5490">
+            </div>
+            <div class="form-field">
+              <label for="new-prod-img">Görsel Yolu</label>
+              <input type="text" id="new-prod-img" class="admin-input" value="assets/gallery/milo-studio-hero.jpg">
+            </div>
+            <div class="admin-form-actions">
+              <button type="submit" class="btn btn-primary btn-sm">Ürünü Ekle</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 3: DISCOUNT CODES -->
+      <section id="tab-discounts" class="admin-panel" hidden>
+        <div class="admin-panel-head">
+          <div>
+            <h2>İndirim Kodları</h2>
+            <p class="admin-panel-sub">Ödeme sayfasında ve PayTR tutarında otomatik geçerli kampanya kodları oluşturun.</p>
+          </div>
+        </div>
+
+        <div class="admin-subcard">
+          <h3>Yeni İndirim Kodu Oluştur</h3>
+          <form id="create-discount-form" class="admin-form-grid">
+            <div class="form-field">
+              <label for="disc-code">Kod *</label>
+              <input type="text" id="disc-code" class="admin-input" required placeholder="MILO15" maxlength="32">
+            </div>
+            <div class="form-field">
+              <label for="disc-type">İndirim Tipi</label>
+              <select id="disc-type" class="admin-select">
+                <option value="percent">Yüzde (%)</option>
+                <option value="fixed_try">Sabit Tutar (TL)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="disc-value">Değer *</label>
+              <input type="number" id="disc-value" class="admin-input" required min="1" step="1" placeholder="15">
+            </div>
+            <div class="form-field">
+              <label for="disc-min">Min. Sepet (TL)</label>
+              <input type="number" id="disc-min" class="admin-input" min="0" step="1" value="0">
+            </div>
+            <div class="form-field">
+              <label for="disc-max-uses">Kullanım Limiti</label>
+              <input type="number" id="disc-max-uses" class="admin-input" min="1" step="1" placeholder="Sınırsız">
+            </div>
+            <div class="form-field">
+              <label for="disc-expires">Son Kullanma Tarihi</label>
+              <input type="date" id="disc-expires" class="admin-input">
+            </div>
+            <div class="form-field">
+              <label for="disc-note">Kampanya Notu</label>
+              <input type="text" id="disc-note" class="admin-input" placeholder="Lansman indirimi">
+            </div>
+            <div class="admin-form-actions">
+              <button type="submit" class="btn btn-primary btn-sm">Kodu Oluştur</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Kod</th>
+                <th>İndirim</th>
+                <th>Min. Sepet</th>
+                <th>Kullanım</th>
+                <th>Bitiş</th>
+                <th>Durum</th>
+                <th>İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="discounts-tbody">
+              <tr><td colspan="7" class="admin-empty-cell">Yükleniyor...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 4: ROBOT & MOBILE APP USERS -->
+      <section id="tab-users" class="admin-panel" hidden>
+        <div class="admin-panel-head">
+          <div>
+            <h2>Robot ve Mobil Uygulama Kullanıcıları</h2>
+            <p class="admin-panel-sub">Mobil uygulamayı bozmadan arka plandan toplanan canlı bağlantı, pil, hafıza ve destek kayıtları.</p>
+          </div>
+          <div class="admin-toolbar">
+            <input type="search" id="users-search" class="admin-input" placeholder="Ad soyad, e-posta, telefon, robot adı...">
+          </div>
+        </div>
+
+        <div id="telemetry-warning" class="checkout-alert checkout-alert--warn" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          <div>
+            <strong>Mobil Backend Bağlantısı</strong>
+            <p id="telemetry-warning-text"></p>
+          </div>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Kullanıcı &amp; Giriş</th>
+                <th>İletişim</th>
+                <th>Robot &amp; Durum</th>
+                <th>Batarya</th>
+                <th>İlk Kurulum / İlk Net</th>
+                <th>Son Net / Son App</th>
+                <th>Son Kullanım</th>
+                <th>Kayıtlar</th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody">
+              <tr><td colspan="8" class="admin-empty-cell">Yükleniyor...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ORDER DETAIL DRAWER -->
+  <dialog id="admin-order-drawer" class="admin-drawer" aria-labelledby="order-drawer-title">
+    <div class="admin-drawer-inner">
+      <div class="admin-drawer-head">
+        <div>
+          <span class="eyebrow">Sipariş Yönetimi</span>
+          <h2 id="order-drawer-title">—</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-drawer="admin-order-drawer" aria-label="Kapat">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div id="order-drawer-body" class="admin-drawer-body"></div>
+    </div>
+  </dialog>
+
+  <!-- ROBOT USER DETAIL DRAWER -->
+  <dialog id="admin-user-drawer" class="admin-drawer admin-drawer--wide" aria-labelledby="user-drawer-title">
+    <div class="admin-drawer-inner">
+      <div class="admin-drawer-head">
+        <div>
+          <span class="eyebrow">Kullanıcı &amp; Robot Telemetrisi</span>
+          <h2 id="user-drawer-title">—</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-drawer="admin-user-drawer" aria-label="Kapat">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div id="user-drawer-body" class="admin-drawer-body"></div>
+    </div>
+  </dialog>
+
+  <script src="admin.js?v=1"></script>
+</body>
+</html>

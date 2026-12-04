@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=25">
+  <link rel="stylesheet" href="styles.css?v=28">
 </head>
 <body>
   <a href="#checkout-main" class="skip-link" data-co-i18n="skip">Ödeme formuna atla</a>
@@ -67,7 +67,7 @@
         <!-- LEFT COLUMN: ORDER SUMMARY -->
         <aside class="checkout-summary-card" aria-label="Sipariş Özeti">
           <div class="checkout-product-media">
-            <img src="assets/gallery/milo-studio-hero.jpg" alt="Milo Masaüstü Yapay Zeka Robotu" width="720" height="480" loading="eager">
+            <img id="co-product-img" src="assets/gallery/milo-studio-hero.jpg" alt="Milo Masaüstü Yapay Zeka Robotu" width="720" height="480" loading="eager">
           </div>
 
           <div class="checkout-summary-body">
@@ -77,9 +77,14 @@
                   <span class="status-dot" aria-hidden="true"></span>
                   <span data-co-i18n="summary.inStock">Stoktan Aynı Gün / Ertesi Gün Kargo</span>
                 </p>
-                <h2 data-co-i18n="summary.productTitle">Milo Masaüstü Yapay Zeka Robotu</h2>
-                <p data-co-i18n="summary.productSub">Kutu içi Karekod Erişim Kartı + Örgülü USB-C Kablo dahil</p>
+                <h2 id="co-product-title" data-co-i18n="summary.productTitle">Milo Masaüstü Yapay Zeka Robotu</h2>
+                <p id="co-product-sub" data-co-i18n="summary.productSub">Kutu içi Karekod Erişim Kartı + Örgülü USB-C Kablo dahil</p>
               </div>
+            </div>
+
+            <div class="checkout-product-select-wrap" id="co-product-select-wrap" hidden>
+              <label for="co-product-select" data-co-i18n="summary.productLabel">Ürün Seçimi</label>
+              <select id="co-product-select" class="checkout-select"></select>
             </div>
 
             <!-- Quantity Selector -->
@@ -96,11 +101,32 @@
               </div>
             </div>
 
+            <!-- Promo / Discount Code -->
+            <div class="checkout-promo-wrap">
+              <div class="checkout-promo-row">
+                <label for="co-discount-input" class="visually-hidden" data-co-i18n="summary.promoLabel">İndirim Kodu</label>
+                <input
+                  type="text"
+                  id="co-discount-input"
+                  placeholder="İndirim kodu"
+                  data-co-i18n-placeholder="summary.promoPh"
+                  autocomplete="off"
+                  autocapitalize="characters"
+                >
+                <button type="button" id="co-discount-apply" class="btn btn-secondary btn-sm" data-co-i18n="summary.promoApply">Uygula</button>
+              </div>
+              <p id="co-discount-feedback" class="checkout-promo-feedback" aria-live="polite" hidden></p>
+            </div>
+
             <!-- Customer-facing TL Breakdown -->
             <div class="checkout-price-box" aria-live="polite">
               <div class="price-row">
                 <span data-co-i18n="summary.unitTryLabel">Birim Fiyat</span>
                 <strong id="co-unit-try">—</strong>
+              </div>
+              <div class="price-row" id="co-discount-row" hidden>
+                <span id="co-discount-label">İndirim</span>
+                <strong id="co-discount-try" class="price-free">—</strong>
               </div>
               <div class="price-row">
                 <span data-co-i18n="summary.shippingLabel">Kargo (Yurtiçi)</span>
@@ -320,6 +346,6 @@
   </footer>
 
   <script src="https://www.paytr.com/js/iframeResizer.min.js" defer></script>
-  <script src="checkout.js?v=4"></script>
+  <script src="checkout.js?v=5"></script>
 </body>
 </html>

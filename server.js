@@ -8,6 +8,7 @@ const fsp = require('fs/promises');
 const path = require('path');
 const express = require('express');
 const { Pool } = require('pg');
+const { createStoreManager } = require('./lib/store-catalog');
 
 const ROOT_DIR = __dirname;
 const DATA_DIR = path.join(ROOT_DIR, 'data');
@@ -15,18 +16,21 @@ const ORDERS_FILE = path.join(DATA_DIR, 'orders.json');
 
 const PAYTR_GET_TOKEN_URL = 'https://www.paytr.com/odeme/api/get-token';
 const PAYTR_IFRAME_BASE = 'https://www.paytr.com/odeme/guvenli/';
+const ADMIN_COOKIE_NAME = 'milo_admin_session';
 
 const PORT = Number(process.env.PORT) || 8123;
 const BASE_PRICE_USD = positiveNumber(process.env.BASE_PRICE_USD, 100);
 const FALLBACK_USD_TRY_RATE = positiveNumber(process.env.FALLBACK_USD_TRY_RATE, 50.88);
 const FX_CACHE_TTL_MS = positiveNumber(process.env.FX_CACHE_TTL_MS, 15 * 60 * 1000);
 const MAX_QUANTITY = 10;
+const EPHEMERAL_ADMIN_SECRET = crypto.randomBytes(32).toString('hex');
 
 const BLOCKED_PATH_PREFIXES = [
   '/.env',
   '/.git',
   '/node_modules',
   '/data',
+  '/lib',
   '/server.js',
   '/package.json',
   '/package-lock.json',
@@ -66,6 +70,13 @@ function getPaytrConfig() {
 let pgPool = null;
 let pgReady = false;
 
+const storeManager = createStoreManager({
+  dataDir: DATA_DIR,
+  basePriceUsd: BASE_PRICE_USD,
+  getPool: () => pgPool,
+  isPgReady: () => pgReady,
+});
+
 async function initStorage() {
   const dbUrl = String(process.env.DATABASE_URL || '').trim();
   if (dbUrl) {
@@ -104,6 +115,7 @@ async function initStorage() {
         );
       `);
       pgReady = true;
+      await storeManager.initStoreTables();
       return;
     } catch (err) {
       console.error('[storage] PostgreSQL init failed, falling back to JSON store:', err.message);
@@ -116,6 +128,7 @@ async function initStorage() {
   if (!fs.existsSync(ORDERS_FILE)) {
     await fsp.writeFile(ORDERS_FILE, '{}', 'utf8');
   }
+  await storeManager.initStoreTables();
 }
 
 async function readJsonOrders() {
@@ -144,13 +157,15 @@ async function saveOrder(order) {
         total_amount_kurus, total_try, fx_rate, fx_source, currency, lang,
         customer_name, customer_email, customer_phone,
         shipping_city, shipping_district, shipping_address, order_note,
-        test_mode, created_at, updated_at
+        test_mode, product_id, product_name, subtotal_try, discount_code, discount_try,
+        created_at, updated_at
       ) VALUES (
         $1, $2, $3, $4, $5,
         $6, $7, $8, $9, $10, $11,
         $12, $13, $14,
         $15, $16, $17, $18,
-        $19, $20, $21
+        $19, $20, $21, $22, $23, $24,
+        $25, $26
       )
       `,
       [
@@ -173,6 +188,11 @@ async function saveOrder(order) {
         order.customer.address,
         order.customer.note || '',
         order.testMode,
+        order.productId || 'milo-core',
+        order.productName || 'Milo Masaüstü Yapay Zeka Robotu',
+        order.subtotalTry ?? order.totalTry,
+        order.discountCode || null,
+        order.discountTry || 0,
         order.createdAt,
         order.updatedAt,
       ]
@@ -186,42 +206,97 @@ async function saveOrder(order) {
   return order;
 }
 
+function mapPgOrder(row) {
+  return {
+    merchantOid: row.merchant_oid,
+    status: row.status,
+    quantity: Number(row.quantity),
+    productId: row.product_id || 'milo-core',
+    productName: row.product_name || 'Milo Masaüstü Yapay Zeka Robotu',
+    unitPriceUsd: Number(row.unit_price_usd),
+    unitPriceTry: Number(row.unit_price_try),
+    subtotalTry: row.subtotal_try !== null && row.subtotal_try !== undefined ? Number(row.subtotal_try) : Number(row.total_try),
+    discountCode: row.discount_code || null,
+    discountTry: Number(row.discount_try || 0),
+    totalAmountKurus: Number(row.total_amount_kurus),
+    totalTry: Number(row.total_try),
+    fxRate: Number(row.fx_rate),
+    fxSource: row.fx_source,
+    currency: row.currency,
+    lang: row.lang,
+    trackingCode: row.tracking_code || null,
+    adminNote: row.admin_note || null,
+    customer: {
+      fullName: row.customer_name,
+      email: row.customer_email,
+      phone: row.customer_phone,
+      city: row.shipping_city,
+      district: row.shipping_district,
+      address: row.shipping_address,
+      note: row.order_note,
+    },
+    testMode: row.test_mode,
+    failureReason: row.failure_reason,
+    createdAt: row.created_at instanceof Date ? row.created_at.toISOString() : row.created_at,
+    updatedAt: row.updated_at instanceof Date ? row.updated_at.toISOString() : row.updated_at,
+    paidAt: row.paid_at instanceof Date ? row.paid_at.toISOString() : row.paid_at,
+  };
+}
+
 async function findOrder(merchantOid) {
   if (pgReady && pgPool) {
     const res = await pgPool.query('SELECT * FROM milo_orders WHERE merchant_oid = $1', [merchantOid]);
     if (!res.rows.length) return null;
-    const row = res.rows[0];
-    return {
-      merchantOid: row.merchant_oid,
-      status: row.status,
-      quantity: Number(row.quantity),
-      unitPriceUsd: Number(row.unit_price_usd),
-      unitPriceTry: Number(row.unit_price_try),
-      totalAmountKurus: Number(row.total_amount_kurus),
-      totalTry: Number(row.total_try),
-      fxRate: Number(row.fx_rate),
-      fxSource: row.fx_source,
-      currency: row.currency,
-      lang: row.lang,
-      customer: {
-        fullName: row.customer_name,
-        email: row.customer_email,
-        phone: row.customer_phone,
-        city: row.shipping_city,
-        district: row.shipping_district,
-        address: row.shipping_address,
-        note: row.order_note,
-      },
-      testMode: row.test_mode,
-      failureReason: row.failure_reason,
-      createdAt: row.created_at instanceof Date ? row.created_at.toISOString() : row.created_at,
-      updatedAt: row.updated_at instanceof Date ? row.updated_at.toISOString() : row.updated_at,
-      paidAt: row.paid_at instanceof Date ? row.paid_at.toISOString() : row.paid_at,
-    };
+    return mapPgOrder(res.rows[0]);
   }
 
   const orders = await readJsonOrders();
   return orders[merchantOid] || null;
+}
+
+async function listOrdersAdmin() {
+  if (pgReady && pgPool) {
+    const { rows } = await pgPool.query('SELECT * FROM milo_orders ORDER BY created_at DESC LIMIT 300');
+    return rows.map(mapPgOrder);
+  }
+  const orders = await readJsonOrders();
+  return Object.values(orders).sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+}
+
+async function updateOrderAdmin(merchantOid, fields) {
+  const nowIso = new Date().toISOString();
+  const allowedStatuses = ['pending', 'paid', 'preparing', 'shipped', 'delivered', 'failed', 'cancelled'];
+  const cleanStatus = allowedStatuses.includes(fields?.status) ? fields.status : null;
+  const trackingCode = fields?.trackingCode !== undefined ? String(fields.trackingCode || '').trim().slice(0, 120) : null;
+  const adminNote = fields?.adminNote !== undefined ? String(fields.adminNote || '').trim().slice(0, 1000) : null;
+
+  if (pgReady && pgPool) {
+    await pgPool.query(
+      `UPDATE milo_orders SET
+        status = COALESCE($2, status),
+        tracking_code = COALESCE($3, tracking_code),
+        admin_note = COALESCE($4, admin_note),
+        paid_at = CASE WHEN $2 = 'paid' AND paid_at IS NULL THEN NOW() ELSE paid_at END,
+        updated_at = $5
+       WHERE merchant_oid = $1`,
+      [merchantOid, cleanStatus, trackingCode, adminNote, nowIso]
+    );
+    return findOrder(merchantOid);
+  }
+
+  const orders = await readJsonOrders();
+  const existing = orders[merchantOid];
+  if (!existing) return null;
+  orders[merchantOid] = {
+    ...existing,
+    status: cleanStatus || existing.status,
+    trackingCode: trackingCode !== null ? trackingCode : existing.trackingCode || null,
+    adminNote: adminNote !== null ? adminNote : existing.adminNote || null,
+    paidAt: cleanStatus === 'paid' && !existing.paidAt ? nowIso : existing.paidAt,
+    updatedAt: nowIso,
+  };
+  await writeJsonOrders(orders);
+  return orders[merchantOid];
 }
 
 async function updateOrderStatus(merchantOid, fields) {
@@ -355,16 +430,29 @@ async function getUsdTryQuote(forceRefresh = false) {
   return fxInFlight;
 }
 
-function calculatePricing(quote, quantity = 1) {
+function calculatePricing(quote, quantity = 1, product = null, discountObj = null) {
   const qty = Math.max(1, Math.min(MAX_QUANTITY, Math.trunc(Number(quantity) || 1)));
-  // Convert backend USD base price via live FX and round to clean whole TRY for customer pricing.
-  const unitPriceTry = Math.round(BASE_PRICE_USD * quote.rate);
+  const isFixedTry = product?.pricingMode === 'fixed_try' && Number(product?.priceTryOverride) > 0;
+  const priceUsd = Number(product?.priceUsd) > 0 ? Number(product.priceUsd) : BASE_PRICE_USD;
+
+  const unitPriceTry = isFixedTry
+    ? Math.round(Number(product.priceTryOverride))
+    : Math.round(priceUsd * quote.rate);
   const unitAmountKurus = unitPriceTry * 100;
-  const totalAmountKurus = unitAmountKurus * qty;
-  const totalTry = unitPriceTry * qty;
+  const subtotalTry = unitPriceTry * qty;
+  const subtotalAmountKurus = unitAmountKurus * qty;
+
+  const discountTry = discountObj ? Math.min(Number(discountObj.discountTry) || 0, Math.max(0, subtotalTry - 1)) : 0;
+  const discountAmountKurus = discountTry * 100;
+  const totalTry = Math.max(1, subtotalTry - discountTry);
+  const totalAmountKurus = totalTry * 100;
 
   return {
-    basePriceUsd: BASE_PRICE_USD,
+    productId: product?.id || 'milo-core',
+    productName: product?.name || 'Milo Masaüstü Yapay Zeka Robotu',
+    productNameEn: product?.nameEn || 'Milo Desktop AI Companion Robot',
+    pricingMode: isFixedTry ? 'fixed_try' : 'usd_dynamic',
+    basePriceUsd: priceUsd,
     quantity: qty,
     fxRate: Number(quote.rate.toFixed(4)),
     fxSource: quote.source,
@@ -374,6 +462,13 @@ function calculatePricing(quote, quantity = 1) {
     currency: 'TL',
     unitAmountKurus,
     unitPriceTry,
+    subtotalAmountKurus,
+    subtotalTry,
+    discountCode: discountObj?.code || null,
+    discountType: discountObj?.type || null,
+    discountValue: discountObj?.value || null,
+    discountTry,
+    discountAmountKurus,
     totalAmountKurus,
     totalTry,
   };
@@ -381,13 +476,134 @@ function calculatePricing(quote, quantity = 1) {
 
 function toPublicPricing(pricing) {
   return {
+    productId: pricing.productId,
+    productName: pricing.productName,
+    productNameEn: pricing.productNameEn,
     quantity: pricing.quantity,
     currency: pricing.currency,
     unitAmountKurus: pricing.unitAmountKurus,
     unitPriceTry: pricing.unitPriceTry,
+    subtotalAmountKurus: pricing.subtotalAmountKurus,
+    subtotalTry: pricing.subtotalTry,
+    discountCode: pricing.discountCode,
+    discountTry: pricing.discountTry,
+    discountAmountKurus: pricing.discountAmountKurus,
     totalAmountKurus: pricing.totalAmountKurus,
     totalTry: pricing.totalTry,
   };
+}
+
+// ---------- Admin Auth & Mobile Backend Telemetry Proxy ----------
+
+function getAdminConfig() {
+  const username = String(process.env.ADMIN_USERNAME || 'admin').trim();
+  const configuredPassword = String(process.env.ADMIN_PASSWORD || '').trim();
+  const password = configuredPassword || (process.env.NODE_ENV !== 'production' ? 'milo-admin-2026' : '');
+  const secret =
+    String(process.env.ADMIN_SESSION_SECRET || '').trim() ||
+    String(process.env.PAYTR_MERCHANT_SALT || '').trim() ||
+    password ||
+    EPHEMERAL_ADMIN_SECRET;
+
+  return {
+    username,
+    password,
+    usingDefaultDevPassword: !configuredPassword && Boolean(password),
+    secret,
+    gismoBackendUrl: String(process.env.GISMO_BACKEND_URL || '').trim().replace(/\/+$/, ''),
+    gismoBackendApiKey: String(process.env.GISMO_BACKEND_API_KEY || '').trim(),
+  };
+}
+
+function parseCookies(req) {
+  const header = String(req.headers?.cookie || '');
+  const result = {};
+  header.split(';').forEach((part) => {
+    const idx = part.indexOf('=');
+    if (idx > 0) {
+      const k = part.slice(0, idx).trim();
+      const v = part.slice(idx + 1).trim();
+      if (k) result[k] = decodeURIComponent(v);
+    }
+  });
+  return result;
+}
+
+function signAdminSession(username, secret) {
+  const exp = Date.now() + 7 * 24 * 3600 * 1000;
+  const payload = Buffer.from(JSON.stringify({ u: username, exp }), 'utf8').toString('base64url');
+  const sig = crypto.createHmac('sha256', secret).update(payload).digest('base64url');
+  return `${payload}.${sig}`;
+}
+
+function verifyAdminSession(token, secret) {
+  if (!token || typeof token !== 'string' || !token.includes('.')) return null;
+  const [payload, sig] = token.split('.');
+  const expectedSig = crypto.createHmac('sha256', secret).update(payload).digest('base64url');
+  if (!safeEqualStrings(sig, expectedSig)) return null;
+  try {
+    const parsed = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
+    if (!parsed?.u || !parsed?.exp || Date.now() > parsed.exp) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function requireAdmin(req, res, next) {
+  const cfg = getAdminConfig();
+  if (!cfg.password) {
+    return res.status(503).json({
+      ok: false,
+      error: 'ADMIN_PASSWORD ortam değişkeni tanımlanmamış.',
+    });
+  }
+  const cookies = parseCookies(req);
+  const session = verifyAdminSession(cookies[ADMIN_COOKIE_NAME], cfg.secret);
+  if (!session) {
+    return res.status(401).json({ ok: false, error: 'Yönetici oturumu geçersiz veya süresi dolmuş.' });
+  }
+  req.adminUser = session.u;
+  return next();
+}
+
+async function proxyGismoTelemetry(apiPath, method = 'GET', body = undefined) {
+  const cfg = getAdminConfig();
+  if (!cfg.gismoBackendUrl) {
+    return {
+      ok: false,
+      status: 503,
+      unconfigured: true,
+      error: 'GISMO_BACKEND_URL tanımlı değil.',
+    };
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const headers = { Accept: 'application/json' };
+    if (cfg.gismoBackendApiKey) {
+      headers['x-api-key'] = cfg.gismoBackendApiKey;
+    }
+    if (body !== undefined) {
+      headers['Content-Type'] = 'application/json';
+    }
+    const resp = await fetch(`${cfg.gismoBackendUrl}${apiPath}`, {
+      method,
+      headers,
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+      signal: controller.signal,
+    });
+    const data = await resp.json().catch(() => ({}));
+    return { ok: resp.ok, status: resp.status, data };
+  } catch (err) {
+    return {
+      ok: false,
+      status: 502,
+      error: `Mobil backend bağlantısı başarısız: ${err.message}`,
+    };
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 // ---------- PayTR Cryptographic Helpers ----------
@@ -581,13 +797,84 @@ function createApp() {
     });
   });
 
+  // Public active store catalog
+  app.get('/api/store/products', async (_req, res) => {
+    try {
+      const [products, quote] = await Promise.all([
+        storeManager.listProducts(false),
+        getUsdTryQuote(false),
+      ]);
+      const items = products.map((p) => {
+        const pricing = calculatePricing(quote, 1, p, null);
+        return {
+          id: p.id,
+          slug: p.slug,
+          name: p.name,
+          nameEn: p.nameEn,
+          subtitle: p.subtitle,
+          subtitleEn: p.subtitleEn,
+          imageUrl: p.imageUrl,
+          stockStatus: p.stockStatus,
+          isPrimary: p.isPrimary,
+          unitPriceTry: pricing.unitPriceTry,
+        };
+      });
+      res.set('Cache-Control', 'no-store');
+      res.json({ ok: true, products: items });
+    } catch (err) {
+      res.status(500).json({ ok: false, error: err.message });
+    }
+  });
+
+  // Validate discount code preview
+  app.post('/api/store/validate-discount', async (req, res) => {
+    try {
+      const code = String(req.body?.code || '').trim();
+      const qty = req.body?.quantity ?? 1;
+      const productId = req.body?.productId || null;
+      const lang = req.body?.lang === 'en' ? 'en' : 'tr';
+
+      const [quote, product] = await Promise.all([
+        getUsdTryQuote(false),
+        storeManager.getProduct(productId),
+      ]);
+      const basePricing = calculatePricing(quote, qty, product, null);
+      const discountObj = await storeManager.evaluateDiscount(code, basePricing.subtotalTry, lang);
+      const finalPricing = calculatePricing(quote, qty, product, discountObj);
+
+      return res.json({
+        ok: true,
+        discount: discountObj,
+        pricing: toPublicPricing(finalPricing),
+      });
+    } catch (err) {
+      return res.status(400).json({ ok: false, error: err.message });
+    }
+  });
+
   // Live TRY dynamic pricing endpoint
   app.get('/api/pricing', async (req, res) => {
     try {
       const qtyParam = req.query.qty ?? req.query.quantity ?? 1;
+      const productId = req.query.productId || null;
+      const discountCode = req.query.discountCode || '';
+      const lang = req.query.lang === 'en' ? 'en' : 'tr';
       const force = req.query.refresh === '1';
-      const quote = await getUsdTryQuote(force);
-      const pricing = calculatePricing(quote, qtyParam);
+
+      const [quote, product] = await Promise.all([
+        getUsdTryQuote(force),
+        storeManager.getProduct(productId),
+      ]);
+      const basePricing = calculatePricing(quote, qtyParam, product, null);
+      let discountObj = null;
+      if (discountCode) {
+        try {
+          discountObj = await storeManager.evaluateDiscount(discountCode, basePricing.subtotalTry, lang);
+        } catch {
+          discountObj = null;
+        }
+      }
+      const pricing = calculatePricing(quote, qtyParam, product, discountObj);
       const paytr = getPaytrConfig();
 
       res.set('Cache-Control', 'no-store');
@@ -628,17 +915,43 @@ function createApp() {
 
     try {
       const { clean } = validation;
-      const quote = await getUsdTryQuote(false);
-      const pricing = calculatePricing(quote, clean.quantity);
+      const productId = req.body?.productId || null;
+      const rawDiscountCode = String(req.body?.discountCode || '').trim();
+      const [quote, product] = await Promise.all([
+        getUsdTryQuote(false),
+        storeManager.getProduct(productId),
+      ]);
+      if (!product || !product.active) {
+        return res.status(400).json({
+          ok: false,
+          code: 'PRODUCT_UNAVAILABLE',
+          error: clean.lang === 'en' ? 'Selected product is unavailable.' : 'Seçilen ürün şu anda satışta değil.',
+        });
+      }
+
+      const prePricing = calculatePricing(quote, clean.quantity, product, null);
+      let discountObj = null;
+      if (rawDiscountCode) {
+        try {
+          discountObj = await storeManager.evaluateDiscount(rawDiscountCode, prePricing.subtotalTry, clean.lang);
+        } catch (discErr) {
+          return res.status(400).json({
+            ok: false,
+            code: 'INVALID_DISCOUNT',
+            error: discErr.message,
+          });
+        }
+      }
+
+      const pricing = calculatePricing(quote, clean.quantity, product, discountObj);
       const merchantOid = generateMerchantOid();
       const userIp = extractClientIp(req);
       const siteUrl = resolveSiteUrl(req);
       const paymentAmount = String(pricing.totalAmountKurus);
-      const itemLabel =
-        clean.lang === 'en'
-          ? 'Milo Desktop Companion Robot'
-          : 'Milo Masaüstü Yapay Zeka Robotu';
-      const userBasket = encodeUserBasket(itemLabel, pricing.unitPriceTry, pricing.quantity);
+      const itemLabel = clean.lang === 'en' ? product.nameEn : product.name;
+      const userBasket = discountObj
+        ? encodeUserBasket(`${itemLabel} × ${pricing.quantity} (-${discountObj.code})`, pricing.totalTry, 1)
+        : encodeUserBasket(itemLabel, pricing.unitPriceTry, pricing.quantity);
 
       const paytrToken = computePaytrCheckoutToken({
         merchantId: paytr.merchantId,
@@ -699,9 +1012,14 @@ function createApp() {
       await saveOrder({
         merchantOid,
         status: 'pending',
+        productId: product.id,
+        productName: product.name,
         quantity: pricing.quantity,
         unitPriceUsd: pricing.basePriceUsd,
         unitPriceTry: pricing.unitPriceTry,
+        subtotalTry: pricing.subtotalTry,
+        discountCode: discountObj?.code || null,
+        discountTry: pricing.discountTry,
         totalAmountKurus: pricing.totalAmountKurus,
         totalTry: pricing.totalTry,
         fxRate: pricing.fxRate,
@@ -723,6 +1041,10 @@ function createApp() {
         updatedAt: nowIso,
         paidAt: null,
       });
+
+      if (discountObj?.code) {
+        await storeManager.incrementDiscountUsage(discountObj.code);
+      }
 
       return res.json({
         ok: true,
@@ -816,6 +1138,261 @@ function createApp() {
     }
     res.set('Cache-Control', 'no-store');
     return res.json({ ok: true, order: toPublicOrderSummary(order) });
+  });
+
+  // ---------- Admin Panel Authentication & Management APIs ----------
+
+  app.get('/api/admin/session', (req, res) => {
+    const cfg = getAdminConfig();
+    const cookies = parseCookies(req);
+    const session = verifyAdminSession(cookies[ADMIN_COOKIE_NAME], cfg.secret);
+    res.set('Cache-Control', 'no-store');
+    res.json({
+      ok: true,
+      authenticated: Boolean(session),
+      username: session?.u || null,
+      passwordConfigured: Boolean(cfg.password),
+      usingDefaultDevPassword: Boolean(cfg.usingDefaultDevPassword),
+      gismoBackendConfigured: Boolean(cfg.gismoBackendUrl),
+    });
+  });
+
+  app.post('/api/admin/login', (req, res) => {
+    const cfg = getAdminConfig();
+    if (!cfg.password) {
+      return res.status(503).json({ ok: false, error: 'ADMIN_PASSWORD ortam değişkeni tanımlı değil.' });
+    }
+    const username = String(req.body?.username || '').trim();
+    const password = String(req.body?.password || '');
+
+    if (!safeEqualStrings(username, cfg.username) || !safeEqualStrings(password, cfg.password)) {
+      return res.status(401).json({ ok: false, error: 'Kullanıcı adı veya parola hatalı.' });
+    }
+
+    const token = signAdminSession(cfg.username, cfg.secret);
+    const isHttps = req.secure || String(req.headers['x-forwarded-proto'] || '').includes('https');
+    const cookieParts = [
+      `${ADMIN_COOKIE_NAME}=${encodeURIComponent(token)}`,
+      'Path=/',
+      'HttpOnly',
+      'SameSite=Lax',
+      `Max-Age=${7 * 24 * 3600}`,
+    ];
+    if (isHttps) cookieParts.push('Secure');
+    res.setHeader('Set-Cookie', cookieParts.join('; '));
+    return res.json({ ok: true, username: cfg.username });
+  });
+
+  app.post('/api/admin/logout', (_req, res) => {
+    res.setHeader('Set-Cookie', `${ADMIN_COOKIE_NAME}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`);
+    return res.json({ ok: true });
+  });
+
+  app.get('/api/admin/overview', requireAdmin, async (_req, res) => {
+    try {
+      const [orders, products, discounts, quote, telemetryResp] = await Promise.all([
+        listOrdersAdmin(),
+        storeManager.listProducts(true),
+        storeManager.listDiscounts(),
+        getUsdTryQuote(false),
+        proxyGismoTelemetry('/api/admin/overview'),
+      ]);
+
+      const paidStatuses = new Set(['paid', 'preparing', 'shipped', 'delivered']);
+      const paidOrders = orders.filter((o) => paidStatuses.has(o.status));
+      const totalRevenueTry = paidOrders.reduce((acc, o) => acc + (Number(o.totalTry) || 0), 0);
+      const pendingOrders = orders.filter((o) => o.status === 'pending').length;
+      const toShipOrders = orders.filter((o) => o.status === 'paid' || o.status === 'preparing').length;
+
+      return res.json({
+        ok: true,
+        store: {
+          totalOrders: orders.length,
+          paidOrders: paidOrders.length,
+          pendingOrders,
+          toShipOrders,
+          totalRevenueTry,
+          activeProducts: products.filter((p) => p.active).length,
+          activeDiscounts: discounts.filter((d) => d.active).length,
+          fxRate: Number(quote.rate.toFixed(4)),
+          fxSource: quote.source,
+        },
+        telemetry: telemetryResp.ok ? telemetryResp.data.overview : null,
+        telemetryError: telemetryResp.ok ? null : telemetryResp.error,
+      });
+    } catch (err) {
+      return res.status(500).json({ ok: false, error: err.message });
+    }
+  });
+
+  app.get('/api/admin/orders', requireAdmin, async (req, res) => {
+    try {
+      const q = String(req.query.q || '').trim().toLowerCase();
+      const statusFilter = String(req.query.status || '').trim();
+      let orders = await listOrdersAdmin();
+      if (statusFilter && statusFilter !== 'all') {
+        orders = orders.filter((o) => o.status === statusFilter);
+      }
+      if (q) {
+        orders = orders.filter((o) =>
+          [
+            o.merchantOid,
+            o.customer?.fullName,
+            o.customer?.email,
+            o.customer?.phone,
+            o.customer?.city,
+            o.discountCode,
+            o.trackingCode,
+          ]
+            .filter(Boolean)
+            .join(' ')
+            .toLowerCase()
+            .includes(q)
+        );
+      }
+      return res.json({ ok: true, orders });
+    } catch (err) {
+      return res.status(500).json({ ok: false, error: err.message });
+    }
+  });
+
+  app.patch('/api/admin/orders/:merchantOid', requireAdmin, async (req, res) => {
+    try {
+      const updated = await updateOrderAdmin(req.params.merchantOid, req.body || {});
+      if (!updated) return res.status(404).json({ ok: false, error: 'Sipariş bulunamadı.' });
+      return res.json({ ok: true, order: updated });
+    } catch (err) {
+      return res.status(500).json({ ok: false, error: err.message });
+    }
+  });
+
+  app.get('/api/admin/products', requireAdmin, async (_req, res) => {
+    try {
+      const [products, quote] = await Promise.all([
+        storeManager.listProducts(true),
+        getUsdTryQuote(false),
+      ]);
+      const enriched = products.map((p) => {
+        const calc = calculatePricing(quote, 1, p, null);
+        return {
+          ...p,
+          effectiveTry: calc.unitPriceTry,
+          fxRate: Number(quote.rate.toFixed(4)),
+        };
+      });
+      return res.json({ ok: true, products: enriched });
+    } catch (err) {
+      return res.status(500).json({ ok: false, error: err.message });
+    }
+  });
+
+  app.post('/api/admin/products', requireAdmin, async (req, res) => {
+    try {
+      const created = await storeManager.createProduct(req.body || {});
+      return res.status(201).json({ ok: true, product: created });
+    } catch (err) {
+      return res.status(400).json({ ok: false, error: err.message });
+    }
+  });
+
+  app.patch('/api/admin/products/:id', requireAdmin, async (req, res) => {
+    try {
+      const updated = await storeManager.updateProduct(req.params.id, req.body || {});
+      return res.json({ ok: true, product: updated });
+    } catch (err) {
+      return res.status(400).json({ ok: false, error: err.message });
+    }
+  });
+
+  app.delete('/api/admin/products/:id', requireAdmin, async (req, res) => {
+    try {
+      await storeManager.deleteProduct(req.params.id);
+      return res.json({ ok: true });
+    } catch (err) {
+      return res.status(400).json({ ok: false, error: err.message });
+    }
+  });
+
+  app.get('/api/admin/discounts', requireAdmin, async (_req, res) => {
+    try {
+      const discounts = await storeManager.listDiscounts();
+      return res.json({ ok: true, discounts });
+    } catch (err) {
+      return res.status(500).json({ ok: false, error: err.message });
+    }
+  });
+
+  app.post('/api/admin/discounts', requireAdmin, async (req, res) => {
+    try {
+      const discount = await storeManager.createDiscount(req.body || {});
+      return res.status(201).json({ ok: true, discount });
+    } catch (err) {
+      return res.status(400).json({ ok: false, error: err.message });
+    }
+  });
+
+  app.patch('/api/admin/discounts/:id', requireAdmin, async (req, res) => {
+    try {
+      const discount = await storeManager.updateDiscount(req.params.id, req.body || {});
+      return res.json({ ok: true, discount });
+    } catch (err) {
+      return res.status(400).json({ ok: false, error: err.message });
+    }
+  });
+
+  app.delete('/api/admin/discounts/:id', requireAdmin, async (req, res) => {
+    try {
+      await storeManager.deleteDiscount(req.params.id);
+      return res.json({ ok: true });
+    } catch (err) {
+      return res.status(400).json({ ok: false, error: err.message });
+    }
+  });
+
+  // Gismo App Backend Telemetry & CRM Proxy Routes
+  const forwardTelemetry = async (res, pathSuffix, method = 'GET', body = undefined) => {
+    const resp = await proxyGismoTelemetry(pathSuffix, method, body);
+    if (!resp.ok) {
+      return res.status(resp.status || 502).json({
+        ok: false,
+        unconfigured: Boolean(resp.unconfigured),
+        error: resp.data?.error || resp.error || 'Telemetri sunucusuna ulaşılamadı.',
+      });
+    }
+    return res.status(resp.status).json(resp.data);
+  };
+
+  app.get('/api/admin/telemetry/users', requireAdmin, (req, res) => {
+    const q = encodeURIComponent(String(req.query.q || ''));
+    forwardTelemetry(res, `/api/admin/users?q=${q}`);
+  });
+
+  app.get('/api/admin/telemetry/users/:id', requireAdmin, (req, res) => {
+    forwardTelemetry(res, `/api/admin/users/${encodeURIComponent(req.params.id)}`);
+  });
+
+  app.post('/api/admin/telemetry/users/:id/link-robot', requireAdmin, (req, res) => {
+    forwardTelemetry(res, `/api/admin/users/${encodeURIComponent(req.params.id)}/link-robot`, 'POST', req.body);
+  });
+
+  app.post('/api/admin/telemetry/users/:id/notes', requireAdmin, (req, res) => {
+    forwardTelemetry(res, `/api/admin/users/${encodeURIComponent(req.params.id)}/notes`, 'POST', req.body);
+  });
+
+  app.delete('/api/admin/telemetry/notes/:noteId', requireAdmin, (req, res) => {
+    forwardTelemetry(res, `/api/admin/notes/${encodeURIComponent(req.params.noteId)}`, 'DELETE');
+  });
+
+  app.post('/api/admin/telemetry/users/:id/issues', requireAdmin, (req, res) => {
+    forwardTelemetry(res, `/api/admin/users/${encodeURIComponent(req.params.id)}/issues`, 'POST', req.body);
+  });
+
+  app.patch('/api/admin/telemetry/issues/:issueId', requireAdmin, (req, res) => {
+    forwardTelemetry(res, `/api/admin/issues/${encodeURIComponent(req.params.issueId)}`, 'PATCH', req.body);
+  });
+
+  app.delete('/api/admin/telemetry/issues/:issueId', requireAdmin, (req, res) => {
+    forwardTelemetry(res, `/api/admin/issues/${encodeURIComponent(req.params.issueId)}`, 'DELETE');
   });
 
   // Serve bundled Three.js ESM + Draco decoder runtime safely without exposing node_modules

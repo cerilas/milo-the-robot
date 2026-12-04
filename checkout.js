@@ -31,6 +31,11 @@
         productTitle: 'Milo Masaüstü Yapay Zeka Robotu',
         productSub: 'Kutu içi Karekod Erişim Kartı + Örgülü USB-C Kablo dahil',
         qtyLabel: 'Sipariş Adedi',
+        productLabel: 'Ürün Seçimi',
+        promoLabel: 'İndirim Kodu',
+        promoPh: 'İndirim kodu',
+        promoApply: 'Uygula',
+        promoApplied: 'İndirim uygulandı: -{amount}',
         unitTryLabel: 'Birim Fiyat',
         shippingLabel: 'Kargo (Yurtiçi)',
         shippingFree: 'Ücretsiz',
@@ -107,6 +112,11 @@
         productTitle: 'Milo Desktop AI Companion Robot',
         productSub: 'Includes QR Access Key Card + Braided USB-C Cable',
         qtyLabel: 'Quantity',
+        productLabel: 'Select Product',
+        promoLabel: 'Promo Code',
+        promoPh: 'Promo code',
+        promoApply: 'Apply',
+        promoApplied: 'Discount applied: -{amount}',
         unitTryLabel: 'Unit Price',
         shippingLabel: 'Shipping',
         shippingFree: 'Free',
@@ -161,17 +171,29 @@
 
   let currentLang = getSavedLang();
   let quantity = 1;
+  let selectedProductId = null;
+  let productsCatalog = [];
+  let appliedDiscountCode = '';
   let pricingState = null;
-  let paytrConfigured = true;
   let isSubmitting = false;
 
   const qtyMinusBtn = document.getElementById('co-qty-minus');
   const qtyPlusBtn = document.getElementById('co-qty-plus');
   const qtyOutput = document.getElementById('co-qty-value');
+  const productSelectWrap = document.getElementById('co-product-select-wrap');
+  const productSelectEl = document.getElementById('co-product-select');
+  const productImgEl = document.getElementById('co-product-img');
+  const productTitleEl = document.getElementById('co-product-title');
+  const productSubEl = document.getElementById('co-product-sub');
+  const discountInputEl = document.getElementById('co-discount-input');
+  const discountApplyBtn = document.getElementById('co-discount-apply');
+  const discountFeedbackEl = document.getElementById('co-discount-feedback');
+  const discountRowEl = document.getElementById('co-discount-row');
+  const discountLabelEl = document.getElementById('co-discount-label');
+  const discountTryEl = document.getElementById('co-discount-try');
   const unitTryEl = document.getElementById('co-unit-try');
   const totalTryEl = document.getElementById('co-total-try');
   const langBtn = document.getElementById('co-lang-btn');
-  const configWarnEl = document.getElementById('co-config-warning');
   const globalErrorEl = document.getElementById('co-global-error');
   const globalErrorTextEl = document.getElementById('co-global-error-text');
   const formEl = document.getElementById('checkout-form');
@@ -230,22 +252,58 @@
       if (typeof val === 'string') el.setAttribute('placeholder', val);
     });
 
+    renderSelectedProductMeta();
     renderPricing();
+  }
+
+  function renderSelectedProductMeta() {
+    if (!productsCatalog.length) return;
+    const item = productsCatalog.find((p) => p.id === selectedProductId) || productsCatalog[0];
+    if (!item) return;
+    selectedProductId = item.id;
+    if (productTitleEl) productTitleEl.textContent = currentLang === 'en' ? item.nameEn || item.name : item.name;
+    if (productSubEl) productSubEl.textContent = currentLang === 'en' ? item.subtitleEn || item.subtitle : item.subtitle;
+    if (productImgEl && item.imageUrl) productImgEl.src = item.imageUrl;
+    if (productSelectWrap && productSelectEl) {
+      productSelectWrap.hidden = productsCatalog.length <= 1;
+      productSelectEl.innerHTML = '';
+      productsCatalog.forEach((p) => {
+        const opt = document.createElement('option');
+        opt.value = p.id;
+        const pName = currentLang === 'en' ? p.nameEn || p.name : p.name;
+        opt.textContent = `${pName} (${formatTry(p.unitPriceTry)})`;
+        if (p.id === selectedProductId) opt.selected = true;
+        productSelectEl.appendChild(opt);
+      });
+    }
   }
 
   function renderPricing() {
     if (!pricingState) return;
     const dict = COPY[currentLang];
 
-    const unitKurus = pricingState.unitAmountKurus;
-    const unitTry = unitKurus / 100;
-    const totalTry = (unitKurus * quantity) / 100;
+    const unitTry = pricingState.unitPriceTry ?? pricingState.unitAmountKurus / 100;
+    const discountTry = Number(pricingState.discountTry) || 0;
+    const subtotalTry = unitTry * quantity;
+    const totalTry =
+      pricingState.quantity === quantity && pricingState.totalTry !== undefined
+        ? pricingState.totalTry
+        : Math.max(1, subtotalTry - discountTry);
 
     if (qtyOutput) qtyOutput.textContent = String(quantity);
     if (qtyMinusBtn) qtyMinusBtn.disabled = quantity <= 1;
     if (qtyPlusBtn) qtyPlusBtn.disabled = quantity >= MAX_QTY;
 
     if (unitTryEl) unitTryEl.textContent = formatTry(unitTry);
+    if (discountRowEl && discountLabelEl && discountTryEl) {
+      if (discountTry > 0 && pricingState.discountCode) {
+        discountLabelEl.textContent = `${currentLang === 'en' ? 'Discount' : 'İndirim'} (${pricingState.discountCode})`;
+        discountTryEl.textContent = `-${formatTry(discountTry)}`;
+        discountRowEl.hidden = false;
+      } else {
+        discountRowEl.hidden = true;
+      }
+    }
     if (totalTryEl) totalTryEl.textContent = formatTry(totalTry);
 
     if (submitLabelEl && !isSubmitting) {
@@ -253,20 +311,85 @@
     }
   }
 
+  async function loadProducts() {
+    try {
+      const res = await fetch('/api/store/products', { cache: 'no-store' });
+      const data = await res.json();
+      if (data?.ok && Array.isArray(data.products) && data.products.length) {
+        productsCatalog = data.products;
+        if (!selectedProductId) selectedProductId = productsCatalog[0].id;
+        renderSelectedProductMeta();
+      }
+    } catch {
+      // Fallback to default summary HTML
+    }
+  }
+
   async function loadPricing(qty = quantity) {
     try {
-      const res = await fetch(`/api/pricing?qty=${encodeURIComponent(qty)}`, { cache: 'no-store' });
+      const qs = new URLSearchParams({
+        qty: String(qty),
+        lang: currentLang,
+      });
+      if (selectedProductId) qs.set('productId', selectedProductId);
+      if (appliedDiscountCode) qs.set('discountCode', appliedDiscountCode);
+
+      const res = await fetch(`/api/pricing?${qs.toString()}`, { cache: 'no-store' });
       const data = await res.json();
       if (data?.ok && data.pricing) {
         pricingState = data.pricing;
-        paytrConfigured = Boolean(data.paytrConfigured);
-        if (configWarnEl) {
-          configWarnEl.hidden = paytrConfigured;
-        }
         renderPricing();
       }
     } catch {
       // Keep UI functional even if pricing poll temporarily fails
+    }
+  }
+
+  async function applyDiscountCode() {
+    if (!discountInputEl || !discountFeedbackEl) return;
+    const code = discountInputEl.value.trim().toUpperCase();
+    discountInputEl.value = code;
+    if (!code) {
+      appliedDiscountCode = '';
+      discountFeedbackEl.hidden = true;
+      loadPricing(quantity);
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/store/validate-discount', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          code,
+          quantity,
+          productId: selectedProductId,
+          lang: currentLang,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.ok) {
+        appliedDiscountCode = '';
+        discountFeedbackEl.textContent = data?.error || 'Geçersiz indirim kodu.';
+        discountFeedbackEl.className = 'checkout-promo-feedback is-error';
+        discountFeedbackEl.hidden = false;
+        loadPricing(quantity);
+        return;
+      }
+
+      appliedDiscountCode = data.discount.code;
+      pricingState = data.pricing;
+      discountFeedbackEl.textContent = COPY[currentLang].summary.promoApplied.replace(
+        '{amount}',
+        formatTry(data.discount.discountTry)
+      );
+      discountFeedbackEl.className = 'checkout-promo-feedback is-ok';
+      discountFeedbackEl.hidden = false;
+      renderPricing();
+    } catch {
+      discountFeedbackEl.textContent = COPY[currentLang].errors.network;
+      discountFeedbackEl.className = 'checkout-promo-feedback is-error';
+      discountFeedbackEl.hidden = false;
     }
   }
 
@@ -415,6 +538,8 @@
           address: formEl.address.value.trim(),
           note: formEl.note.value.trim(),
           quantity,
+          productId: selectedProductId,
+          discountCode: appliedDiscountCode,
           lang: currentLang,
           termsAccepted: formEl.termsAccepted.checked,
         };
@@ -429,9 +554,6 @@
         if (!res.ok || !data?.ok) {
           if (data?.errors && typeof data.errors === 'object') {
             Object.entries(data.errors).forEach(([k, msg]) => setFieldError(k, msg));
-          }
-          if (data?.code === 'PAYTR_NOT_CONFIGURED' && configWarnEl) {
-            configWarnEl.hidden = false;
           }
           showGlobalError(data?.error || COPY[currentLang].errors.network);
           return;
@@ -452,6 +574,26 @@
     });
   }
 
+  if (productSelectEl) {
+    productSelectEl.addEventListener('change', () => {
+      selectedProductId = productSelectEl.value;
+      renderSelectedProductMeta();
+      loadPricing(quantity);
+    });
+  }
+
+  if (discountApplyBtn) {
+    discountApplyBtn.addEventListener('click', applyDiscountCode);
+  }
+  if (discountInputEl) {
+    discountInputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        applyDiscountCode();
+      }
+    });
+  }
+
   // Optional ?qty= preset support from URL
   const params = new URLSearchParams(window.location.search);
   const initialQty = Number(params.get('qty'));
@@ -460,5 +602,5 @@
   }
 
   applyTranslations();
-  loadPricing(quantity);
+  loadProducts().then(() => loadPricing(quantity));
 })();
