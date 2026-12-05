@@ -5459,3 +5459,170 @@ a.footer-pill:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   APP DOWNLOAD LANDING PAGE (/download)
+   ========================================================================== */
+
+.download-page {
+  min-height: calc(100dvh - 64px);
+  display: flex;
+  align-items: center;
+  padding: 48px 0;
+}
+
+.download-card {
+  max-width: 540px;
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 44px) clamp(22px, 5vw, 36px);
+  border-radius: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.download-app-icon {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 18px;
+  border-radius: 18px;
+  background: #0a0a0c;
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.download-app-icon img {
+  display: block;
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
+
+.download-card h1 {
+  font-size: clamp(1.6rem, 1.15rem + 1.8vw, 2.15rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin: 10px 0 12px;
+}
+
+.download-lead {
+  color: var(--subtext);
+  font-size: clamp(0.92rem, 0.88rem + 0.25vw, 1rem);
+  line-height: 1.6;
+  margin: 0 auto 26px;
+  max-width: 44ch;
+}
+
+.download-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.download-badge-link[hidden],
+.download-android-badge[hidden] {
+  display: none;
+}
+
+.download-badge-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 48px;
+  border-radius: 10px;
+}
+
+.download-store-svg {
+  display: block;
+  height: 48px;
+  width: auto;
+  aspect-ratio: 119.66 / 40;
+}
+
+.download-android-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 48px;
+  padding: 6px 16px;
+  border-radius: 9px;
+  background: #0b0b0e;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--text);
+  text-align: left;
+  user-select: none;
+}
+
+.download-play-icon {
+  flex-shrink: 0;
+}
+
+.download-android-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.download-android-kicker {
+  font-size: 0.64rem;
+  letter-spacing: 0.03em;
+  color: var(--subtext);
+  text-transform: uppercase;
+}
+
+.download-android-title {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.download-note {
+  margin-top: 18px;
+  font-size: 0.84rem;
+  color: var(--subtext);
+  line-height: 1.5;
+}
+
+.download-inline-link {
+  color: var(--accent-blue);
+  text-decoration: none;
+}
+
+.download-inline-link:hover {
+  text-decoration: underline;
+}
+
+.download-inline-link:focus-visible,
+.download-footer-links a:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.download-footer-links {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.download-footer-links a {
+  color: var(--subtext);
+  text-decoration: none;
+  padding: 6px 4px;
+  transition: color 0.2s ease;
+}
+
+.download-footer-links a:hover {
+  color: var(--text);
+}

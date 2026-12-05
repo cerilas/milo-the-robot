@@ -1735,6 +1735,26 @@ function createApp() {
     return next();
   });
 
+  const MILO_APP_STORE_URL =
+    'https://apps.apple.com/tr/app/milo-masa%C3%BCst%C3%BC-ai-robotu/id6827336332';
+
+  // Smart device-aware download page (/download)
+  app.get(['/download', '/download/', '/download.html'], (req, res) => {
+    if (req.path === '/download/') {
+      return res.redirect(301, '/download');
+    }
+    const ua = String(req.get('user-agent') || '');
+    const skipRedirect = req.query.stay === '1' || req.query.no_redirect === '1';
+    res.set({
+      Vary: 'User-Agent',
+      'Cache-Control': 'no-store',
+    });
+    if (!skipRedirect && /\b(iPhone|iPod)\b/i.test(ua)) {
+      return res.redirect(302, MILO_APP_STORE_URL);
+    }
+    return res.sendFile(path.join(ROOT_DIR, 'download.html'));
+  });
+
   app.use(
     express.static(ROOT_DIR, {
       dotfiles: 'ignore',
